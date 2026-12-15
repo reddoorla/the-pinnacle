@@ -111,12 +111,32 @@ function* ancestors(el: Element) {
   for (let a: Element | null = el; a; a = a.parentElement) yield a;
 }
 
-/** Every visible text run in document order, with its place. Live's map
- * placeholder ("map loading...") is the one run the freezer replaced. */
-function textRuns(d: Document): string[] {
+/** The document as a reader sees its text: scripts and styles gone, and the
+ * map emptied (live's map placeholder, "map loading...", is the one run the
+ * freezer replaced). */
+function visibleText(d: Document): Document {
   for (const n of d.querySelectorAll("script, style, noscript, template")) n.remove();
   const map = d.getElementById("burbank_map");
   if (map) map.textContent = "";
+  return d;
+}
+
+/** Every block's whole text, keyed by its band (`page-block-N`) or its
+ * landmark, with the whitespace at its edges as a run's own text keeps it
+ * collapsed to single spaces. textRuns trims each run, so a space lost at a
+ * run's edge (between "convenience" and "within reach") shows only here. */
+function blockTexts(d: Document): [string, string][] {
+  return [...visibleText(d).querySelectorAll("header, footer, nav, [id^='page-block-']")]
+    .filter((el) => /^page-block-\d+$/.test(el.id) || /^(HEADER|FOOTER|NAV)$/.test(el.tagName))
+    .map((el) => [
+      /^page-block-/.test(el.id) ? el.id : el.tagName.toLowerCase(),
+      (el.textContent ?? "").replace(/\s+/g, " ").trim(),
+    ]);
+}
+
+/** Every visible text run in document order, with its place. */
+function textRuns(d: Document): string[] {
+  visibleText(d);
   const walker = d.createTreeWalker(d.body, 4);
   const out: string[] = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -278,6 +298,10 @@ describe("seed-frozen-home: the slots", () => {
 describe("seed-frozen-home: fidelity to the live page", () => {
   it("renders every text run exactly as live shows it, in its band, row and element, in order", () => {
     expect(textRuns(renderedDocument(slots))).toEqual(textRuns(liveDocument()));
+  });
+
+  it("keeps the space at each block's edges, so every run reads as live's does", () => {
+    expect(blockTexts(renderedDocument(slots))).toEqual(blockTexts(liveDocument()));
   });
 
   it("pairs every link's text with live's target for it", () => {
