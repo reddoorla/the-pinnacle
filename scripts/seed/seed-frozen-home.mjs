@@ -267,11 +267,11 @@ export function imageField(file, assetsByFile, altText, crop) {
     id: a.id,
     url: crop ? `${base}?auto=format,compress&rect=${x},${y},${w},${h}&w=${w}&h=${h}` : a.url,
     dimensions: { width: w, height: h },
-    // A cropped field carries no `edit`: Prismic derives the crop from the
-    // url's `rect` only when no edit is sent, and an explicit {x:0,y:0} wins
-    // over it (12-15: the published gallery came back as rect=0,0,1920,1180,
-    // live's crop starts at y=101, and the matching gate saw it at 0.61).
-    ...(crop ? {} : { edit: { x: 0, y: 0, zoom: 1, background: "transparent" } }),
+    // The Migration API stores the crop from `edit` and ignores the url's
+    // `rect`: an edit of {x:0,y:0} published live's gallery uncropped (12-15,
+    // rect=0,0,1920,1180 where live crops from y=101; the matching gate read
+    // page-block-15 at 0.61). So the crop's offset goes in `edit` too.
+    edit: { x, y, zoom: 1, background: "transparent" },
     alt: altInPlace(file, altText),
     copyright: null,
   };
