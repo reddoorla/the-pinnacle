@@ -1,5 +1,5 @@
 {
-  "repositoryName": "your-prismic-repo-name",
+  "repositoryName": "the-pinnacle",
   "libraries": ["./src/lib/slices"],
   "routes": []
 }
