@@ -122,6 +122,30 @@ export function contactToFooter(html: string): string {
   );
 }
 
+/** Live's deep links to the bands the freeze named `page-block-N`: `/#1`
+ * (Vision), `/#4` (Amenities) and `/#16` (Burbank). */
+export const LIVE_ANCHORS = ["1", "4", "16"] as const;
+
+/**
+ * Live's `/#1`, `/#4` and `/#16` land on their bands; the freeze keeps each band
+ * only as `page-block-N`, so a visitor arriving from a bookmark or a search
+ * result landed at the top. An empty alias span with the live id goes just
+ * inside each band, where the browser scrolls to it; FROZEN_ENHANCE_CSS sets its
+ * scroll margin to clear the bar. A band that already has the id gets nothing.
+ * LEDGER "[patch] nav anchors".
+ */
+export function aliasLiveAnchors(html: string): string {
+  let out = html;
+  for (const n of LIVE_ANCHORS) {
+    if (out.includes(`id="${n}"`)) continue;
+    out = out.replace(
+      new RegExp(`<[a-z]+\\b[^>]*\\bid="page-block-${n}"[^>]*>`),
+      (tag) => `${tag}<span id="${n}" class="rd-anchor" aria-hidden="true"></span>`,
+    );
+  }
+  return out;
+}
+
 /**
  * White text on the two copper grounds (#cc9966 → #e7d9bf): live measures
  * 2.53:1 at the copper end and 1.39:1 at the cream end. The 12-10 rule for
@@ -195,6 +219,7 @@ const REPAIRS: ReadonlyArray<(html: string) => string> = [
   fixMenuButton,
   nameMenuToggle,
   contactToFooter,
+  aliasLiveAnchors,
   darkenCopperGrounds,
   nameImageLinks,
   addPrivacyLink,
@@ -228,6 +253,9 @@ export const FROZEN_ENHANCE_CSS = [
   ".block-effects.rd-fx-wait{opacity:0!important;transform:translateY(18px)!important;transition:none!important}",
   ".block-effects.rd-fx-run{opacity:1!important;transform:none!important;transition:opacity .65s cubic-bezier(.2,.55,.88,.95),transform .65s cubic-bezier(.2,.55,.88,.95)!important}",
   `[id^="page-block-"]{scroll-margin-top:${NAV_OFFSET}px}`,
+  // The alias spans for live's deep links (aliasLiveAnchors): empty and out of
+  // flow, with the same scroll margin as the bands they sit in.
+  `.rd-anchor{position:absolute;width:0;height:0;overflow:hidden;scroll-margin-top:${NAV_OFFSET}px}`,
   // The starter's base `html` rule reserves a scrollbar gutter and pads anchor
   // jumps. Live has neither: the gutter narrows every column by 15px where
   // scrollbars overlay, and the padding stacks on the scroll-margin above.
@@ -243,7 +271,7 @@ export const FROZEN_ENHANCE_CSS = [
   // the padding to its height: 40px at 390 and 320 (measured 2026-12-15).
   // Without this the hero sat 49px low under a blank strip. Anchor landings
   // follow the same bar.
-  `@media (max-width:800px){.frozen-root.page0{padding-top:${NAV_OFFSET_MOBILE}px!important}[id^="page-block-"],#page-content{scroll-margin-top:${NAV_OFFSET_MOBILE}px}}`,
+  `@media (max-width:800px){.frozen-root.page0{padding-top:${NAV_OFFSET_MOBILE}px!important}[id^="page-block-"],#page-content,.rd-anchor{scroll-margin-top:${NAV_OFFSET_MOBILE}px}}`,
   // Live's script moves the menu button to the top corner when the menu
   // opens (`top:40px; margin-top:0`); the checkbox's checked state does it
   // here, with or without JS. Otherwise the close X sat mid-screen.
