@@ -1,9 +1,10 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 import { HOVER_SLOT as PAGE_HOVER_SLOT } from "../../src/lib/frozen-page/hover-swap";
 import {
+  TEMPLATE,
   buildData,
   buildSlots,
   cropSlots,
@@ -38,7 +39,8 @@ type Original = { uuid: string; sha256: string; width: number; height: number };
 
 const here = __dirname;
 const read = (p: string) => readFileSync(join(here, p), "utf8");
-const template = read("freeze/home.html");
+// The page's template, which the seed reads too (TEMPLATE).
+const template = readFileSync(TEMPLATE, "utf8");
 const manifest = JSON.parse(read("freeze/the-pinnacle.slots.json"));
 const liveHtml = read("freeze/live-home.html");
 const altText: Record<string, { alt: string; decorative: boolean; clientReview: boolean }> =
@@ -413,14 +415,5 @@ describe("seed-frozen-home: the document", () => {
 
   it("refuses a template slot the manifest does not have", () => {
     expect(() => buildSlots({ ...input, template: "⟦t:nope⟧" })).toThrow(/no slot nope/);
-  });
-});
-
-// The page's own copy of the template (the frozen-page work, on its own
-// branch) must be the freezer's, byte for byte, or the slots desync.
-const pageTemplate = join(here, "..", "..", "src/lib/frozen-page/frozen/home.html");
-describe.runIf(existsSync(pageTemplate))("seed-frozen-home: the page's template", () => {
-  it("is the template the seed reads", () => {
-    expect(readFileSync(pageTemplate, "utf8")).toBe(template);
   });
 });

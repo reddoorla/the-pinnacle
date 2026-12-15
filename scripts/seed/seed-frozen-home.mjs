@@ -13,9 +13,12 @@
 //
 // - freeze/the-pinnacle.slots.json: `reddoor-maint blux freeze` (maintenance
 //   0.124.0) of the live page, 12-15: 68 image and 93 text slots.
-// - freeze/home.html: the freezer's tokenized template, byte for byte. The
-//   slots are its tokens, in page order (one per `⟦t:KEY⟧` / `⟦i:KEY⟧`). Four
-//   manifest slots name no token and are dropped (NOT_PLACED).
+// - src/lib/frozen-page/frozen/home.html: the page's template, read directly
+//   (TEMPLATE), so the seed and the page cannot drift. It is the freezer's
+//   tokenized template with two deliberate hand edits, each an `[artifact]`
+//   line in matching/LEDGER.md (the map's class, and the Google Fonts link).
+//   The slots are its tokens, in page order (one per `⟦t:KEY⟧` / `⟦i:KEY⟧`).
+//   Four manifest slots name no token and are dropped (NOT_PLACED).
 // - freeze/live-home.html: the live page as served on 12-15 18:05Z, the
 //   fidelity test's reference.
 // - originals.json: every original image the template places, with the sha256
@@ -43,7 +46,8 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const REPOSITORY = "the-pinnacle";
-export const TEMPLATE = join(here, "freeze/home.html");
+/** The page's template: the seed and the page read the same file. */
+export const TEMPLATE = join(here, "../../src/lib/frozen-page/frozen/home.html");
 export const MANIFEST = join(here, "freeze/the-pinnacle.slots.json");
 export const LIVE = join(here, "freeze/live-home.html");
 
