@@ -18,3 +18,8 @@ scratchpad/
 # Prettier realigns markdown tables, which rewrites every row and leaves the
 # freshness check failing forever against a file nobody edited.
 docs/COMPONENTS.md
+
+# The seed's inputs, kept as the freezer and the live server wrote them
+# (scripts/seed/seed-frozen-home.mjs): the template is byte-compared with the
+# page's own copy, and the live page is the fidelity test's reference.
+scripts/seed/freeze/
