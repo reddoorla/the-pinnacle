@@ -319,7 +319,7 @@ describe("seed-frozen-home: fidelity to the live page", () => {
     expect(rendered.length).toBe(65);
   });
 
-  it("keeps live's two crops, as the field's rect and its cropped size", () => {
+  it("keeps live's two crops, as the field's rect, its edit offset and its cropped size", () => {
     const crops = cropSlots(template);
     expect([...crops.entries()]).toEqual([
       ["s4.i0", [0, 101, 1920, 1180]],
@@ -332,8 +332,25 @@ describe("seed-frozen-home: fidelity to the live page", () => {
       expect(y + h).toBeLessThanOrEqual(originals[fileOfUrl(s.image.url!)!]!.height);
       // The Migration API stores the crop from `edit` and ignores the url's
       // rect (the published gallery came back uncropped, 12-15).
-      expect((s.image as { edit?: { x: number; y: number } }).edit, key).toMatchObject({ x, y });
+      expect((s.image as { edit?: { x: number; y: number } }).edit, key).toMatchObject({
+        x,
+        y,
+        zoom: 1,
+      });
     }
+  });
+
+  it("leaves every uncropped image and the social image at edit 0,0, zoom 1", () => {
+    const crops = cropSlots(template);
+    const fields = [
+      ...slots
+        .filter((s) => s.kind === "image" && s.image.id && !crops.has(s.key))
+        .map((s) => s.image),
+      buildData(input).meta_image,
+    ];
+    expect(fields.length).toBeGreaterThan(60);
+    for (const f of fields)
+      expect((f as { edit?: unknown }).edit).toMatchObject({ x: 0, y: 0, zoom: 1 });
   });
 });
 

@@ -32,7 +32,8 @@
 // footer addresses are decoded from live's Cloudflare email protection, not
 // left as "[email protected]". Images are the originals from
 // dv4tl7yyk1zlp.cloudfront.net, with live's `data-opt="crop:…"` kept as the
-// field's imgix `rect`. The hero film is a `<video src>`, so its slot carries a
+// field's imgix `rect` and as its `edit` offset (the Migration API stores the
+// crop from `edit`). The hero film is a `<video src>`, so its slot carries a
 // media URL, not an Image field: the 67.5 MB original re-encoded first (the
 // same file, by sha256, as the Tower's film):
 //   reddoor-maint video <original.mp4> --profile player --name the-pinnacle-film --out <dir>
@@ -250,8 +251,8 @@ export function altInPlace(file, altText) {
 
 /**
  * An image field for a live media file: its uploaded original, live's crop as
- * the imgix `rect` (as the Prismic editor writes one; no `edit`, which would
- * override it), and its alt text.
+ * the imgix `rect` and as `edit`'s x/y offset (the Migration API stores the
+ * crop from `edit`, not from the url), and its alt text.
  * @param {string} file
  * @param {Map<string, Asset>} assetsByFile
  * @param {AltText} altText
