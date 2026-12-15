@@ -46,9 +46,11 @@ describe("rewriteCfEmails", () => {
   });
 
   it("keeps a quote in the slot text from opening an attribute on the link", () => {
-    const out = rewriteCfEmails(paired('a"onclick="alert(1)"x@b.com'));
-    const a = new DOMParser().parseFromString(out, "text/html").querySelector("a")!;
-    expect(a.getAttributeNames().sort()).toEqual(["class", "href"]);
+    for (const text of ['a"onclick="alert(1)"x@b.com', 'x@b.c"onclick="alert(1)']) {
+      const out = rewriteCfEmails(paired(text));
+      const a = new DOMParser().parseFromString(out, "text/html").querySelector("a")!;
+      expect(a.getAttributeNames().sort(), text).toEqual(["class", "href"]);
+    }
   });
 
   it("takes the slot's address over the baked payload, in text and href", () => {
