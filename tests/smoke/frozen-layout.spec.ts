@@ -31,7 +31,7 @@ test("the starter's base styles stay off the frozen page", { tag: "@smoke" }, as
 });
 
 test(
-  "the narrow-column headlines stay inside their column from 801 to 1100px",
+  "the narrow-column headlines stay inside their column from 801 to 1076px, every 25px",
   { tag: "@smoke" },
   async ({ page }) => {
     await open(page, 1100);

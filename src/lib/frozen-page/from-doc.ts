@@ -34,7 +34,7 @@ export function frozenSlotsFromDoc(slots: FrozenDocSlot[]): FrozenRenderSlot[] {
       return { key: s.key, kind: "image", url, alt: s.image?.alt ?? "" };
     }
     // An empty text slot renders `&nbsp;`, as live's markup has where a slot
-    // is blank (the spacer line between the two leasing agents, `h.t10`): an
+    // is blank (the footer's blank spacer line between the two leasing agents, which the template holds as a literal `&nbsp;`, not a slot): an
     // empty string would collapse that line.
     const text: string = asText(s.text as never) ?? "";
     return { key: s.key, kind: "text", text: text.trim() ? escapeHtml(text) : "&nbsp;" };

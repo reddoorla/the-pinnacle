@@ -73,7 +73,8 @@ export function rewriteCfEmails(html: string): string {
  * has no alt text: the header logo (home) and the footer's Burbank Portfolio
  * logo, whose file answers HTTP 500 on live and so is empty. An image-only
  * link with no image alt has no name (WCAG 2.4.4, 4.1.2). A link that already
- * has a name, from text or its image's alt, is left alone.
+ * has a name is left alone: its own text, or a nested `aria-label` (the image's
+ * alt, which the page binds to the image it wraps).
  * LEDGER "[patch] alt text".
  */
 export const IMAGE_LINK_NAMES: ReadonlyArray<readonly [href: string, name: string]> = [
@@ -337,7 +338,8 @@ export const FROZEN_ENHANCE_CSS = [
   // The copper link text on white: live's #ca874e is 2.96:1 there, under AA
   // for text (axe, serious). The site's accent, darkened to 5.0:1 (#9c622f,
   // app.css's --color-accent), on the links only: the copper grounds stay as
-  // COPPER_GROUNDS sets them. The links are the Visit Website links and "within
-  // reach" (`a.links`, the template's own class). LEDGER "[a11y] copper links".
+  // COPPER_GROUNDS sets them. The links are the nine `a.links` (the template's own
+  // class): the seven "Visit Website" links, "within reach" and " FIT Health Club.".
+  // LEDGER "[a11y] copper links".
   ".frozen-root a.links{color:#9c622f}",
 ].join("");

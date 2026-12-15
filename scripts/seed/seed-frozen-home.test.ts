@@ -270,6 +270,8 @@ describe("seed-frozen-home: the slots", () => {
     expect(s.kind).toBe("image");
     expect(s.image.id).toBeDefined();
     expect(fileOfUrl(s.image.url!)).toBe(HOVER_FILE);
+    expect(s.image.url).not.toContain("rect=");
+    expect(liveHtml).toContain(HOVER_FILE);
     expect(s.image.alt).toBe("");
     expect(originals[HOVER_FILE]!.uuid).toBe(
       placedOriginals(template, manifest).find((o: { file: string }) => o.file === HOVER_FILE)!
@@ -405,7 +407,7 @@ describe("seed-frozen-home: the document", () => {
     expect(data.meta_title).toBe(manifest.metaTitle);
   });
 
-  it("drafts the meta description from the page's own words", () => {
+  it("drafts the meta description to hold five of the page's own phrases", () => {
     const { meta_description } = buildData(input);
     const page = textRuns(liveDocument()).join(" ");
     for (const phrase of [
