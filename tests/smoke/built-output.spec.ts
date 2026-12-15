@@ -57,11 +57,11 @@ const FORBIDDEN: [label: string, pattern: RegExp][] = [
   // Google Maps; both are replaced here (self-hosted faces, the MapLibre map).
   ["the Typekit (Adobe Fonts) hosts", /(?:use|p)\.typekit\.net/i],
   ["a Google Maps host", /maps\.(?:googleapis|google|gstatic)\.com/i],
-  ["the Google Fonts hosts", /fonts\.(?:googleapis|gstatic)\.com/i],
-  // Cloudflare's email obfuscation path 404s off Cloudflare: every address
-  // must be decoded before it is served.
-  ["a Cloudflare email-protection link", /cdn-cgi/i],
 ];
+// Google Fonts is not here: the starter's CSP still names its hosts (an
+// allowance, not a request), so the bundle carries the strings. That no
+// request leaves for them is asserted on the rendered page instead
+// (frozen-layout.spec.ts "the frozen page asks no Blux, Typekit or Google host").
 
 const hits = (files: string[], pattern: RegExp) =>
   files.filter((file) => pattern.test(readFileSync(file, "utf8")));
@@ -84,6 +84,23 @@ for (const [label, pattern] of FORBIDDEN) {
     expect(offending, `${pattern} in the built output`).toEqual([]);
   });
 }
+
+// Cloudflare's email obfuscation path 404s off Cloudflare, so every address
+// must be decoded before it is served. Only the pages' markup is scanned: the
+// freeze artifact in the bundle (and the page's own hydration data, which
+// carries the template as a JSON string) keeps the obfuscated hrefs
+// byte-faithful, and the render-time repair that decodes them (enhance.ts
+// rewriteCfEmails) has to name the path to find it. What a visitor is served
+// as markup is a real href attribute or visible text, so that is what is
+// matched: an unescaped `href="/cdn-cgi/`, or the placeholder as element text.
+const CF_MARKUP = [/href="\/cdn-cgi\//i, />\s*\[email(?:&nbsp;|&#160;|\s|\u00a0)protected\]/i];
+
+test("no built page carries a Cloudflare email-protection link", { tag: "@smoke" }, () => {
+  const pages = walk(BUILD).filter((f) => f.endsWith(".html"));
+  for (const pattern of CF_MARKUP) {
+    expect(hits(pages, pattern), `${pattern} in a built page`).toEqual([]);
+  }
+});
 
 test("no built page title carries the Reddoor brand", { tag: "@smoke" }, () => {
   const pages = walk(BUILD).filter((f) => f.endsWith(".html"));
