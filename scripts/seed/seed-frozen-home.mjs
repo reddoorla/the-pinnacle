@@ -39,6 +39,7 @@
 //
 // It writes the document through the Migration API: a draft in the repository's
 // Migration release, published from the Prismic dashboard. It never publishes.
+// The first run needs `--create`; until `home` is published, later runs need `--update <id>`.
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -375,6 +376,27 @@ async function listAssets(token) {
 /** @param {Uint8Array} bytes */
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
+/**
+ * Which write `home` gets. The published document wins; with none, `--update <id>`
+ * names a draft from an earlier run, and `--create` makes a new one.
+ * @param {{ published: { id: string } | null, create: boolean, updateId?: string }} input
+ * @returns {{ action: "update", id: string } | { action: "create" }}
+ */
+export function planWrite({ published, create, updateId }) {
+  if (published) {
+    if (updateId && updateId !== published.id)
+      throw new Error(
+        `--update ${updateId} names a different document than the published home (${published.id})`,
+      );
+    return { action: "update", id: published.id };
+  }
+  if (updateId) return { action: "update", id: updateId };
+  if (create) return { action: "create" };
+  throw new Error(
+    "no published frozen_page/home exists. A draft from an earlier run may sit in the Migration release: pass --update <id> (the id from that draft's dashboard URL) to update it, or --create if there is none.",
+  );
+}
+
 /** @param {string[]} args @param {string} flag */
 function valueOf(args, flag) {
   const i = args.indexOf(flag);
@@ -390,6 +412,8 @@ async function main() {
   const assetsOnly = args.includes("--assets-only");
   const filmDir = valueOf(args, "--film-dir");
   const out = valueOf(args, "--out");
+  const create = args.includes("--create");
+  const updateId = valueOf(args, "--update");
   const token = process.env.PRISMIC_TOKEN_THE_PINNACLE || process.env.PRISMIC_WRITE_TOKEN;
   if (!token) throw new Error("PRISMIC_TOKEN_THE_PINNACLE is not set");
 
@@ -492,23 +516,38 @@ async function main() {
   console.log(
     `frozen_page/home: ${slots.length} slots (${images} images bound, ${slots.filter((s) => s.kind === "text").length} text, ${slots.filter((s) => s.media_url).length} media)`,
   );
-  const doc = home ? { ...home, data } : { type: "frozen_page", uid: "home", lang: "en-us", data };
+  /** @type {ReturnType<typeof planWrite> | null} */
+  let plan = null;
+  try {
+    plan = planWrite({ published: home, create, updateId });
+  } catch (e) {
+    if (!dryRun) throw e;
+    console.log(`dry run: ${e instanceof Error ? e.message : e}`);
+  }
+  const fresh = { type: "frozen_page", uid: "home", lang: "en-us", data };
+  const doc =
+    plan?.action === "update" ? (home ? { ...home, data } : { id: plan.id, ...fresh }) : fresh;
   if (dryRun) {
     if (out) await writeFile(out, `${JSON.stringify(doc, null, 2)}\n`);
-    console.log(
-      `dry run: would ${home ? `update ${home.id}` : "create"} frozen_page/home${out ? ` (written to ${out})` : ""}`,
-    );
+    const would =
+      plan === null
+        ? "stop (see above)"
+        : plan.action === "update"
+          ? `update ${plan.id}`
+          : "create";
+    console.log(`dry run: would ${would} frozen_page/home${out ? ` (written to ${out})` : ""}`);
     return;
   }
+  if (plan === null) throw new Error("no write planned");
   const migration = prismic.createMigration();
-  if (home) migration.updateDocument(/** @type {any} */ (doc), "Home (frozen)");
+  if (plan.action === "update") migration.updateDocument(/** @type {any} */ (doc), "Home (frozen)");
   else migration.createDocument(/** @type {any} */ (doc), "Home (frozen)");
   await writeClient.migrate(migration, {
     reporter: (e) =>
       e.type.endsWith(":done") || e.type === "end" ? console.log(e.type) : undefined,
   });
   console.log(
-    `frozen_page/home ${home ? "updated" : "created"} in the Migration release: publish it in the dashboard`,
+    `frozen_page/home ${plan.action === "update" ? "updated" : "created"} in the Migration release: publish it in the dashboard`,
   );
 }
 

@@ -14,6 +14,7 @@ import {
   imageField,
   manifestSlots,
   placedOriginals,
+  planWrite,
   templateSlots,
   FILM_SLOT,
   HOVER_FILE,
@@ -415,5 +416,37 @@ describe("seed-frozen-home: the document", () => {
 
   it("refuses a template slot the manifest does not have", () => {
     expect(() => buildSlots({ ...input, template: "⟦t:nope⟧" })).toThrow(/no slot nope/);
+  });
+});
+
+describe("seed-frozen-home: which write", () => {
+  it("updates the published home, ignoring the flags", () => {
+    expect(planWrite({ published: { id: "p1" }, create: true })).toEqual({
+      action: "update",
+      id: "p1",
+    });
+  });
+
+  it("refuses an --update id that names a different document from the published home", () => {
+    expect(() => planWrite({ published: { id: "p1" }, create: false, updateId: "d2" })).toThrow(
+      /d2.*p1|p1.*d2/,
+    );
+  });
+
+  it("updates the draft named by --update when no home is published", () => {
+    expect(planWrite({ published: null, create: false, updateId: "d2" })).toEqual({
+      action: "update",
+      id: "d2",
+    });
+  });
+
+  it("creates the home when --create is given and nothing is published", () => {
+    expect(planWrite({ published: null, create: true })).toEqual({ action: "create" });
+  });
+
+  it("refuses to guess when nothing is published and neither flag is given", () => {
+    expect(() => planWrite({ published: null, create: false })).toThrow(
+      /no published frozen_page\/home[\s\S]*--update <id>[\s\S]*--create/,
+    );
   });
 });
