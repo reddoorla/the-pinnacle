@@ -1,6 +1,7 @@
 import { frozenSlotsFromDoc, type FrozenRenderSlot } from "./from-doc";
 import { getFrozenPageDoc, type FrozenPageDoc } from "./frozen-page-doc";
 import { frozenArtifacts, type FrozenArtifact } from "./artifacts";
+import { IMG_BARE_RE, TEXT_RE } from "./substitute";
 
 // Production frozen-page resolution for the shared `[[preview]]` routes. A repo is
 // a frozen site iff it has BOTH a committed per-uid template artifact AND a
@@ -23,15 +24,30 @@ export interface FrozenPageData {
   meta_image_alt?: string | undefined;
 }
 
+/** Every slot key the template names, as a text or an image token. */
+function templateKeys(template: string): string[] {
+  return [...template.matchAll(TEXT_RE), ...template.matchAll(IMG_BARE_RE)].map((m) => m[1]!);
+}
+
 /** Compose a committed artifact + a Prismic `frozen_page` doc into the render
  * shape `<FrozenPage>` wants. Slots are decoded via the shared mapper; SEO meta
- * comes from the doc (same keys as `pageMeta`). */
+ * comes from the doc (same keys as `pageMeta`). A token with no slot in the
+ * document throws: `substitute` would resolve it to nothing, so an editor who
+ * deleted a row would lose the text or image with the build still green. A
+ * slot that is present and empty is fine. */
 export function buildFrozenData(art: FrozenArtifact, doc: FrozenPageDoc): FrozenPageData {
+  const slots = frozenSlotsFromDoc(doc.data.slots);
+  const have = new Set(slots.map((s) => s.key));
+  const missing = [...new Set(templateKeys(art.template).filter((k) => !have.has(k)))];
+  if (missing.length > 0)
+    throw new Error(
+      `frozen_page ${doc.uid}: the template names slots the document does not have (a row of its slots group deleted?): ${missing.join(", ")}`,
+    );
   return {
     frozen: true,
     template: art.template,
     styleCss: art.styleCss,
-    slots: frozenSlotsFromDoc(doc.data.slots),
+    slots,
     title: doc.data.title ?? "",
     meta_title: doc.data.meta_title || undefined,
     meta_description: doc.data.meta_description || undefined,

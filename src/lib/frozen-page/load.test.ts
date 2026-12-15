@@ -48,6 +48,50 @@ describe("buildFrozenData", () => {
   });
 });
 
+describe("buildFrozenData: every token has a slot", () => {
+  const two: FrozenArtifact = { template: "⟦t:s0.t0⟧ ⟦t:s0.t9⟧", styleCss: "" };
+
+  it("throws, naming the missing key, when the document lacks a token's slot", () => {
+    const partial: FrozenPageDoc = {
+      uid: "home",
+      data: {
+        slots: [
+          {
+            key: "s0.t0",
+            kind: "text",
+            text: [{ type: "paragraph", text: "Hi", spans: [] }] as never,
+          },
+        ],
+      },
+    };
+    let message = "";
+    try {
+      buildFrozenData(two, partial);
+    } catch (e) {
+      message = e instanceof Error ? e.message : String(e);
+    }
+    expect(message).toContain("s0.t9");
+    expect(message).not.toContain("s0.t0");
+  });
+
+  it("builds when both slots are present, one of them empty", () => {
+    const full: FrozenPageDoc = {
+      uid: "home",
+      data: {
+        slots: [
+          {
+            key: "s0.t0",
+            kind: "text",
+            text: [{ type: "paragraph", text: "Hi", spans: [] }] as never,
+          },
+          { key: "s0.t9", kind: "text", text: [] as never },
+        ],
+      },
+    };
+    expect(() => buildFrozenData(two, full)).not.toThrow();
+  });
+});
+
 describe("resolveFrozen — the Blux-only fall-through guarantee", () => {
   const client = { getByUID: async () => doc };
 

@@ -13,9 +13,9 @@ export interface SlotValue {
   alt?: string;
 }
 
-const TEXT_RE = /⟦t:([^⟧]+)⟧/g;
+export const TEXT_RE = /⟦t:([^⟧]+)⟧/g;
 const IMG_URL_RE = /url\(⟦i:([^⟧]+)⟧\)/g;
-const IMG_BARE_RE = /⟦i:([^⟧]+)⟧/g;
+export const IMG_BARE_RE = /⟦i:([^⟧]+)⟧/g;
 /** Any residual token — a render bug if one survives substitution. */
 export const ANY_TOKEN_RE = /⟦[ti]:[^⟧]+⟧/;
 
