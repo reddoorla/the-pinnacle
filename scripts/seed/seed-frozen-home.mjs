@@ -495,8 +495,12 @@ async function main() {
   const client = prismic.createClient(REPOSITORY, { accessToken: undefined });
   // Only "not found" means there is no home to update; anything else stops the
   // run rather than creating a second `home`. A repository without the
-  // `frozen_page` type yet answers a parsing error naming the field: a dry run
-  // says so and goes on; a write cannot.
+  // `frozen_page` document yet answers a parsing error naming the field: the
+  // Content API lists a type only once a document of it exists (measured
+  // 2026-12-15: after #4's apply job created the type, its `types` were still
+  // empty). So that error means "nothing published", not "no type": planWrite
+  // still demands --create, and the Migration API refuses a type that truly
+  // does not exist ("The requested custom type does not exist").
   let typeMissing = false;
   const home = await client.getByUID("frozen_page", "home").catch((e) => {
     if (e instanceof prismic.NotFoundError) return null;
@@ -507,9 +511,9 @@ async function main() {
     return Promise.reject(e);
   });
   if (typeMissing) {
-    const msg = "the repository has no frozen_page type yet (CI's model push creates it)";
-    if (!dryRun) throw new Error(`${msg}: nothing written`);
-    console.log(`dry run: ${msg}`);
+    console.log(
+      "the Content API knows no frozen_page document yet (it lists a type only once a document exists); if the type itself is missing, the Migration API refuses the write",
+    );
   }
   const slots = data.slots;
   const images = slots.filter((s) => s.kind === "image" && s.image.id).length;
