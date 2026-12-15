@@ -14,6 +14,7 @@ const NONE: PrivacyServices = {
   googleFonts: false,
   adobeFonts: false,
   newsletter: false,
+  openFreeMap: false,
   turnstile: false,
 };
 
@@ -99,6 +100,7 @@ describe("the privacy page", () => {
       "ga4",
       "googleFonts",
       "adobeFonts",
+      "openFreeMap",
       "vimeo",
       "youtube",
       "netlify",
@@ -111,6 +113,16 @@ describe("the privacy page", () => {
       expect(shown).toEqual([`service-${id}`]);
       cleanup();
     }
+  });
+
+  it("names OpenFreeMap, with what it receives, only on a site that shows the map", () => {
+    expect(page().queryByTestId("service-openFreeMap")).toBeNull();
+    cleanup();
+    const on = page({ openFreeMap: true }).getByTestId("service-openFreeMap");
+    expect(text(on)).toMatch(/OpenFreeMap/);
+    expect(text(on)).toMatch(/IP address/);
+    expect(text(on)).toMatch(/area of the map/);
+    expect(on.querySelector('a[href="https://openfreemap.org/"]')).not.toBeNull();
   });
 
   it("names the form fields only on a site with a form", () => {

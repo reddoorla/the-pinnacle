@@ -159,6 +159,14 @@
           page loads.
         </li>
       {/if}
+      {#if s.openFreeMap}
+        <li data-testid="service-openFreeMap">
+          Some pages show a map whose tiles are loaded from OpenFreeMap. When the map is shown, your
+          browser sends OpenFreeMap your IP address and the area of the map you are viewing.
+          OpenFreeMap is at
+          <a href="https://openfreemap.org/" class="underline">openfreemap.org</a>.
+        </li>
+      {/if}
       {#if s.vimeo}
         <li data-testid="service-vimeo">
           Some pages may show video from Vimeo. Vimeo receives your IP address when the video loads,

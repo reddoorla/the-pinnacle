@@ -4,8 +4,11 @@ export type CspDirectives = Record<string, unknown>;
 
 export type EmbedService = "vimeo" | "youtube";
 export type FontService = "googleFonts" | "adobeFonts";
+// A map whose tiles and style come from a third-party host.
+export type MapService = "openFreeMap";
+type ThirdPartyService = EmbedService | FontService | MapService;
 
-export type BuildServices = Record<EmbedService | FontService, boolean> & {
+export type BuildServices = Record<ThirdPartyService, boolean> & {
   forms: boolean;
   newsletter: boolean;
   ga4: boolean;
@@ -14,11 +17,12 @@ export type BuildServices = Record<EmbedService | FontService, boolean> & {
 
 export type PrivacyServices = BuildServices & { turnstile: boolean };
 
-export const SERVICE_HOSTS: Record<EmbedService | FontService, string[]> = {
+export const SERVICE_HOSTS: Record<ThirdPartyService, string[]> = {
   vimeo: ["player.vimeo.com"],
   youtube: ["www.youtube.com", "youtube.com", "www.youtube-nocookie.com"],
   googleFonts: ["fonts.googleapis.com", "fonts.gstatic.com"],
   adobeFonts: ["use.typekit.net", "p.typekit.net"],
+  openFreeMap: ["tiles.openfreemap.org"],
 };
 
 const ANALYTICS_PATTERNS = [
@@ -84,11 +88,12 @@ function sourceHost(source: string): string | null {
   return (m[1] ?? "") + m[2];
 }
 
-export const CSP_FALLBACK: Record<EmbedService | FontService, string[]> = {
+export const CSP_FALLBACK: Record<ThirdPartyService, string[]> = {
   vimeo: ["frame-src", "child-src", "default-src"],
   youtube: ["frame-src", "child-src", "default-src"],
   googleFonts: ["style-src", "default-src"],
   adobeFonts: ["style-src", "default-src"],
+  openFreeMap: ["connect-src", "default-src"],
 };
 
 function listAdmits(value: unknown[], host: string): boolean {
@@ -113,14 +118,14 @@ export function deriveBuildServices(input: {
   sources: SourceFile[];
 }): BuildServices {
   const code = input.sources.map((s) => maskComments(s.text, s.path));
-  const named = (service: EmbedService | FontService) =>
+  const named = (service: ThirdPartyService) =>
     code.some((c) => SERVICE_HOSTS[service].some((h) => c.includes(h)));
-  const admitted = (service: EmbedService | FontService) =>
+  const admitted = (service: ThirdPartyService) =>
     input.csp !== null &&
     SERVICE_HOSTS[service].some((h) => cspAdmits(input.csp!, h, CSP_FALLBACK[service]));
   const embed = (service: EmbedService) =>
     input.csp === null ? named(service) : admitted(service);
-  const font = (service: FontService) =>
+  const font = (service: FontService | MapService) =>
     named(service) && (input.csp === null || admitted(service));
   const ingest = code.filter((c) => /\bcreateIngest(Action|Endpoint)\s*\(/.test(c));
 
@@ -133,6 +138,7 @@ export function deriveBuildServices(input: {
     youtube: embed("youtube"),
     googleFonts: font("googleFonts"),
     adobeFonts: font("adobeFonts"),
+    openFreeMap: font("openFreeMap"),
   };
 }
 

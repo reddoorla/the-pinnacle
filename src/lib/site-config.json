@@ -1,5 +1,9 @@
 {
   "nav": { "items": [] },
   "footer": { "socials": [] },
-  "privacy": { "legalName": "", "contactEmail": "", "effectiveDate": "" }
+  "privacy": {
+    "legalName": "Reddoor Creative",
+    "contactEmail": "info@reddoorla.com",
+    "effectiveDate": "2026-12-15"
+  }
 }
