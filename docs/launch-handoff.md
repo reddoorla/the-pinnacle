@@ -14,7 +14,8 @@ Each entry in the document's "slots" list is one piece of text or one image, key
 - **Images take their alt text from the image field itself.** When that is empty, Prismic falls back to the media library's alt. The rules and the stat icons beside their own labels are always treated as decorative, whatever their alt says.
 - **The hover photo is `h.hover`.** It is the second photograph that fades in when a pointer is over the aerial band. It is the last slot in the list.
 - **The film is `h.i26`.** It holds a video address (`media_url`) rather than an image.
-- **Some things cannot be changed in Prismic**: the two email addresses, the numbers the phone links dial, and every link target. The slots change only the text shown (see question 1). Each of these is a code edit in `src/lib/frozen-page/frozen/home.html`.
+- **Some things cannot be changed in Prismic**: the numbers the phone links dial, and every other link target. Each of these is a code edit in `src/lib/frozen-page/frozen/home.html`. The two email addresses can be changed in Prismic: slots `h.t23` and `h.t27` set both the address shown and its `mailto:` link, and emptying one removes the link. The phone slots change only the number shown (see question 1).
+- **Deleting a row of the document's `slots` group fails the site's build**, naming the slot the template still needs. To hide a text, empty it instead.
 - **Publishing rebuilds the site** through the Netlify build hook. The change is live a few minutes later.
 
 ## Questions for the client
