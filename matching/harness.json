@@ -1,0 +1,29 @@
+{
+  "ref": "https://www.thepinnacleburbank.com",
+  "cand": "http://localhost:5173",
+  "matrix": [
+    1440,
+    900,
+    834,
+    390
+  ],
+  "threshold": 0.1,
+  "maxHeightDelta": 0.05,
+  "scrollPageTime": 250,
+  "refMark": "9f707371-2399-4950-9293-acb43a97f118",
+  "candMark": "_app/immutable",
+  "selfHosts": [
+    "the-pinnacle.netlify.app"
+  ],
+  "pages": {
+    "home": {
+      "uid": "home",
+      "ref": "/",
+      "cand": "/",
+      "published": "/",
+      "anchors": [],
+      "spec": "home",
+      "group": "nav"
+    }
+  }
+}

@@ -20,10 +20,13 @@ describe("Footer", () => {
 
   // --- columns chrome (per-route override; takes precedence) ---
 
-  it("default: renders the hardcoded copyright (fleet behavior unchanged)", () => {
+  it("default: renders no rights line without an owner or text, and no placeholder name", () => {
     const { container } = render(Footer);
     expect(container.querySelector("footer")).not.toBeNull();
-    expect(container.querySelector("footer")?.textContent).toContain("Company Name");
+    expect(container.querySelector("footer")?.textContent).not.toContain("Company Name");
+    expect(container.querySelector("footer")?.textContent).not.toContain("©");
+    // The privacy link is the footer's own line and always renders.
+    expect(container.querySelector("footer a[href='/privacy']")).not.toBeNull();
   });
 
   it("columns prop renders text items with tel/mailto links", () => {
@@ -114,18 +117,19 @@ describe("Footer", () => {
     expect(getByRole("link", { name: "Burbank Portfolio" })).not.toBeNull();
   });
 
-  it("default branch when columns is empty/undefined (fleet default preserved)", () => {
+  it("default branch when columns is empty/undefined renders no placeholder rights line", () => {
     const { container } = render(Footer, { props: { columns: [] } });
-    expect(container.querySelector("footer")?.textContent).toContain("Company Name");
+    expect(container.querySelector("footer")?.textContent).not.toContain("Company Name");
+    expect(container.querySelector("footer")?.textContent).not.toContain("©");
   });
 
   // --- socials/text chrome (site-config default; used when no columns) ---
 
-  it("falls back to a generic notice with no props", () => {
+  it("renders no generic notice with no props, and no list without socials", () => {
     const { container, queryByRole } = render(Footer);
-    // No socials → no list; the copyright line is always present.
+    // No socials → no list; no owner or text → no rights line.
     expect(container.querySelector("ul")).toBeNull();
-    expect(container.textContent).toContain("Company Name");
+    expect(container.textContent).not.toContain("Company Name");
     expect(queryByRole("list")).toBeNull();
   });
 

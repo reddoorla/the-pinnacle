@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "entertainment",
+    "name": "Entertainment",
+    "color": "#757575",
+    "count": 10
+  },
+  {
+    "slug": "food-and-drink",
+    "name": "Food and Drink",
+    "color": "#757575",
+    "count": 209
+  },
+  {
+    "slug": "hotels",
+    "name": "Hotels",
+    "color": "#424242",
+    "count": 29
+  },
+  {
+    "slug": "office-tenants",
+    "name": "Office Tenants",
+    "color": "#424242",
+    "count": 31
+  },
+  {
+    "slug": "retail",
+    "name": "Retail",
+    "color": "#424242",
+    "count": 19
+  },
+  {
+    "slug": "services",
+    "name": "Services",
+    "color": "#757575",
+    "count": 50
+  },
+  {
+    "slug": "studios",
+    "name": "Studios",
+    "color": "#000000",
+    "count": 19
+  },
+  {
+    "slug": "the-burbank-portfolio",
+    "name": "The Burbank Portfolio",
+    "color": "#0288D1",
+    "count": 9
+  }
+]

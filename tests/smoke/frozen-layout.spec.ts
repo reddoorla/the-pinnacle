@@ -1,0 +1,240 @@
+import { expect, test, type Page } from "@playwright/test";
+import { axe } from "../interaction/axe";
+import { FROZEN_PATH } from "./frozen-route";
+
+// The frozen home page's repairs to live's layout, checked as rendered
+// (src/lib/frozen-page/enhance.ts FROZEN_ENHANCE_CSS; matching/LEDGER.md has
+// each one's measurement against live). Each assertion is the visible outcome,
+// not the rule's text, so a rule that is present but outranked still fails.
+
+async function open(page: Page, width: number) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(FROZEN_PATH);
+  // The slider, map and menu wiring run once the page has hydrated.
+  await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+}
+
+test("the starter's base styles stay off the frozen page", { tag: "@smoke" }, async ({ page }) => {
+  await open(page, 1280);
+  const got = await page.evaluate(() => {
+    const html = getComputedStyle(document.documentElement);
+    const link = document.querySelector("#page-content a")!;
+    return {
+      gutter: html.scrollbarGutter,
+      lineHeight: html.lineHeight,
+      // Tailwind's preflight sets `a{text-decoration:inherit}`; live's links
+      // keep the browser's underline.
+      underline: getComputedStyle(link).textDecorationLine,
+    };
+  });
+  expect(got).toEqual({ gutter: "auto", lineHeight: "normal", underline: "underline" });
+});
+
+test(
+  "the narrow-column headlines stay inside their column from 801 to 1076px, every 25px",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    await open(page, 1100);
+    for (let w = 801; w <= 1100; w += 25) {
+      await page.setViewportSize({ width: w, height: 900 });
+      const over = await page.evaluate(() =>
+        ["#page-block-19-item-0 .text0", "#page-block-5-item-0 .text0"].map((sel) => {
+          const el = document.querySelector(sel)!;
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          return r.getBoundingClientRect().right - el.getBoundingClientRect().right;
+        }),
+      );
+      for (const o of over) expect(o, `overflow at ${w}px`).toBeLessThanOrEqual(0);
+    }
+  },
+);
+
+test(
+  "below live's mobile width the page starts under the 40px menu bar, as live's does",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    for (const width of [320, 390, 800]) {
+      await open(page, width);
+      const gap = await page.evaluate(
+        () =>
+          document.querySelector("#page-block-0")!.getBoundingClientRect().top -
+          document.querySelector("#navigation0")!.getBoundingClientRect().bottom,
+      );
+      expect(gap, `gap under the bar at ${width}px`).toBe(0);
+    }
+  },
+);
+
+test(
+  "the nav's in-page links point at live's targets, without scripts",
+  { tag: "@smoke" },
+  async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    await page.goto(FROZEN_PATH);
+    const targets = await page.evaluate(() =>
+      Object.fromEntries(
+        [...document.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']")].map((a) => [
+          a.textContent!.trim(),
+          a.getAttribute("href"),
+        ]),
+      ),
+    );
+    // Live: Vision /#1, Amenities /#4, Burbank /#16, and Contact Us scrolls to
+    // the footer (its own script), though it shares /#16 with Burbank.
+    expect(targets).toEqual({
+      Vision: "#page-block-1",
+      Amenities: "#page-block-4",
+      Burbank: "#page-block-16",
+      "Contact Us": "#footer0",
+    });
+    for (const href of Object.values(targets))
+      await expect(page.locator(href!), href!).toHaveCount(1);
+    await context.close();
+  },
+);
+
+test(
+  "the mobile menu opens where live's does, with live's link weight",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    await open(page, 390);
+    await page.locator("#navigation0-menuicon").check({ force: true });
+    // The menu button moves with a transition, so read it once it settles. Live
+    // measures top 10px open, at 320, 390 and 800 (2026-12-15, after round 1).
+    await expect
+      .poll(() =>
+        page.evaluate(() => ({
+          top: getComputedStyle(document.querySelector(".navigation0-menu")!).top,
+          weight: getComputedStyle(document.querySelector(".navigation0h-d .navigation0ullia")!)
+            .fontWeight,
+        })),
+      )
+      .toEqual({ top: "10px", weight: "400" });
+  },
+);
+
+test(
+  "keyboard focus shows, and the hidden menu toggle is no Tab stop",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    await open(page, 1280);
+    expect(
+      await page.locator("#navigation0-menuicon").evaluate((e) => getComputedStyle(e).display),
+    ).toBe("none");
+    await page.locator("#page-block-15-right").focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    // The template's `transition150` animates the outline in from its initial
+    // `medium` black, so read it once it settles.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const e = document.activeElement!;
+          const cs = getComputedStyle(e);
+          return { id: e.id, style: cs.outlineStyle, width: cs.outlineWidth };
+        }),
+      )
+      .toEqual({ id: "page-block-15-right", style: "solid", width: "2px" });
+  },
+);
+
+const shownSlides = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("#page-block-15 .caslider > .cagriditem")]
+      .map((e, i) => (e.style.display !== "none" ? i : -1))
+      .filter((i) => i >= 0),
+  );
+
+test(
+  "the gallery steps through its seven slides and keeps one height",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    for (const width of [390, 900, 1280]) {
+      await open(page, width);
+      const heights: number[] = [];
+      const seen: number[] = [];
+      for (let i = 0; i < 7; i++) {
+        heights.push(
+          await page.evaluate(
+            () => document.querySelector("#page-block-15")!.getBoundingClientRect().height,
+          ),
+        );
+        await expect.poll(() => shownSlides(page)).toHaveLength(1);
+        seen.push((await shownSlides(page))[0]!);
+        await page.locator("#page-block-15-right").dispatchEvent("click");
+        await expect.poll(() => shownSlides(page)).toEqual([(i + 1) % 7]);
+      }
+      expect(seen, `slides seen at ${width}px`).toEqual([0, 1, 2, 3, 4, 5, 6]);
+      expect(
+        Math.max(...heights) - Math.min(...heights),
+        `heights at ${width}px`,
+      ).toBeLessThanOrEqual(1);
+    }
+  },
+);
+
+// No request may leave for Blux, Typekit, Google Fonts or Google Maps: the
+// page's faces, images and map are all self-hosted or replaced.
+test(
+  "the frozen page asks no Blux, Typekit or Google host",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    const hosts = new Set<string>();
+    page.on("request", (r) => hosts.add(new URL(r.url()).host));
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(FROZEN_PATH, { waitUntil: "load" });
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForLoadState("networkidle");
+    expect(hosts.size, "requests seen").toBeGreaterThan(0);
+    const forbidden = [...hosts].filter((h) =>
+      /blux|cloudfront\.net|typekit\.net|googleapis\.com|gstatic\.com|google\.com/i.test(h),
+    );
+    expect(forbidden).toEqual([]);
+  },
+);
+
+test(
+  "every obfuscated email address is served decoded, as a working mailto link",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    // Live obfuscates two addresses in four places (two hrefs, two
+    // data-cfemail spans); off Cloudflare the /cdn-cgi/ path 404s and a span
+    // reads "[email protected]".
+    await page.goto(FROZEN_PATH, { waitUntil: "load" });
+    await expect(page.locator('a[href*="cdn-cgi"]')).toHaveCount(0);
+    expect(await page.locator("body").innerText()).not.toMatch(/email\s+protected/i);
+    const mailtos = await page
+      .locator('a[href^="mailto:"]')
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(mailtos).toEqual(
+      expect.arrayContaining(["mailto:Todd.Doney@cbre.com", "mailto:Doug.Marlow@cbre.com"]),
+    );
+  },
+);
+
+// The copper link text (the Visit Website links and "within reach") is 4.5:1
+// or better on white, as the browser paints it. axe reads the colour and the
+// ground and reports each link's ratio, so the test pins neither the colour
+// nor the ground; with the link rule removed, live's copper (2.96:1) fails
+// (LEDGER "[a11y] copper links"). Axe applies the 3:1 large-text threshold to
+// the 32px headline links, so the ratio is checked directly, not by violations.
+test("the copper link text is 4.5:1 or better on white", { tag: "@smoke" }, async ({ page }) => {
+  await open(page, 1280);
+  await expect(page.locator(".frozen-root a.links").first()).toBeVisible();
+  const results = await axe(page)
+    .include(".frozen-root a.links")
+    .withRules(["color-contrast"])
+    .analyze();
+  const ratios = [...results.violations, ...results.passes].flatMap((r) =>
+    r.nodes.flatMap((n) =>
+      n.any.map((c) => (c.data as { contrastRatio?: number } | undefined)?.contrastRatio),
+    ),
+  );
+  expect(ratios.length).toBeGreaterThan(0);
+  for (const ratio of ratios) expect(ratio ?? 0).toBeGreaterThanOrEqual(4.5);
+});

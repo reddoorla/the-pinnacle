@@ -39,6 +39,21 @@ describe("composeTitle", () => {
   });
 });
 
+// The site is The Pinnacle's, not the template's: no page title may carry the
+// template's brand, and the home page's title is the client's name.
+describe("the brand in page titles", () => {
+  it("never puts the Reddoor brand into a composed title", () => {
+    for (const title of [undefined, "", "Contact", "Privacy Policy"]) {
+      expect(composeTitle(title).toLowerCase(), String(title)).not.toContain("reddoor");
+    }
+  });
+
+  it("titles the home page with the client's name", () => {
+    expect(composeTitle(undefined)).toBe("The Pinnacle");
+    expect(SITE_NAME).toBe("The Pinnacle");
+  });
+});
+
 describe("jsonLdScript", () => {
   it("wraps data in an ld+json script tag", () => {
     const out = jsonLdScript({ "@type": "Thing", name: "x" });

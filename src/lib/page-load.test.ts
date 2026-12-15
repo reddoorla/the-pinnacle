@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
-import { NotFoundError, RepositoryNotFoundError } from "@prismicio/client";
+import { NotFoundError, ParsingError, RepositoryNotFoundError } from "@prismicio/client";
 
 import CtaBanner from "$lib/slices/CtaBanner/index.svelte";
 
@@ -31,6 +31,25 @@ describe("loadPage", () => {
     await expect(loadPage(client, "missing")).rejects.toMatchObject({
       status: 404,
     });
+  });
+
+  it("turns the API's parse error for a repository with no page document into a 404", async () => {
+    const client = clientThat(async () => {
+      throw new ParsingError(
+        "[function at(..)] unexpected field 'my.page.uid' on line:1 col:6 in query '[[at(my.page.uid, \"contact\")]]'",
+        "https://x",
+        undefined,
+      );
+    });
+    await expect(loadPage(client, "contact")).rejects.toMatchObject({ status: 404 });
+  });
+
+  it("rethrows any other parse error", async () => {
+    const other = new ParsingError("unexpected field 'my.page.title'", "https://x", undefined);
+    const client = clientThat(async () => {
+      throw other;
+    });
+    await expect(loadPage(client, "about")).rejects.toBe(other);
   });
 
   it("rethrows anything that is not a miss so outages stay loud", async () => {

@@ -809,3 +809,30 @@ Usage: $8.70, 739/71824 tokens, 22114448/447544 cache, rate limit allowed (sessi
 **Review, three rounds, Opus.** Round 1 (two reviewers) was dirty: the "never blocks" finding above, and an unfilled proof table in the PR body, which a concurrent edit had just filled. Round 2 (one reviewer, on the fix) was dirty: the journal pointed at warning-version runs the body did not list yet. Its minors were folded in: a timeout for the check step, and hedged wording on what turns the job red and on Renovate. Round 3 (one reviewer, on the round-2 fix) was clean. Its three wording minors were folded in: a continued step's conclusion reads success, so "a failed step" was wrong, the timeout meant is the job's, and the exit code in the annotation is N, not 1.
 
 Usage: $8.15, 7516/47861 tokens, 24232386/361003 cache, rate limit allowed (session_013FT5PEB99BvUF36zE3FyjE, at 1:51pm PT; it also ran #2319's sixth round and landing)
+
+## 2026-12-15 — The Pinnacle's frozen home page: review rounds 1 to 6, the seed and publish, and the P5 gates (#5, through `5b69401`)
+
+> The first part of this work (the freeze, the pipeline copied from the Tower at `2cfdd12`, the seed's uploads and #4's model delivery) was session_013FT5PEnfJj6Bye3g1N3Y9e's; this entry is its continuation, session_013FT5PCyxQUexXAM8NxcSRZ.
+
+**Why.** The operator's 12-14 switch to frozen pages: live's own markup and CSS, self-hosted, every text and image a Prismic slot. Round 1 had come back dirty with three majors: the footer emails ignored their slots, the seed could not update its own unpublished draft, and a fidelity test was blind to whitespace at a run's edge.
+
+**Six review rounds, three dirty.** Round 1's majors went to a Haiku fixer from a written list. Round 2 found the email fix incomplete: an emptied slot brought the old address back through Cloudflare's payload. Now only Cloudflare's literal placeholder is filled from the payload, and an empty slot leaves plain text with no link. Round 3 found that round 2's fix for a nit had broken the seed's `--assets-only` mode, by moving the `home` lookup ahead of the uploads. Per the round-3 rule I cut it rather than patching the patch (`70ffa5f`), which reopened the nit (filed on #6). Rounds 4 to 6 were fix-scoped and clean. The three faults inherited from the Tower's pipeline are fixed here and filed there as the-tower-burbank#24–26, plus #28 and #29 below.
+
+**The display face.** The operator chose an open substitute for FreightText Pro (Blux's commercial Typekit `lstb`). The fixer's Source Serif 4 put "entertainment." 21px past its column at 801px. I measured ten open serifs on canvas against live's FreightText on its 11 headline lines. Crimson Pro 500 came closest, at 0.975 of FreightText's widths. With it, bands 1, 4, 5 and 19 are live's heights at 1280, 900 and 390; band 19 had been 42px short at 900 with the `serif` fallback. Between those widths a line can wrap at a different word than live's. With either face, a band is off live at 10 of 38 probed widths, by up to 59px. `size-adjust` from 102 to 103% only moved the drift around.
+
+**Beliefs corrected on contact.**
+
+- _The menu test's 40px was "live's" position._ Live, with the menu open, measures `top:10px` at 320, 390 and 800. The pin had been mis-measured; correcting it was not a weakening.
+- _The Content API lists a type only once a document of it exists._ It lists the type at once. What it lacks until a document exists is the type's fields, so a uid lookup answers 400 "unexpected field 'my.X.uid'". That bit twice. The seed's guard read it as "no type" and refused the first `--create` (`625ba61`). And with the real repository named, `/contact` and every unknown path answered 500, because this site has no `page` document (`fd9be03` reads that one error as a 404). The Tower has `page` documents, so it never saw either.
+- _Prismic derives a crop from the url's `rect`._ The Migration API stores the crop from `edit`, and the seed always sent `edit {x:0,y:0}`. So the first publish showed the gallery's two cropped photos from y=0, where live crops from 101 and 67. Nothing in the unit tests could see it: they read the seed's own output. The P5 matching gate did (`page-block-15` at 0.61). My first fix was to send no `edit` at all, on the strength of the Prismic connector's image-shape note, which is about its editor-shape API. Read back from the release draft, the crop was still 0,0. Sending the offset in `edit` stored `rect=0,101,1920,1180` and `rect=0,67,1920,1100` (`bd048a2`). The Tower's one crop is at 0,0, so the bug is latent there (the-tower-burbank#29).
+
+**P5 on the preview of `fd9be03`.**
+
+- Lighthouse mobile, medians of 3 interleaved with live, preview / live: 91/88, 98/81, 100/96, and SEO 66/92. The SEO gap is the noindex header; without `is-crawlable` it is 100/88.
+- axe: 0 serious or critical issues at 1440, 1280, 900 and 390.
+- No sideways scroll from 320 to 1440.
+- Matching gate: 17 of 28 cells pass. The failures are the darkened copper ground and the map (both LEDGER'd), and the gallery crop above.
+
+**Not done, at the hand-off.** The crop fix waits on the operator's second publish of the Migration release. After it: re-gate `page-block-15` and retake the preview screenshots, land #5, then the editor-proof release and "The Pinnacle is launch-ready".
+
+Usage: $37.46, 4089/437305 tokens, 120991983/2081316 cache, rate limit allowed (session_013FT5PCyxQUexXAM8NxcSRZ, at 2:27pm PT).

@@ -73,7 +73,7 @@
   />
 {/snippet}
 
-<footer class="mt-auto w-full px-8 py-12">
+<footer class="mt-auto w-full px-8 py-12 font-light">
   {#if columns?.length}
     <div class="flex flex-col sm:flex-row justify-between gap-8">
       {#each columns as col, colIndex (colIndex)}
@@ -126,12 +126,16 @@
           {/each}
         </ul>
       {/if}
-      <p class="text-sm text-secondary">
-        {text ?? `© ${new Date().getFullYear()} ${owner ?? "Company Name"}`}
-      </p>
+      {#if text || owner}
+        <p class="text-sm text-secondary">
+          {text || `© ${new Date().getFullYear()} ${owner}`}
+        </p>
+      {/if}
     </div>
   {/if}
   <p class="mt-6 text-center text-sm">
-    <a href={PRIVACY_PATH} class="underline hover:opacity-70">Privacy Policy</a>
+    <a href={PRIVACY_PATH} class="inline-flex min-h-6 items-center underline hover:opacity-70">
+      Privacy Policy
+    </a>
   </p>
 </footer>

@@ -235,6 +235,38 @@ describe("deriveBuildServices", () => {
   });
 });
 
+describe("openFreeMap", () => {
+  const MAP_CONFIG = src(
+    "src/lib/slices/BurbankMap/map-config.ts",
+    `export const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";`,
+  );
+  const CSP_WITH_TILES = { ...CSP, "connect-src": ["self", "https://tiles.openfreemap.org"] };
+
+  it("lists the map tiles when the source names the host and the CSP admits it", () => {
+    expect(derive([MAP_CONFIG], CSP_WITH_TILES).openFreeMap).toBe(true);
+  });
+
+  it("lists it from the source alone when the site sets no CSP", () => {
+    expect(derive([MAP_CONFIG], null).openFreeMap).toBe(true);
+  });
+
+  it("does not list it when the source never names the host", () => {
+    expect(derive([HOOK], CSP_WITH_TILES).openFreeMap).toBe(false);
+  });
+
+  it("does not list it from a comment that names the host", () => {
+    const commented = src(
+      "src/lib/slices/BurbankMap/map-config.ts",
+      `// was https://tiles.openfreemap.org/styles/positron\nexport const X = 1;`,
+    );
+    expect(derive([commented], CSP_WITH_TILES).openFreeMap).toBe(false);
+  });
+
+  it("does not list it when the CSP blocks the host, since no visitor's browser reaches it", () => {
+    expect(derive([MAP_CONFIG], CSP).openFreeMap).toBe(false);
+  });
+});
+
 describe("withRuntime", () => {
   const base = derive([]) as BuildServices;
 

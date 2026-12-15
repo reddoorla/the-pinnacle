@@ -1,5 +1,5 @@
 {
-  "name": "sveltekit-prismic-starter-t-lemos",
+  "name": "the-pinnacle",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -21,15 +21,18 @@
     "test:scaffold": "playwright test --grep-invert @smoke",
     "test:e2e": "playwright test",
     "test:a11y": "reddoor-maint audit --only a11y --fail-on-violations",
-    "test:design-rules": "reddoor-maint design-rules --base http://localhost:4173 /contact /privacy",
+    "test:design-rules": "reddoor-maint design-rules --base http://localhost:4173 / /privacy",
     "prismic:gen": "prismic gen types && prismic gen slice-index"
   },
   "reddoor": {
-    "a11yRoutes": []
+    "a11yRoutes": [
+      "/dev/frozen/home"
+    ]
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
     "@eslint/js": "^10.0.1",
+    "@maplibre/maplibre-gl-style-spec": "27.2.0",
     "@playwright/test": "^1.60.0",
     "@sveltejs/adapter-netlify": "^7.0.0",
     "@sveltejs/kit": "^3.0.0",
@@ -68,6 +71,7 @@
     "@reddoorla/maintenance": "^0.122.0",
     "@tailwindcss/vite": "^4.3.0",
     "@zerodevx/svelte-img": "^2.1.2",
+    "maplibre-gl": "^6.22.0",
     "svelte-gestures": "^5.2.2"
   },
   "simple-git-hooks": {

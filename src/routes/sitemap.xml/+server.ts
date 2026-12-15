@@ -10,16 +10,14 @@ export const prerender = false;
 
 /** Indexable routes that exist in the FILESYSTEM rather than in Prismic.
  *
- *  Everything below is discovered by querying the CMS, which structurally
- *  cannot see a hard-coded route — so /contact, linked from the template's own
- *  chrome and returning 200, was missing from the sitemap entirely. It is also
- *  `prerender = false` (a form action cannot live on a prerendered route), so
- *  no build-output census would have caught it either. Emitted even on an
- *  un-wired placeholder clone, because the route exists there too.
+ *  Everything else is discovered by querying the CMS, which structurally
+ *  cannot see a hard-coded route. Today the only one is /privacy, and only
+ *  once its policy is published (PRIVACY_POLICY_DRAFT off): a draft policy is
+ *  kept out of the index.
  *
  *  Only genuinely public, indexable routes belong here — never /dev/*, the
  *  slice simulator or /preview (see NOINDEX_PREFIXES in $lib/seo). */
-const STATIC_ROUTES = ["/contact", ...(PRIVACY_POLICY_DRAFT ? [] : [PRIVACY_PATH])];
+const STATIC_ROUTES = PRIVACY_POLICY_DRAFT ? [] : [PRIVACY_PATH];
 
 export const GET: RequestHandler = async ({ fetch, url }) => {
   const origin = url.origin;

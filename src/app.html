@@ -2,7 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
+    <!-- The Pinnacle's own icon, from the capture (matching/spec/capture/,
+         sha256 pinned in tests/smoke/favicon.spec.ts). Live links w:96 and
+         w:192 renditions; the builder serves both as the same 64x64 file. -->
+    <link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" sizes="64x64" />
+    <link
+      rel="preload"
+      href="%sveltekit.assets%/fonts/montserrat-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%sveltekit.assets%/fonts/crimson-pro-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/favicon.png" />
     <meta name="viewport" content="width=device-width" />
     <!-- The no-JS half of the scroll reveal's first-paint hidden state (app.css,
