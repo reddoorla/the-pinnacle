@@ -39,6 +39,23 @@ describe("frozenSlotsFromDoc", () => {
     expect(slot!.url).toBeUndefined();
   });
 
+  it("keeps a text slot's edge spaces, which carry the words around a link", () => {
+    const [before, after] = frozenSlotsFromDoc([
+      {
+        key: "h.t1",
+        kind: "text",
+        text: [{ type: "paragraph", text: "Every convenience ", spans: [] }],
+      },
+      {
+        key: "h.t2",
+        kind: "text",
+        text: [{ type: "paragraph", text: " FIT Health Club.", spans: [] }],
+      },
+    ]);
+    expect(before.text).toBe("Every convenience ");
+    expect(after.text).toBe(" FIT Health Club.");
+  });
+
   it("renders an empty text slot as &nbsp;, keeping the line live's markup keeps", () => {
     const [blank, spaces] = frozenSlotsFromDoc([
       { key: "h.t10", kind: "text", text: [] },

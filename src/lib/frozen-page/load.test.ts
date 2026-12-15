@@ -49,7 +49,10 @@ describe("buildFrozenData", () => {
 });
 
 describe("buildFrozenData: every token has a slot", () => {
-  const two: FrozenArtifact = { template: "⟦t:s0.t0⟧ ⟦t:s0.t9⟧", styleCss: "" };
+  const two: FrozenArtifact = {
+    template: "⟦t:s0.t0⟧ ⟦t:s0.t9⟧ <i style='background-image:url(⟦i:s0.i7⟧)'></i>",
+    styleCss: "",
+  };
 
   it("throws, naming the missing key, when the document lacks a token's slot", () => {
     const partial: FrozenPageDoc = {
@@ -85,10 +88,28 @@ describe("buildFrozenData: every token has a slot", () => {
             text: [{ type: "paragraph", text: "Hi", spans: [] }] as never,
           },
           { key: "s0.t9", kind: "text", text: [] as never },
+          { key: "s0.i7", kind: "image", image: { url: "https://images.prismic.io/i.jpg" } },
         ],
       },
     };
     expect(() => buildFrozenData(two, full)).not.toThrow();
+  });
+
+  it("throws, naming the image, when only the image row is missing", () => {
+    const noImage: FrozenPageDoc = {
+      uid: "home",
+      data: {
+        slots: [
+          {
+            key: "s0.t0",
+            kind: "text",
+            text: [{ type: "paragraph", text: "Hi", spans: [] }] as never,
+          },
+          { key: "s0.t9", kind: "text", text: [] as never },
+        ],
+      },
+    };
+    expect(() => buildFrozenData(two, noImage)).toThrow("s0.i7");
   });
 });
 

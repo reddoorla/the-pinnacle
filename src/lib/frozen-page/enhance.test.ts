@@ -8,7 +8,6 @@ import {
   fixMenuButton,
   contactToFooter,
   COPPER_GROUNDS,
-  LIVE_ANCHORS,
 } from "./enhance";
 import { substitute } from "./substitute";
 import template from "./frozen/home.html?raw";
@@ -245,7 +244,7 @@ describe("the main landmark", () => {
 describe("live's deep links", () => {
   it("land /#1, /#4 and /#16 on their bands, on the committed template", () => {
     const doc = new DOMParser().parseFromString(enhanceFrozenHtml(template), "text/html");
-    for (const n of LIVE_ANCHORS) {
+    for (const n of ["1", "4", "16"]) {
       const targets = doc.querySelectorAll(`[id="${n}"]`);
       expect(targets.length, `#${n}`).toBe(1);
       expect(targets[0]!.closest('[id^="page-block-"]')?.id, `#${n}`).toBe(`page-block-${n}`);
