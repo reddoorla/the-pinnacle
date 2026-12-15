@@ -39,7 +39,7 @@ Each entry in the document's "slots" list is one piece of text or one image, key
 
 ## For the operator
 
-- **The display face needs a licence decision.** Blux served "lstb" from its own Adobe Fonts kit. It is **FreightText Pro Medium**, a commercial face, unlike the Tower's "ysxc" (Montserrat, open licence). The rebuild does not carry the font file: the serif lines ("Premier office space at the intersection of it all.", the amenity lines) fall back to the browser's serif. The options are a web licence and self-hosting, an open substitute, or keeping serif.
+- **The display face is an open substitute.** Blux served "lstb" from its own Adobe Fonts kit. It is **FreightText Pro Medium**, a commercial face, unlike the Tower's "ysxc" (Montserrat, open licence). Reddoor chose an open substitute on 12-15: the serif lines ("Premier office space at the intersection of it all.", the amenity lines) are set in Crimson Pro Medium (open licence, self-hosted), which keeps every band at live's height. If the client wants live's exact face, a FreightText Pro web licence that allows self-hosting would let us swap it in.
 - **The darkened copper is a look to confirm.** White text sits on the copper gradients, so both ends are darkened to pass contrast (the 12-10 answer: darken under white text). On live even the dark end fails, at 2.53:1 (`matching/LEDGER.md` has each measurement). The copper link text on white is darkened from 2.96:1 to 5.0:1, the theme's own `#9c622f`.
 
 ## Findings on the live site (for the client's information)
