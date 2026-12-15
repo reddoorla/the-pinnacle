@@ -55,3 +55,7 @@ static/maps/
 # The frozen home page is the live page's captured markup and stylesheet: its
 # whitespace is layout (inline-block gaps), so a formatter must never touch it.
 src/lib/frozen-page/frozen/
+# The seed's inputs, kept as the freezer and the live server wrote them
+# (scripts/seed/seed-frozen-home.mjs): the template is byte-compared with the
+# page's own copy, and the live page is the fidelity test's reference.
+scripts/seed/freeze/

@@ -1,0 +1,980 @@
+{
+  "site": "the-pinnacle",
+  "uid": "home",
+  "title": "The Pinnacle - The Pinnacle",
+  "metaTitle": "The Pinnacle",
+  "metaImageUrl": "http://d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1000/cc9a1835-faba-4784-8c88-9155bbb7d086.jpg",
+  "fontLinks": [
+    "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700&lang=en",
+    "https://fonts.googleapis.com/css?family=Google+Sans+Text:400&text=%E2%86%90%E2%86%92%E2%86%91%E2%86%93&lang=en",
+    "https://fonts.googleapis.com/css?family=Montserrat:300,regular,600&display=swap"
+  ],
+  "slots": [
+    {
+      "key": "h.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1537/57700c56-287e-4ca7-8259-4a0df83ae0e2.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/cc9a1835-faba-4784-8c88-9155bbb7d086.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1537/3032fe0d-a2db-4210-8565-1573bfe1ee9d.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:3840/8deab325-3fb5-414f-b946-586cb6571ec9.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i5",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/bac3b20a-fd22-49ad-82a2-9e8d3a845483.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i6",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/33241c77-5532-4c0e-aaa4-c62e4ecb392b.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i7",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:3800/e6a4bfe7-5c63-492b-ac47-4bc3bfc5c28c.jpg",
+      "section": "h"
+    },
+    {
+      "key": "s0.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s0"
+    },
+    {
+      "key": "s0.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:378/3884d0d4-7340-456e-9aa5-d57b81bdf846.png",
+      "section": "s0"
+    },
+    {
+      "key": "s0.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:377/a55b6e53-3cad-489f-9ddd-2cbe41a53ecc.png",
+      "section": "s0"
+    },
+    {
+      "key": "s0.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:377/7d5e1045-2c75-4725-a14e-ca40f3d479f9.png",
+      "section": "s0"
+    },
+    {
+      "key": "s0.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:288/2d9c46d6-217d-45e3-bab0-f0d3c36d3447.png",
+      "section": "s0"
+    },
+    {
+      "key": "s1.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:4000/cbe010aa-f1f5-4527-920e-6172631831d1.jpg",
+      "section": "s1"
+    },
+    {
+      "key": "s2.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/9416c083-9966-4e27-bf2c-c9d892fc3ace.jpg",
+      "section": "s2"
+    },
+    {
+      "key": "h.i8",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1037/da1599b5-0a6e-488f-b90e-3285f526fa91.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i9",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:3300/63612b66-77dc-4fc0-8e4b-666b21d00b03.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i10",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:790/63ebde6a-24b1-4c85-8968-cc3be93fd800.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i11",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1102/f645230d-3eaa-40e2-87d9-435ec89d6404.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i12",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:3300/269773fc-f678-45ac-bfff-5025829b74d3.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i13",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1645/0d479120-aedb-4e72-b182-ad61d9e40a08.png",
+      "section": "h"
+    },
+    {
+      "key": "s4.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/25578c26-da12-4eaa-ac2a-c3f060d14e12.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/a6022ce9-1b21-4522-89a7-e24ed1e89851.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:3800/ab3e56d9-b2a6-427d-8911-9fcc2aa5234a.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i5",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i6",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/8f0a4144-8e23-48e0-826c-18a948f17098.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i7",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i8",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/6f8c3920-5a0d-459c-a455-480e9c4dfa9d.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i9",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i10",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/27a69bb0-1879-4e7f-ae16-607aee766b8d.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i11",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i12",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/b316f884-ca84-4ff9-aea0-be1b9463816b.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i13",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "h.i14",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1183/f4d5a5fe-fd7a-49f2-a4d9-4d5eceb6c3b9.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i15",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:223/cfc17af2-ff1f-40a4-a5bf-4123cd5f355c.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i16",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:283/966adedb-0315-4afd-b070-8c89f8792267.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i17",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1920/7077c5e8-6f82-46eb-bdb0-71cb826205c6.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i18",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:5774/16316f95-3d19-4d3a-ad32-f03426ee4da6.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i19",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1921/820a0f4b-69ac-4279-97a8-5fa713a0004a.jpg",
+      "section": "h"
+    },
+    {
+      "key": "s5.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/db439fcd-df53-4894-a87f-bb1b98f98d91.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/de478436-f1b1-40c3-8d0f-d7599d8bacab.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:851/e1337e00-27f1-40e5-8801-30353c804183.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/4f2619da-0d91-42ab-bb76-0ee015e83f3a.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/a1e217b5-d14d-416c-ad7c-93f95f7fd61b.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i5",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/1dce1722-23da-4259-ae7e-baaed1742212.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i6",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/da4e8404-6333-4210-b6fe-9ce134331d69.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i7",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/df2fa98c-23a8-4ccc-8ef7-8daf096a7add.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i8",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/11b3d7f2-0273-4291-a66f-a528abca5e96.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i9",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/66db2c40-20e8-4296-a69f-4cc990352452.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i10",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/93c1faff-879a-4c1d-aaa9-1b420fe1b91d.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i11",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/6faeeacd-e264-4939-83d8-50590a860eb2.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i12",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/839bb9bf-1f07-4283-8d5e-006463997155.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i13",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/0ddc2bf9-743a-428c-bdca-7402b0c6054a.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i14",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/c4d6a8a7-00ef-4274-b45a-aa0991420a1a.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i15",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/fa1e0f8c-adbd-4d30-a595-8442997c6535.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i16",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/e06f5f0b-17db-4307-bdf9-605416906fbe.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i17",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/54e5cdca-15b9-4a89-8f6a-cfd3a608a97c.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i18",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1702/c5099e50-1fcd-42c5-98a6-ba759c87d176.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i19",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1701/40e81183-f3c5-4ee1-b238-dccedd92bc07.png",
+      "section": "s5"
+    },
+    {
+      "key": "h.i20",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1537/57700c56-287e-4ca7-8259-4a0df83ae0e2.jpg",
+      "section": "h"
+    },
+    {
+      "key": "h.i21",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:40/bf56be7d-863c-4f44-8247-6d92ea7762a9.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i22",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1183/f4d5a5fe-fd7a-49f2-a4d9-4d5eceb6c3b9.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i23",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:96/from:jpg/45406584-b1b3-4ae8-9266-f99b5d4c7081.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i24",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:192/from:jpg/45406584-b1b3-4ae8-9266-f99b5d4c7081.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i25",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:192/from:jpg/45406584-b1b3-4ae8-9266-f99b5d4c7081.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i26",
+      "kind": "image",
+      "url": "//dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/57a72894-a543-4169-b1b0-0b331941fcae.mp4",
+      "section": "h"
+    },
+    {
+      "key": "h.t0",
+      "kind": "text",
+      "text": "<!DOCTYPE html>",
+      "section": "h"
+    },
+    {
+      "key": "h.t1",
+      "kind": "text",
+      "text": "Vision",
+      "section": "h"
+    },
+    {
+      "key": "h.t2",
+      "kind": "text",
+      "text": "Amenities",
+      "section": "h"
+    },
+    {
+      "key": "h.t3",
+      "kind": "text",
+      "text": "Burbank",
+      "section": "h"
+    },
+    {
+      "key": "h.t4",
+      "kind": "text",
+      "text": "Contact Us",
+      "section": "h"
+    },
+    {
+      "key": "h.t5",
+      "kind": "text",
+      "text": "Premier office space at the intersection of it all.",
+      "section": "h"
+    },
+    {
+      "key": "h.t6",
+      "kind": "text",
+      "text": "Location",
+      "section": "h"
+    },
+    {
+      "key": "h.t7",
+      "kind": "text",
+      "text": "The Pinnacle is located in the heart of the Media Capital of the World, in close proximity to The Walt Disney Company, Warner Brothers, and Comcast NBCUniversal main studio lots and corporate headquarters.",
+      "section": "h"
+    },
+    {
+      "key": "h.t8",
+      "kind": "text",
+      "text": "Amenities",
+      "section": "h"
+    },
+    {
+      "key": "h.t9",
+      "kind": "text",
+      "text": "Every convenience ",
+      "section": "h"
+    },
+    {
+      "key": "h.t10",
+      "kind": "text",
+      "text": "within reach",
+      "section": "h"
+    },
+    {
+      "key": "h.t11",
+      "kind": "text",
+      "text": "Take a class and break a sweat inside the",
+      "section": "h"
+    },
+    {
+      "key": "h.t12",
+      "kind": "text",
+      "text": " FIT Health Club.",
+      "section": "h"
+    },
+    {
+      "key": "h.t13",
+      "kind": "text",
+      "text": "Enjoy a bite at Olive &amp; Thyme or grab a drink next door at Morton's.",
+      "section": "h"
+    },
+    {
+      "key": "s0.t0",
+      "kind": "text",
+      "text": "Make a statement at The Pinnacle.",
+      "section": "s0"
+    },
+    {
+      "key": "s0.t1",
+      "kind": "text",
+      "text": "4.36 TOTAL ACRES",
+      "section": "s0"
+    },
+    {
+      "key": "s0.t2",
+      "kind": "text",
+      "text": "625,000 TOTAL SF",
+      "section": "s0"
+    },
+    {
+      "key": "s0.t3",
+      "kind": "text",
+      "text": "6 STORIES EACH",
+      "section": "s0"
+    },
+    {
+      "key": "s0.t4",
+      "kind": "text",
+      "text": "4 PARKING LEVELS",
+      "section": "s0"
+    },
+    {
+      "key": "s1.t0",
+      "kind": "text",
+      "text": "3400 West Olive Ave",
+      "section": "s1"
+    },
+    {
+      "key": "s1.t1",
+      "kind": "text",
+      "text": "400,000 SF",
+      "section": "s1"
+    },
+    {
+      "key": "s1.t2",
+      "kind": "text",
+      "text": "6 Stories",
+      "section": "s1"
+    },
+    {
+      "key": "s1.t3",
+      "kind": "text",
+      "text": "Pinnacle I",
+      "section": "s1"
+    },
+    {
+      "key": "s2.t0",
+      "kind": "text",
+      "text": "Pinnacle II",
+      "section": "s2"
+    },
+    {
+      "key": "s2.t1",
+      "kind": "text",
+      "text": "3300 West Olive Ave",
+      "section": "s2"
+    },
+    {
+      "key": "s2.t2",
+      "kind": "text",
+      "text": "225,000 SF",
+      "section": "s2"
+    },
+    {
+      "key": "s2.t3",
+      "kind": "text",
+      "text": "6 Stories",
+      "section": "s2"
+    },
+    {
+      "key": "s3.t0",
+      "kind": "text",
+      "text": "Stacking Plans",
+      "section": "s3"
+    },
+    {
+      "key": "s4.t0",
+      "kind": "text",
+      "text": "PInnacle I",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t1",
+      "kind": "text",
+      "text": "Lobby",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t2",
+      "kind": "text",
+      "text": "PInnacle II",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t3",
+      "kind": "text",
+      "text": "Lobby",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t4",
+      "kind": "text",
+      "text": "dining",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t5",
+      "kind": "text",
+      "text": "Olive &amp; Thyme",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t6",
+      "kind": "text",
+      "text": "Exterior Plaza",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t7",
+      "kind": "text",
+      "text": "Outdoor Seating",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t8",
+      "kind": "text",
+      "text": "Exterior Plaza",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t9",
+      "kind": "text",
+      "text": "Outdoor Seating",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t10",
+      "kind": "text",
+      "text": "Fit health Club",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t11",
+      "kind": "text",
+      "text": "Table Tennis",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t12",
+      "kind": "text",
+      "text": "FIT Health Club",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t13",
+      "kind": "text",
+      "text": "Locker Room",
+      "section": "s4"
+    },
+    {
+      "key": "h.t14",
+      "kind": "text",
+      "text": "A collection of 13 buildings offering premier office space among the biggest names in entertainment. Explore 3,200,000 SF of endless possibilities.",
+      "section": "h"
+    },
+    {
+      "key": "h.t15",
+      "kind": "text",
+      "text": "THE CITY OF BURBANK",
+      "section": "h"
+    },
+    {
+      "key": "h.t16",
+      "kind": "text",
+      "text": "A bustling city filled with creativity and talent, Burbank is the media capital of the world, hosting major studios and businesses. Burbank offers immediate access to dining, shopping, hotels, entertainment, and ranks as #16 of safest cities in America.",
+      "section": "h"
+    },
+    {
+      "key": "h.t17",
+      "kind": "text",
+      "text": "Be part of the community among the biggest names in entertainment.",
+      "section": "h"
+    },
+    {
+      "key": "h.t18",
+      "kind": "text",
+      "text": "Fly, surf, ski, all within an hour away. Plus every business partner is around the corner.",
+      "section": "h"
+    },
+    {
+      "key": "h.t19",
+      "kind": "text",
+      "text": "Day or night, Burbank delights with vibrant energy and one-of-a-kind character.",
+      "section": "h"
+    },
+    {
+      "key": "s5.t0",
+      "kind": "text",
+      "text": "The Burbank Portfolio",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t1",
+      "kind": "text",
+      "text": "Studio And Offices",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t2",
+      "kind": "text",
+      "text": "Retail And Dining",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t3",
+      "kind": "text",
+      "text": "Hotel And Services",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t4",
+      "kind": "text",
+      "text": "The Pointe",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t5",
+      "kind": "text",
+      "text": "2900 West Alameda Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t6",
+      "kind": "text",
+      "text": "Burbank, CA 91505",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t7",
+      "kind": "text",
+      "text": "Visit Website",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t8",
+      "kind": "text",
+      "text": "The Tower",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t9",
+      "kind": "text",
+      "text": "3900 West Alameda Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t10",
+      "kind": "text",
+      "text": "Burbank, CA 91505",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t11",
+      "kind": "text",
+      "text": "Visit Website",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t12",
+      "kind": "text",
+      "text": "The Pinnacle I",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t13",
+      "kind": "text",
+      "text": "3400 West Olive Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t14",
+      "kind": "text",
+      "text": "Burbank, CA 91505",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t15",
+      "kind": "text",
+      "text": "Visit Website",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t16",
+      "kind": "text",
+      "text": "The Pinnacle II",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t17",
+      "kind": "text",
+      "text": "3300 West Olive Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t18",
+      "kind": "text",
+      "text": "Burbank, CA 91505",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t19",
+      "kind": "text",
+      "text": "Visit Website",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t20",
+      "kind": "text",
+      "text": "3800 Alameda",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t21",
+      "kind": "text",
+      "text": "3800 Alameda Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t22",
+      "kind": "text",
+      "text": "Burbank, CA 91505",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t23",
+      "kind": "text",
+      "text": "Visit Website",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t24",
+      "kind": "text",
+      "text": "Media Studios",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t25",
+      "kind": "text",
+      "text": "3100 Thornton Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t26",
+      "kind": "text",
+      "text": "2255 &amp; 2233 Ontario Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t27",
+      "kind": "text",
+      "text": "3333 &amp; 3355 Empire Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t28",
+      "kind": "text",
+      "text": "Burbank, CA 91504",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t29",
+      "kind": "text",
+      "text": "Visit Website",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t30",
+      "kind": "text",
+      "text": "Central Park",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t31",
+      "kind": "text",
+      "text": "3500 West Olive Ave",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t32",
+      "kind": "text",
+      "text": "Burbank, CA 91505",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t33",
+      "kind": "text",
+      "text": "Visit Website",
+      "section": "s5"
+    },
+    {
+      "key": "s6.t0",
+      "kind": "text",
+      "text": "Come Be A Part Of It.",
+      "section": "s6"
+    },
+    {
+      "key": "h.t20",
+      "kind": "text",
+      "text": "Leasing Team",
+      "section": "h"
+    },
+    {
+      "key": "h.t21",
+      "kind": "text",
+      "text": "Todd Doney",
+      "section": "h"
+    },
+    {
+      "key": "h.t22",
+      "kind": "text",
+      "text": "213.613.3330",
+      "section": "h"
+    },
+    {
+      "key": "h.t23",
+      "kind": "text",
+      "text": "[email&nbsp;protected]",
+      "section": "h"
+    },
+    {
+      "key": "h.t24",
+      "kind": "text",
+      "text": "Lic. 00852254",
+      "section": "h"
+    },
+    {
+      "key": "h.t25",
+      "kind": "text",
+      "text": "Doug Marlow",
+      "section": "h"
+    },
+    {
+      "key": "h.t26",
+      "kind": "text",
+      "text": "818.502.6707",
+      "section": "h"
+    },
+    {
+      "key": "h.t27",
+      "kind": "text",
+      "text": "[email&nbsp;protected]",
+      "section": "h"
+    },
+    {
+      "key": "h.t28",
+      "kind": "text",
+      "text": "Lic. 00950434",
+      "section": "h"
+    },
+    {
+      "key": "h.t29",
+      "kind": "text",
+      "text": "A Property Within",
+      "section": "h"
+    }
+  ]
+}
