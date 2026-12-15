@@ -1,0 +1,708 @@
+{
+  "ref": "https://www.thepinnacleburbank.com",
+  "host": "blux",
+  "bluxSiteId": "9f707371-2399-4950-9293-acb43a97f118",
+  "capturedAt": "2026-12-15T18:12:08.322Z",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 143597,
+      "sha256": "231eea6cfaf0f13cebae14e64e53cd98215914b01ba9312a350d597b7e08529e",
+      "savedSha256": "39fc463db4a1700cdb26d830d0280788320f6ab61bf744fe4732ef14603aefcb",
+      "keysRedacted": 1,
+      "title": "The Pinnacle - The Pinnacle",
+      "media": [
+        "57700c56-287e-4ca7-8259-4a0df83ae0e2.jpg",
+        "cc9a1835-faba-4784-8c88-9155bbb7d086.jpg",
+        "3032fe0d-a2db-4210-8565-1573bfe1ee9d.png",
+        "26d897db-58c4-444d-a195-9369a7c01b62.png",
+        "8deab325-3fb5-414f-b946-586cb6571ec9.jpg",
+        "bac3b20a-fd22-49ad-82a2-9e8d3a845483.jpg",
+        "33241c77-5532-4c0e-aaa4-c62e4ecb392b.jpg",
+        "e6a4bfe7-5c63-492b-ac47-4bc3bfc5c28c.jpg",
+        "3884d0d4-7340-456e-9aa5-d57b81bdf846.png",
+        "a55b6e53-3cad-489f-9ddd-2cbe41a53ecc.png",
+        "7d5e1045-2c75-4725-a14e-ca40f3d479f9.png",
+        "2d9c46d6-217d-45e3-bab0-f0d3c36d3447.png",
+        "cbe010aa-f1f5-4527-920e-6172631831d1.jpg",
+        "9416c083-9966-4e27-bf2c-c9d892fc3ace.jpg",
+        "da1599b5-0a6e-488f-b90e-3285f526fa91.png",
+        "63612b66-77dc-4fc0-8e4b-666b21d00b03.png",
+        "63ebde6a-24b1-4c85-8968-cc3be93fd800.png",
+        "f645230d-3eaa-40e2-87d9-435ec89d6404.png",
+        "269773fc-f678-45ac-bfff-5025829b74d3.png",
+        "0d479120-aedb-4e72-b182-ad61d9e40a08.png",
+        "25578c26-da12-4eaa-ac2a-c3f060d14e12.jpg",
+        "a6022ce9-1b21-4522-89a7-e24ed1e89851.jpg",
+        "ab3e56d9-b2a6-427d-8911-9fcc2aa5234a.jpg",
+        "8f0a4144-8e23-48e0-826c-18a948f17098.jpg",
+        "6f8c3920-5a0d-459c-a455-480e9c4dfa9d.jpg",
+        "27a69bb0-1879-4e7f-ae16-607aee766b8d.jpg",
+        "b316f884-ca84-4ff9-aea0-be1b9463816b.jpg",
+        "f4d5a5fe-fd7a-49f2-a4d9-4d5eceb6c3b9.png",
+        "cfc17af2-ff1f-40a4-a5bf-4123cd5f355c.png",
+        "966adedb-0315-4afd-b070-8c89f8792267.png",
+        "7077c5e8-6f82-46eb-bdb0-71cb826205c6.jpg",
+        "16316f95-3d19-4d3a-ad32-f03426ee4da6.jpg",
+        "820a0f4b-69ac-4279-97a8-5fa713a0004a.jpg",
+        "db439fcd-df53-4894-a87f-bb1b98f98d91.png",
+        "de478436-f1b1-40c3-8d0f-d7599d8bacab.png",
+        "e1337e00-27f1-40e5-8801-30353c804183.png",
+        "4f2619da-0d91-42ab-bb76-0ee015e83f3a.png",
+        "a1e217b5-d14d-416c-ad7c-93f95f7fd61b.png",
+        "1dce1722-23da-4259-ae7e-baaed1742212.png",
+        "da4e8404-6333-4210-b6fe-9ce134331d69.png",
+        "df2fa98c-23a8-4ccc-8ef7-8daf096a7add.png",
+        "11b3d7f2-0273-4291-a66f-a528abca5e96.png",
+        "66db2c40-20e8-4296-a69f-4cc990352452.png",
+        "93c1faff-879a-4c1d-aaa9-1b420fe1b91d.png",
+        "6faeeacd-e264-4939-83d8-50590a860eb2.png",
+        "839bb9bf-1f07-4283-8d5e-006463997155.png",
+        "0ddc2bf9-743a-428c-bdca-7402b0c6054a.png",
+        "c4d6a8a7-00ef-4274-b45a-aa0991420a1a.png",
+        "fa1e0f8c-adbd-4d30-a595-8442997c6535.png",
+        "e06f5f0b-17db-4307-bdf9-605416906fbe.png",
+        "54e5cdca-15b9-4a89-8f6a-cfd3a608a97c.png",
+        "c5099e50-1fcd-42c5-98a6-ba759c87d176.png",
+        "40e81183-f3c5-4ee1-b238-dccedd92bc07.png",
+        "bf56be7d-863c-4f44-8247-6d92ea7762a9.png"
+      ],
+      "mediaSite": {
+        "26d897db-58c4-444d-a195-9369a7c01b62.png": "48547cc1-bd7a-48ac-b9bd-b3a23118e374",
+        "f4d5a5fe-fd7a-49f2-a4d9-4d5eceb6c3b9.png": "48547cc1-bd7a-48ac-b9bd-b3a23118e374",
+        "cfc17af2-ff1f-40a4-a5bf-4123cd5f355c.png": "48547cc1-bd7a-48ac-b9bd-b3a23118e374",
+        "966adedb-0315-4afd-b070-8c89f8792267.png": "48547cc1-bd7a-48ac-b9bd-b3a23118e374",
+        "bf56be7d-863c-4f44-8247-6d92ea7762a9.png": "48547cc1-bd7a-48ac-b9bd-b3a23118e374"
+      },
+      "video": [
+        "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/57a72894-a543-4169-b1b0-0b331941fcae.mp4"
+      ]
+    }
+  ],
+  "kml": [
+    {
+      "layer": "Hotels",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=8rJ0fKhImbs"
+    },
+    {
+      "layer": "Food_And_Drink",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=dqcWdasb9-8"
+    },
+    {
+      "layer": "Retail",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=58NHVxQwLlc"
+    },
+    {
+      "layer": "Services",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Sv_E02Q8vjc"
+    },
+    {
+      "layer": "Entertainment",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=5Exqy6xPvW4"
+    },
+    {
+      "layer": "Office_Tenants",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Xf3l8pFzy4s"
+    },
+    {
+      "layer": "Studios",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=avheVKZTvpo"
+    },
+    {
+      "layer": "The_Burbank_Portfolio",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=lq--xeECBoM"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "lstb",
+      "weight": "500",
+      "style": "normal",
+      "url": "https://use.typekit.net/af/463b3c/000000000000000077359fbd/31/l?subset_id=2&fvd=n5&v=3"
+    }
+  ],
+  "files": [
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/57700c56-287e-4ca7-8259-4a0df83ae0e2.jpg",
+      "notCommitted": true,
+      "bytes": 93907,
+      "sha256": "7e10279d99b161f87a609ae5e5a583c4ebf2ae1d32ae4d378cec936b39e61f3a",
+      "type": "image/jpeg",
+      "title": "Logo-Blue.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/cc9a1835-faba-4784-8c88-9155bbb7d086.jpg",
+      "notCommitted": true,
+      "bytes": 1040903,
+      "sha256": "3ec48b492d6e8a0eb95949947e0e9f567e79938b44f161cde4905fc84c5e9ea3",
+      "type": "image/jpeg",
+      "title": "3300-3400_W_Olive_055@1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/3032fe0d-a2db-4210-8565-1573bfe1ee9d.png",
+      "notCommitted": true,
+      "bytes": 7619,
+      "sha256": "bfcf903e6c2a0eb2d1251b5b07305883816a8d25ebdee25383676cfcf03529ac",
+      "type": "image/png",
+      "title": "Logo-White@2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "notCommitted": true,
+      "bytes": 127,
+      "sha256": "bd34f2265c2fb10f8f4a5d1facff4d0b73e81d0e7ecba2589d15c65251d52495",
+      "type": "image/png",
+      "title": "Line-50px.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/8deab325-3fb5-414f-b946-586cb6571ec9.jpg",
+      "notCommitted": true,
+      "bytes": 3128281,
+      "sha256": "7be18a2f6d414795d81e4c58c79644c14b1b22e72f45e4fe445ec5ea5bc66888",
+      "type": "image/jpeg",
+      "title": "Pinnacle-Aerial Screen-1.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/bac3b20a-fd22-49ad-82a2-9e8d3a845483.jpg",
+      "notCommitted": true,
+      "bytes": 1816151,
+      "sha256": "689e6d29683b5db9909858036c8dd0990eaa0216e8f473a75680ff8ea1316f7a",
+      "type": "image/jpeg",
+      "title": "Pinnacle-12.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/33241c77-5532-4c0e-aaa4-c62e4ecb392b.jpg",
+      "notCommitted": true,
+      "bytes": 614695,
+      "sha256": "2d8e0efc8e7848d14b809c7297c7818217a2a414e94f135f4179be3e56dabc1c",
+      "type": "image/jpeg",
+      "title": "Ⓒ2023 RMS_7M4A2324@1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/e6a4bfe7-5c63-492b-ac47-4bc3bfc5c28c.jpg",
+      "notCommitted": true,
+      "bytes": 5057736,
+      "sha256": "4ae3ca29f091dbe16418860166e32ce378a172c0e45bb04251f9a33cc5667d08",
+      "type": "image/jpeg",
+      "title": "olive-thyme-010-cliffwilliam-_CWF0970.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/3884d0d4-7340-456e-9aa5-d57b81bdf846.png",
+      "notCommitted": true,
+      "bytes": 9163,
+      "sha256": "634a2642c1a5c0880644b56acc7df7a1d4b782547d6478cc9812f3e63943609b",
+      "type": "image/png",
+      "title": "Icon-Acre@2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/a55b6e53-3cad-489f-9ddd-2cbe41a53ecc.png",
+      "notCommitted": true,
+      "bytes": 7704,
+      "sha256": "e7e98427a18a72674450dceba21c4b838c4eb38a2f59740a8cc54b7d64b48ee4",
+      "type": "image/png",
+      "title": "Icon-SF@2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/7d5e1045-2c75-4725-a14e-ca40f3d479f9.png",
+      "notCommitted": true,
+      "bytes": 8776,
+      "sha256": "bdd0f898ebba1c667ca9da24b7652b9b242ca8dce91b1c57fe9f40387113b3c2",
+      "type": "image/png",
+      "title": "Icon-Stories@2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/2d9c46d6-217d-45e3-bab0-f0d3c36d3447.png",
+      "notCommitted": true,
+      "bytes": 4968,
+      "sha256": "d485ceaf555fb488d76024fe94afdcac9edaced8ca5061fbd947a64bc58cfcc9",
+      "type": "image/png",
+      "title": "Icon-Parking@2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/cbe010aa-f1f5-4527-920e-6172631831d1.jpg",
+      "notCommitted": true,
+      "bytes": 8468727,
+      "sha256": "4319d9eb1f48f143df4f356b84417885149dfc297244ddd17e6a90619498ce2e",
+      "type": "image/jpeg",
+      "title": "3300-3400_W_Olive_017.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/9416c083-9966-4e27-bf2c-c9d892fc3ace.jpg",
+      "notCommitted": true,
+      "bytes": 1287936,
+      "sha256": "66471a856a91ee1a7843973747ed0b057f56d57da431f6e97718dfcec93a816c",
+      "type": "image/jpeg",
+      "title": "3300-3400_W_Olive_023.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/da1599b5-0a6e-488f-b90e-3285f526fa91.png",
+      "notCommitted": true,
+      "bytes": 6796,
+      "sha256": "5844c90722929ec7ed2846551a006aeb00828abf1bf5908a660c2b441c318426",
+      "type": "image/png",
+      "title": "PN I.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/63612b66-77dc-4fc0-8e4b-666b21d00b03.png",
+      "notCommitted": true,
+      "bytes": 345088,
+      "sha256": "e808fa90d9f1a41a0d0a5e1d17df7e6042c69dc22e3fa794026a3ce712dbedb1",
+      "type": "image/png",
+      "title": "Pinnacle I.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/63ebde6a-24b1-4c85-8968-cc3be93fd800.png",
+      "notCommitted": true,
+      "bytes": 12376,
+      "sha256": "859c771392742e7f70698a84bdc05d92c55e74c6c6b97f5226b9778b4f60c65a",
+      "type": "image/png",
+      "title": "Pinn 1-Info.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/f645230d-3eaa-40e2-87d9-435ec89d6404.png",
+      "notCommitted": true,
+      "bytes": 6962,
+      "sha256": "42e43a80304a3f3428222f73d6b5aef0fc2c544dcd69423118e7730cc2556a20",
+      "type": "image/png",
+      "title": "PN II.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/269773fc-f678-45ac-bfff-5025829b74d3.png",
+      "notCommitted": true,
+      "bytes": 297021,
+      "sha256": "987d77a81a1e07bf9078781b2dc64602697add8deca0dcf918c9a46bcfc28fe2",
+      "type": "image/png",
+      "title": "Pinnacle II.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/0d479120-aedb-4e72-b182-ad61d9e40a08.png",
+      "notCommitted": true,
+      "bytes": 26983,
+      "sha256": "14f593f8a4554e5be7f9c7279a128dcdf482dbfa162402f5e26b6e6dad979b33",
+      "type": "image/png",
+      "title": "Pinn 2-Info.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/25578c26-da12-4eaa-ac2a-c3f060d14e12.jpg",
+      "notCommitted": true,
+      "bytes": 625595,
+      "sha256": "17a21b9eee96ec463f8ff9b003e112fb16a0d4242cf09bfe9956e2a3cfaaa5ee",
+      "type": "image/jpeg",
+      "title": "Ⓒ2023 RMS_7M4A1664@1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/a6022ce9-1b21-4522-89a7-e24ed1e89851.jpg",
+      "notCommitted": true,
+      "bytes": 523794,
+      "sha256": "c4c646819d9b74f336549075b302a155ba1dfea01d127e7d57fb7a8c368ddbde",
+      "type": "image/jpeg",
+      "title": "Ⓒ2023 RMS_7M4A1760@1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/ab3e56d9-b2a6-427d-8911-9fcc2aa5234a.jpg",
+      "notCommitted": true,
+      "bytes": 5034812,
+      "sha256": "ddf059b9a2dc4f8692aa1d1c8b286fe6c886577ce29fc378ff444bc6cca3d8d2",
+      "type": "image/jpeg",
+      "title": "olive-thyme-025-cliffwilliam-_CWF1081.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/8f0a4144-8e23-48e0-826c-18a948f17098.jpg",
+      "notCommitted": true,
+      "bytes": 1326539,
+      "sha256": "a663e6bc7c5c824ecf5b4de67454b3fb61ccc9a9a9adf56dfcc96005a977dd31",
+      "type": "image/jpeg",
+      "title": "Ⓒ2023 RMS_7M4A1963@1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/6f8c3920-5a0d-459c-a455-480e9c4dfa9d.jpg",
+      "notCommitted": true,
+      "bytes": 2336128,
+      "sha256": "5e61461613dba3ce848239bde561626dd955cf95f87749a2dc34d2da65f965d0",
+      "type": "image/jpeg",
+      "title": "pinnacle-landscaping-053-cliffwilliam-_CWF3795-web.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/27a69bb0-1879-4e7f-ae16-607aee766b8d.jpg",
+      "notCommitted": true,
+      "bytes": 479057,
+      "sha256": "3064b10f29dcef321b3880fc14c63d897c742ef33a500836eef457ec4f14cc4b",
+      "type": "image/jpeg",
+      "title": "Ⓒ2023 RMS_7M4A2374@1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/b316f884-ca84-4ff9-aea0-be1b9463816b.jpg",
+      "notCommitted": true,
+      "bytes": 538913,
+      "sha256": "dc97bea7b16fce00f101338a18c48944651a85feab8cb469b5d624e26825fcdd",
+      "type": "image/jpeg",
+      "title": "Ⓒ2023 RMS_7M4A2437@1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/f4d5a5fe-fd7a-49f2-a4d9-4d5eceb6c3b9.png",
+      "notCommitted": true,
+      "bytes": 12638,
+      "sha256": "6889ffcb3793f77dde3ddff3ce9e9e2cfb957484fe0745f452e34b3ee675a863",
+      "type": "image/png",
+      "title": "TBP-Outline-Web.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/cfc17af2-ff1f-40a4-a5bf-4123cd5f355c.png",
+      "notCommitted": true,
+      "bytes": 2661,
+      "sha256": "45f34c43e7f5967cf34a7a184c757ce14f32c16878cb98b892693f80f6892730",
+      "type": "image/png",
+      "title": "worthe.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/966adedb-0315-4afd-b070-8c89f8792267.png",
+      "notCommitted": true,
+      "bytes": 4415,
+      "sha256": "b3924d9731e96ccd17d6c2ce362bc2534ed3a6322e49cafca8fb768682da4f1c",
+      "type": "image/png",
+      "title": "Blackstone.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/7077c5e8-6f82-46eb-bdb0-71cb826205c6.jpg",
+      "notCommitted": true,
+      "bytes": 2265107,
+      "sha256": "f882248a31c28ea19d0d778896a99d8990df4c3ed7350097c83a57f6c5f920fc",
+      "type": "image/jpeg",
+      "title": "TBP_Studio_img_Getty_200417679-web 2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/16316f95-3d19-4d3a-ad32-f03426ee4da6.jpg",
+      "notCommitted": true,
+      "bytes": 1039901,
+      "sha256": "7992fca6c0110f077ad1da9bbb487a94b65476282039b23dafb844bb1bb4b88e",
+      "type": "image/jpeg",
+      "title": "eva-darron-oCdVtGFeDC0-unsplash.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/820a0f4b-69ac-4279-97a8-5fa713a0004a.jpg",
+      "notCommitted": true,
+      "bytes": 1597131,
+      "sha256": "ae1cd523b3763caf1cde13decd0f530a89a36d53519c8facfba681b9a8310994",
+      "type": "image/jpeg",
+      "title": "TBP_Burbank_women_coffee-web2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/db439fcd-df53-4894-a87f-bb1b98f98d91.png",
+      "notCommitted": true,
+      "bytes": 74294,
+      "sha256": "330580d2cf02bb447782e9d20eda4965b1269f3e27f7c8dab27153270d3d8acb",
+      "type": "image/png",
+      "title": "tenant-1.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/de478436-f1b1-40c3-8d0f-d7599d8bacab.png",
+      "notCommitted": true,
+      "bytes": 69534,
+      "sha256": "e9c006cfac17bc60c2d72d2ef71505d027f7d1a94ebd26891d8b4bdce9fd96a1",
+      "type": "image/png",
+      "title": "tenant-2.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/e1337e00-27f1-40e5-8801-30353c804183.png",
+      "notCommitted": true,
+      "bytes": 19403,
+      "sha256": "c94d59400bdcd0fd2d7e166ae8abfcb3adb53325a9c83c465894ccd7a49e07ea",
+      "type": "image/png",
+      "title": "tenant-3.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/4f2619da-0d91-42ab-bb76-0ee015e83f3a.png",
+      "notCommitted": true,
+      "bytes": 32250,
+      "sha256": "91d623d77632db13c0a1fee054bef746dc7c0f34e131327e04c5c519e48e3377",
+      "type": "image/png",
+      "title": "tenant-4.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/a1e217b5-d14d-416c-ad7c-93f95f7fd61b.png",
+      "notCommitted": true,
+      "bytes": 56726,
+      "sha256": "769708177d06be5ea5b4564f87e794c7ea898f4fa1ca60152c7c8cbda96bf390",
+      "type": "image/png",
+      "title": "tenant-5.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/1dce1722-23da-4259-ae7e-baaed1742212.png",
+      "notCommitted": true,
+      "bytes": 77421,
+      "sha256": "fba26cdff5bee2eb3ed1e63abdb5d902b157c5d6a6bf443b8339639142e9478a",
+      "type": "image/png",
+      "title": "tenant-6.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/da4e8404-6333-4210-b6fe-9ce134331d69.png",
+      "notCommitted": true,
+      "bytes": 50751,
+      "sha256": "973be62cb6574a55850141a44a4c25b7ac00aa69e935c0546d5dd5f9a794a5dd",
+      "type": "image/png",
+      "title": "tenant-7.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/df2fa98c-23a8-4ccc-8ef7-8daf096a7add.png",
+      "notCommitted": true,
+      "bytes": 138137,
+      "sha256": "0e1bebeb3e24244cb8d27137836492bec26b57ca0822ccf72a2b611ad623ce9f",
+      "type": "image/png",
+      "title": "Dining-1.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/11b3d7f2-0273-4291-a66f-a528abca5e96.png",
+      "notCommitted": true,
+      "bytes": 131175,
+      "sha256": "c030b340389085316121118c50f395e9b2ceff25186a0ad9c063866194f625d2",
+      "type": "image/png",
+      "title": "Dining-2.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/66db2c40-20e8-4296-a69f-4cc990352452.png",
+      "notCommitted": true,
+      "bytes": 69164,
+      "sha256": "9274dcf0dd7af1c321035a5a65a1b5da5326532868cc0b6e0a53bf97deddba9c",
+      "type": "image/png",
+      "title": "Dining-3.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/93c1faff-879a-4c1d-aaa9-1b420fe1b91d.png",
+      "notCommitted": true,
+      "bytes": 143533,
+      "sha256": "adb2ad74385895417f9a90abb4cbc07d0fae496710450fd038437dd00b0b1548",
+      "type": "image/png",
+      "title": "Dining-4.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/6faeeacd-e264-4939-83d8-50590a860eb2.png",
+      "notCommitted": true,
+      "bytes": 52400,
+      "sha256": "cae9a75654b86c08dbaa9802808cfa1168b5a9b34ca0f25252f7d1d545a4318c",
+      "type": "image/png",
+      "title": "Dining-5.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/839bb9bf-1f07-4283-8d5e-006463997155.png",
+      "notCommitted": true,
+      "bytes": 44438,
+      "sha256": "2f780a5251a00793c9c9a8332a21c33185b844a93a5e6de683be100cbe9f0ce2",
+      "type": "image/png",
+      "title": "Dining-6.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/0ddc2bf9-743a-428c-bdca-7402b0c6054a.png",
+      "notCommitted": true,
+      "bytes": 72475,
+      "sha256": "f0bef66d378fda13e798b6ba619456586d9e16a6c028cd0e7834c53c50db03b2",
+      "type": "image/png",
+      "title": "Dining-7.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/c4d6a8a7-00ef-4274-b45a-aa0991420a1a.png",
+      "notCommitted": true,
+      "bytes": 130660,
+      "sha256": "a9f0629e5218d19744a731fc28261b3bc7652b156b033b6ae52ec2ef84d92a5e",
+      "type": "image/png",
+      "title": "Dining-8.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/fa1e0f8c-adbd-4d30-a595-8442997c6535.png",
+      "notCommitted": true,
+      "bytes": 25096,
+      "sha256": "e2b57038c5d7858a866bd1f0ed5f34b41c2bdb76c4223b6fce11cfa7a408d333",
+      "type": "image/png",
+      "title": "service-1.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/e06f5f0b-17db-4307-bdf9-605416906fbe.png",
+      "notCommitted": true,
+      "bytes": 62194,
+      "sha256": "1b2f2240fd6252113beeebb55d1590736f22fca06f69e3325f9076315cff8d0b",
+      "type": "image/png",
+      "title": "service-2.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/54e5cdca-15b9-4a89-8f6a-cfd3a608a97c.png",
+      "notCommitted": true,
+      "bytes": 63891,
+      "sha256": "9216e39e9924088df99ac14f31c58f806324a4a0c400d24d6c113704984ef849",
+      "type": "image/png",
+      "title": "service-3.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/c5099e50-1fcd-42c5-98a6-ba759c87d176.png",
+      "notCommitted": true,
+      "bytes": 64186,
+      "sha256": "573e9a11f605b369536f09a1068ba1243b2b9d2f2866c5194e6aba87b41a75a2",
+      "type": "image/png",
+      "title": "service-4.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/40e81183-f3c5-4ee1-b238-dccedd92bc07.png",
+      "notCommitted": true,
+      "bytes": 35203,
+      "sha256": "bc5fb1efc4ab17832df69edf162a5bf130beb365baf29fe3326af74dddae90b5",
+      "type": "image/png",
+      "title": "service-5.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/bf56be7d-863c-4f44-8247-6d92ea7762a9.png",
+      "notCommitted": true,
+      "bytes": 1708,
+      "sha256": "ea7d14e474ae05f13c3145ce95466ddaa044886790fa60cbe7757928a71937c4",
+      "type": "image/png",
+      "title": "40px_lines.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/57a72894-a543-4169-b1b0-0b331941fcae.mp4",
+      "notCommitted": true,
+      "bytes": 67469703,
+      "sha256": "87e8b20f143909f269cb3ba6de270c0bdcbf3b4caa4e952b25e1e2e62e640317",
+      "type": "video/mp4"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:96/from:jpg/45406584-b1b3-4ae8-9266-f99b5d4c7081.png",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:96/from:jpg/45406584-b1b3-4ae8-9266-f99b5d4c7081.png",
+      "bytes": 14135,
+      "sha256": "a2b50832405572f9e6539b7585f5dfe6b75313dcc74bcf2fb2829d4b168c9195",
+      "type": "image/png"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:192/from:jpg/45406584-b1b3-4ae8-9266-f99b5d4c7081.png",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:192/from:jpg/45406584-b1b3-4ae8-9266-f99b5d4c7081.png",
+      "bytes": 14135,
+      "sha256": "a2b50832405572f9e6539b7585f5dfe6b75313dcc74bcf2fb2829d4b168c9195",
+      "type": "image/png"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css?family=Montserrat:300,regular,600&display=swap",
+      "path": "files/fonts.googleapis.com/css.q13a4090a",
+      "bytes": 5748,
+      "sha256": "2f557a56b7d393629d21b1eab4969ea29de650711b30c06869400ae8a6bd58ef",
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "url": "https://www.thepinnacleburbank.com/__analytics.js",
+      "notCommitted": true,
+      "bytes": 52310,
+      "sha256": "f1a61277e3f902f50ab42015d8b07218db9b7601bb0967e54a52bfdcb4fa7e81",
+      "type": "text/javascript"
+    },
+    {
+      "url": "https://use.typekit.net/ik/-U8KV_ceIS38dq2lJSllZi8atmjGzjA3MQ6lKZ8JCwGfenMgfOew5sJu5QwuF2SDWh4CiWyLSh8XZmvoZRS3FDwawPXkwDqoOQboFQMl5QJowkuyjhJXwhIoFhjUwQ6-AkG0jcUupfoRdhXCHKoCdhFydeyzSabCjcUupfoRdhXCdeNRjAUGdaFXOYsGZWgTdcoyjhU8j1mkjcB0-koRdhXCiaiaO1sGZWgTdcoyjhU8j1mkjcB0-koRdhXKgeUDieJ7fbKp-sMMeM96MTMgU-Qrr39.js",
+      "path": "files/use.typekit.net/b2826eadf31e5e93.js",
+      "bytes": 16374,
+      "sha256": "4ef920f18e0b42ad82b94e4a7f391c42dc7dc0292787c8cda8c2f4084b837c13",
+      "type": "text/javascript;charset=utf-8"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1000/cc9a1835-faba-4784-8c88-9155bbb7d086.jpg",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/9f707371-2399-4950-9293-acb43a97f118/w:1000/cc9a1835-faba-4784-8c88-9155bbb7d086.jpg",
+      "bytes": 128470,
+      "sha256": "370716b660d72035834dceef81c23bc841db83b6ee3b8f5be67b3e9d8eb96d33",
+      "type": "image/jpeg",
+      "title": "3300-3400_W_Olive_055@1920px.jpg"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=8rJ0fKhImbs",
+      "path": "files/www.google.com/maps/d/u/0/kml.qa8e6faa2",
+      "bytes": 2424,
+      "sha256": "c081c779484cfb9fdd498a5328d5e7e99904e5ddf9643eeb405cfc84209e0e2c",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=dqcWdasb9-8",
+      "path": "files/www.google.com/maps/d/u/0/kml.qf52085a1",
+      "bytes": 6251,
+      "sha256": "f3a663bdb77304bdb1faac4ea139f222a73e9e364df4e959e946acf2825da9f4",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=58NHVxQwLlc",
+      "path": "files/www.google.com/maps/d/u/0/kml.qeb4a04db",
+      "bytes": 2154,
+      "sha256": "3cfb11d61b877fa4e754c0b9ad4255f28d2cdd0bfaf67e9813e2f2fdecf3d8a6",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Sv_E02Q8vjc",
+      "path": "files/www.google.com/maps/d/u/0/kml.qe9512516",
+      "bytes": 2628,
+      "sha256": "8d158bbca741403fe72d319687e57859de2fb5ada5cfccba0c4294f930d3f017",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=5Exqy6xPvW4",
+      "path": "files/www.google.com/maps/d/u/0/kml.qc665e539",
+      "bytes": 2062,
+      "sha256": "ebb0df0dc07c13930ec1c0ebc540be6939ed21615f2846ffb6919cea2a539a8b",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Xf3l8pFzy4s",
+      "path": "files/www.google.com/maps/d/u/0/kml.q83f465fe",
+      "bytes": 2391,
+      "sha256": "a1476bd44cc5009506fef57c1eaf37003fc5f66a058571d11924222f639526f9",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=avheVKZTvpo",
+      "path": "files/www.google.com/maps/d/u/0/kml.qe816ca5f",
+      "bytes": 2102,
+      "sha256": "ffe70d90bc3b829b6088eb4d997428d9a30987db9e8dc1d8f8fb6b72f9f67cdf",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=lq--xeECBoM",
+      "path": "files/www.google.com/maps/d/u/0/kml.q90c23678",
+      "bytes": 1918,
+      "sha256": "79514c67de6672eba101ef538ddb82decee5fa3c629fb64619d3f8695fd9624b",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyyTh89ZNpQ.woff2",
+      "bytes": 24072,
+      "sha256": "744830a0e77dd14dd543a4230d6e3ce67ca961634074b5d536ebafc66c732301",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyyTh89ZNpQ.woff2",
+      "bytes": 21492,
+      "sha256": "0b00fbd6edcc84cd5f77364bbeb06b75ed263c740061eba34511f1e2ac1a82d3",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyyTh89ZNpQ.woff2",
+      "bytes": 10620,
+      "sha256": "9e2672d100bc36a37073fb250abfaa7394f5151bf5dda3f4d5fc281345eb391b",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WdhyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WdhyyTh89ZNpQ.woff2",
+      "bytes": 68224,
+      "sha256": "920711de9ae96c18970fa4faca73cd302b93ac5ed57ebeb6bfec2ddeff930082",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2",
+      "bytes": 35508,
+      "sha256": "6438d7b8ea9c7c3992d5e2fd2afdb1ff948570a3ef0bedae76247b51632960ba",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://use.typekit.net/af/463b3c/000000000000000077359fbd/31/l?subset_id=2&fvd=n5&v=3",
+      "path": "files/use.typekit.net/af/463b3c/000000000000000077359fbd/31/l.q806d5471",
+      "bytes": 16088,
+      "sha256": "a6fd650455f3fa5a4d7fb44ab703a81e46831d8dc0ecfb05c4f72413cacf6fac",
+      "type": "application/font-woff2"
+    }
+  ],
+  "failed": []
+}
