@@ -17,10 +17,17 @@ export function decodeCfEmail(hex: string): string {
   return out;
 }
 
-/** Cloudflare's placeholder text, or an empty span: the only text the payload may replace. */
+/**
+ * Cloudflare's placeholder text, or an empty span: the only text the payload may
+ * replace. The space in it may be written as `&#160;`, `&nbsp;` or a no-break
+ * space, as the freeze and the fixture write it.
+ */
 function isCfPlaceholder(text: string): boolean {
-  const t = text.trim();
-  return t === "" || t === "[email&#160;protected]" || t === "[email protected]";
+  const t = text
+    .replace(/&#160;|&nbsp;|\u00a0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return t === "" || t === "[email protected]";
 }
 
 /** Text that reads as one address, for a link's href. */

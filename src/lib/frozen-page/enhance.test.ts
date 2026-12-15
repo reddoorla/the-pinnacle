@@ -50,6 +50,12 @@ describe("rewriteCfEmails", () => {
     expect(out).toContain('href="mailto:Todd.Doney@cbre.com"');
   });
 
+  it("reads the &nbsp; spelling of Cloudflare's placeholder as the placeholder", () => {
+    const out = rewriteCfEmails(paired("[email&nbsp;protected]"));
+    expect(out).toContain(">Todd.Doney@cbre.com<");
+    expect(out).toContain('href="mailto:Todd.Doney@cbre.com"');
+  });
+
   it("leaves a lone span's text alone when it is an address", () => {
     const out = rewriteCfEmails(
       `<span class="__cf_email__" data-cfemail="${HEX}">someone@example.com</span>`,
