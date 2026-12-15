@@ -270,4 +270,10 @@ export const FROZEN_ENHANCE_CSS = [
   ".rd-hover-layer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;opacity:0;pointer-events:none;background-position:center center;background-repeat:no-repeat;background-size:cover;transition:opacity 1s ease-out}",
   ".rd-hover-on>.rd-hover-layer{opacity:1}",
   "@media (prefers-reduced-motion:reduce){.rd-hover-layer{transition:none}}",
+  // The copper link text on white: live's #ca874e is 2.96:1 there, under AA
+  // for text (axe, serious). The site's accent, darkened to 5.0:1 (#9c622f,
+  // app.css's --color-accent), on the links only: the copper grounds stay as
+  // COPPER_GROUNDS sets them. The links are the Visit Website links and "within
+  // reach" (`a.links`, the template's own class). LEDGER "[a11y] copper links".
+  ".frozen-root a.links{color:#9c622f}",
 ].join("");

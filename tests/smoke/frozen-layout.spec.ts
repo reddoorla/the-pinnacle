@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { axe } from "../interaction/axe";
 import { FROZEN_PATH } from "./frozen-route";
 
 // The frozen home page's repairs to live's layout, checked as rendered
@@ -214,3 +215,25 @@ test(
     );
   },
 );
+
+// The copper link text (the Visit Website links and "within reach") is 4.5:1
+// or better on white, as the browser paints it. axe reads the colour and the
+// ground and reports each link's ratio, so the test pins neither the colour
+// nor the ground; with the link rule removed, live's copper (2.96:1) fails
+// (LEDGER "[a11y] copper links"). Axe applies the 3:1 large-text threshold to
+// the 32px headline links, so the ratio is checked directly, not by violations.
+test("the copper link text is 4.5:1 or better on white", { tag: "@smoke" }, async ({ page }) => {
+  await open(page, 1280);
+  await expect(page.locator(".frozen-root a.links").first()).toBeVisible();
+  const results = await axe(page)
+    .include(".frozen-root a.links")
+    .withRules(["color-contrast"])
+    .analyze();
+  const ratios = [...results.violations, ...results.passes].flatMap((r) =>
+    r.nodes.flatMap((n) =>
+      n.any.map((c) => (c.data as { contrastRatio?: number } | undefined)?.contrastRatio),
+    ),
+  );
+  expect(ratios.length).toBeGreaterThan(0);
+  for (const ratio of ratios) expect(ratio ?? 0).toBeGreaterThanOrEqual(4.5);
+});
