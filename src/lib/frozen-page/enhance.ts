@@ -17,22 +17,54 @@ export function decodeCfEmail(hex: string): string {
   return out;
 }
 
+/** Cloudflare's placeholder text, or an empty span: the only text the payload may replace. */
+function isCfPlaceholder(text: string): boolean {
+  const t = text.trim();
+  return t === "" || t === "[email&#160;protected]" || t === "[email protected]";
+}
+
+/** Text that reads as one address, for a link's href. */
+const LOOKS_LIKE_ADDRESS = /^[^\s@<>"]+@[^\s@<>"]+$/;
+
 /**
  * The original site sat behind Cloudflare, whose email obfuscation rewrote
  * mailto links to `/cdn-cgi/l/email-protection#<hex>` hrefs and `[email
  * protected]` placeholder spans carrying `data-cfemail="<hex>"`. The decoding
- * script is gone with the CDN, so restore both from the baked payloads:
- * hrefs become real `mailto:`, placeholder text becomes the address.
+ * script is gone with the CDN, so the slot text wins and the baked payload is
+ * only a fallback for Cloudflare's placeholder: a paired link whose span holds
+ * an address (an editor's text) gets `mailto:` that address, and a span still
+ * holding the placeholder gets the decoded address in both text and href.
  */
 export function rewriteCfEmails(html: string): string {
   return html
+    .replace(
+      /(<a\b[^>]*\bhref=")\/cdn-cgi\/l\/email-protection#([0-9a-fA-F]+)("[^>]*>)(<span\b[^>]*\bdata-cfemail="[0-9a-fA-F]+"[^>]*>)([^<]*)(<\/span><\/a>)/g,
+      (
+        _,
+        aOpen: string,
+        hrefHex: string,
+        aRest: string,
+        spanOpen: string,
+        text: string,
+        close: string,
+      ) => {
+        const trimmed = text.trim();
+        if (isCfPlaceholder(trimmed)) {
+          const payload = spanOpen.match(/data-cfemail="([0-9a-fA-F]+)"/)![1]!;
+          return `${aOpen}mailto:${decodeCfEmail(hrefHex)}${aRest}${spanOpen}${decodeCfEmail(payload)}${close}`;
+        }
+        const address = LOOKS_LIKE_ADDRESS.test(trimmed) ? trimmed : decodeCfEmail(hrefHex);
+        return `${aOpen}mailto:${address}${aRest}${spanOpen}${text}${close}`;
+      },
+    )
     .replace(
       /href="\/cdn-cgi\/l\/email-protection#([0-9a-fA-F]+)"/g,
       (_, hex: string) => `href="mailto:${decodeCfEmail(hex)}"`,
     )
     .replace(
-      /(<[^>]*data-cfemail="([0-9a-fA-F]+)"[^>]*>)[^<]*(<)/g,
-      (_, open: string, hex: string, close: string) => `${open}${decodeCfEmail(hex)}${close}`,
+      /(<[^>]*data-cfemail="([0-9a-fA-F]+)"[^>]*>)([^<]*)(<)/g,
+      (whole, open: string, hex: string, text: string, close: string) =>
+        isCfPlaceholder(text) ? `${open}${decodeCfEmail(hex)}${close}` : whole,
     );
 }
 

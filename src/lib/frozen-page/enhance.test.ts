@@ -30,6 +30,32 @@ describe("rewriteCfEmails", () => {
     expect(out).not.toContain("email&#160;protected");
     expect(out).not.toContain("cdn-cgi");
   });
+
+  const HEX = "7e2a111a1a503a11101b073e1d1c0c1b501d1113";
+  const paired = (text: string) =>
+    `<a class="footer0ullia" href="/cdn-cgi/l/email-protection#${HEX}">` +
+    `<span class="__cf_email__" data-cfemail="${HEX}">${text}</span></a>`;
+
+  it("takes the slot's address over the baked payload, in text and href", () => {
+    const out = rewriteCfEmails(paired("new.leasing@example.com"));
+    expect(out).toContain('href="mailto:new.leasing@example.com"');
+    expect(out).toContain(">new.leasing@example.com<");
+    expect(out).not.toContain("Todd.Doney");
+  });
+
+  it("keeps editor text that is not an address, and points the href at the payload", () => {
+    const out = rewriteCfEmails(paired("Email Todd"));
+    expect(out).toContain(">Email Todd<");
+    expect(out).toContain('href="mailto:Todd.Doney@cbre.com"');
+  });
+
+  it("leaves a lone span's text alone when it is an address", () => {
+    const out = rewriteCfEmails(
+      `<span class="__cf_email__" data-cfemail="${HEX}">someone@example.com</span>`,
+    );
+    expect(out).toContain(">someone@example.com<");
+    expect(out).not.toContain("Todd.Doney");
+  });
 });
 
 describe("enhanceFrozenHtml + css", () => {
