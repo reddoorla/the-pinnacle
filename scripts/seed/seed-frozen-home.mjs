@@ -4,7 +4,7 @@
 //
 //   node scripts/seed/seed-frozen-home.mjs --assets-only [--film-dir <dir>]
 //   node scripts/seed/seed-frozen-home.mjs --dry-run [--out <file.json>]
-//   node scripts/seed/seed-frozen-home.mjs [--film-dir <dir>]
+//   node scripts/seed/seed-frozen-home.mjs (--create | --update <id>) [--film-dir <dir>]
 //
 // Needs PRISMIC_TOKEN_THE_PINNACLE (or PRISMIC_WRITE_TOKEN). Copied from the
 // Tower's seed (the-tower-burbank `scripts/seed/seed-frozen-home.mjs` and
@@ -430,6 +430,36 @@ async function main() {
   const existing = await listAssets(token);
   const bySha = assetsBySha(existing);
 
+  // The write's plan is settled before anything uploads: a write with neither
+  // --create nor --update refuses here; a dry run says so and goes on.
+  const client = prismic.createClient(REPOSITORY, { accessToken: undefined });
+  // Only "not found" means there is no home to update; anything else stops the
+  // run rather than creating a second `home`. A repository without the
+  // `frozen_page` type yet answers a parsing error naming the field: a dry run
+  // says so and goes on; a write cannot.
+  let typeMissing = false;
+  const home = await client.getByUID("frozen_page", "home").catch((e) => {
+    if (e instanceof prismic.NotFoundError) return null;
+    if (e instanceof prismic.ParsingError && /my\.frozen_page\.uid/.test(e.message)) {
+      typeMissing = true;
+      return null;
+    }
+    return Promise.reject(e);
+  });
+  if (typeMissing) {
+    const msg = "the repository has no frozen_page type yet (CI's model push creates it)";
+    if (!dryRun) throw new Error(`${msg}: nothing written`);
+    console.log(`dry run: ${msg}`);
+  }
+  /** @type {ReturnType<typeof planWrite> | null} */
+  let plan = null;
+  try {
+    plan = planWrite({ published: home, create, updateId });
+  } catch (e) {
+    if (!dryRun) throw e;
+    console.log(`dry run: ${e instanceof Error ? e.message : e}`);
+  }
+
   /** @type {Map<string, Asset>} */
   const assetsByFile = new Map();
   let uploaded = 0;
@@ -492,38 +522,11 @@ async function main() {
     film: /** @type {Asset} */ (film),
     altText,
   });
-  const client = prismic.createClient(REPOSITORY, { accessToken: undefined });
-  // Only "not found" means there is no home to update; anything else stops the
-  // run rather than creating a second `home`. A repository without the
-  // `frozen_page` type yet answers a parsing error naming the field: a dry run
-  // says so and goes on; a write cannot.
-  let typeMissing = false;
-  const home = await client.getByUID("frozen_page", "home").catch((e) => {
-    if (e instanceof prismic.NotFoundError) return null;
-    if (e instanceof prismic.ParsingError && /my\.frozen_page\.uid/.test(e.message)) {
-      typeMissing = true;
-      return null;
-    }
-    return Promise.reject(e);
-  });
-  if (typeMissing) {
-    const msg = "the repository has no frozen_page type yet (CI's model push creates it)";
-    if (!dryRun) throw new Error(`${msg}: nothing written`);
-    console.log(`dry run: ${msg}`);
-  }
   const slots = data.slots;
   const images = slots.filter((s) => s.kind === "image" && s.image.id).length;
   console.log(
     `frozen_page/home: ${slots.length} slots (${images} images bound, ${slots.filter((s) => s.kind === "text").length} text, ${slots.filter((s) => s.media_url).length} media)`,
   );
-  /** @type {ReturnType<typeof planWrite> | null} */
-  let plan = null;
-  try {
-    plan = planWrite({ published: home, create, updateId });
-  } catch (e) {
-    if (!dryRun) throw e;
-    console.log(`dry run: ${e instanceof Error ? e.message : e}`);
-  }
   const fresh = { type: "frozen_page", uid: "home", lang: "en-us", data };
   const doc =
     plan?.action === "update" ? (home ? { ...home, data } : { id: plan.id, ...fresh }) : fresh;
