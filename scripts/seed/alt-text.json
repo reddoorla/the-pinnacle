@@ -351,5 +351,12 @@
     "decorative": true,
     "clientReview": true,
     "note": "Shorter double rule in the footer (Portfolio's shared media)."
+  },
+  "b03c96a3-f782-401a-bbac-590134519338.jpg": {
+    "title": "b03c96a3-f782-401a-bbac-590134519338.jpg",
+    "alt": "",
+    "decorative": true,
+    "clientReview": true,
+    "note": "Second photograph of the hover band (page-block-3), shown on pointer-over by hover-swap.ts (live's script swapped it in for 8deab325). Decorative: the band has no text and the layer is aria-hidden."
   }
 }

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
+import { HOVER_SLOT as PAGE_HOVER_SLOT } from "../../src/lib/frozen-page/hover-swap";
 import {
   buildData,
   buildSlots,
@@ -14,6 +15,8 @@ import {
   placedOriginals,
   templateSlots,
   FILM_SLOT,
+  HOVER_FILE,
+  HOVER_SLOT,
   META_IMAGE,
   NOT_PLACED,
   // @ts-expect-error -- a plain .mjs script with no type declarations
@@ -167,10 +170,17 @@ function linkRuns(d: Document): string[] {
 }
 
 describe("seed-frozen-home: the slots", () => {
-  it("has exactly one slot per template token, in page order", () => {
+  it("has exactly one slot per template token, in page order, then the hover band's photograph", () => {
     const tokens = [...new Set([...template.matchAll(/⟦[ti]:([^⟧]+)⟧/g)].map((m) => m[1]))];
-    expect(slots.map((s) => s.key)).toEqual(tokens);
+    // The one named exception: h.hover is no token, so it follows the template's
+    // slots as the last slot (the hover band's second photograph, see HOVER_SLOT).
+    expect(slots.map((s) => s.key)).toEqual([...tokens, HOVER_SLOT]);
     expect(templateSlots(template)).toHaveLength(tokens.length);
+    expect(template).not.toContain(`⟦i:${HOVER_SLOT}⟧`);
+  });
+
+  it("names the hover slot as the page does", () => {
+    expect(HOVER_SLOT).toBe(PAGE_HOVER_SLOT);
   });
 
   it("drops only the manifest slots no visitor sees: the doctype run and the head's favicon links", () => {
@@ -185,20 +195,21 @@ describe("seed-frozen-home: the slots", () => {
     }
   });
 
-  it("counts: 157 slots, 92 text, 64 images bound, the film, from 54 originals", () => {
+  it("counts: 158 slots, 92 text, 65 images bound, the film, from 55 originals", () => {
     expect(manifest.slots.filter((s: { kind: string }) => s.kind === "image")).toHaveLength(68);
     expect(manifest.slots.filter((s: { kind: string }) => s.kind === "text")).toHaveLength(93);
-    expect(slots).toHaveLength(157);
+    expect(slots).toHaveLength(158);
     expect(slots.filter((s) => s.kind === "text")).toHaveLength(92);
-    expect(slots.filter((s) => s.image.id)).toHaveLength(64);
+    expect(slots.filter((s) => s.image.id)).toHaveLength(65);
     expect(slots.filter((s) => s.media_url)).toEqual([byKey.get(FILM_SLOT)]);
     const placed = placedOriginals(template, manifest);
-    expect(placed).toHaveLength(54);
+    expect(placed).toHaveLength(55);
     expect(placed.filter((o: { uuid: string }) => o.uuid === PORTFOLIO_UUID)).toHaveLength(5);
-    expect(placed.filter((o: { uuid: string }) => o.uuid === SITE_UUID)).toHaveLength(49);
+    // 49 of the template's originals, and the hover band's photograph.
+    expect(placed.filter((o: { uuid: string }) => o.uuid === SITE_UUID)).toHaveLength(50);
     // 14 of the image slots place one of Portfolio's 5.
     const slotsFromPortfolio = slots.filter(
-      (s) => s.image.id && manifestSlots(manifest).get(s.key).uuid === PORTFOLIO_UUID,
+      (s) => s.image.id && manifestSlots(manifest).get(s.key)?.uuid === PORTFOLIO_UUID,
     );
     expect(slotsFromPortfolio).toHaveLength(14);
   });
@@ -229,6 +240,18 @@ describe("seed-frozen-home: the slots", () => {
       expect(originals[o.file]!.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(o.url).toBe(`https://dv4tl7yyk1zlp.cloudfront.net/${o.uuid}/${o.file}`);
     }
+  });
+
+  it("binds the hover band's photograph, live's second photo, to its slot", () => {
+    const s = byKey.get(HOVER_SLOT)!;
+    expect(s.kind).toBe("image");
+    expect(s.image.id).toBeDefined();
+    expect(fileOfUrl(s.image.url!)).toBe(HOVER_FILE);
+    expect(s.image.alt).toBe("");
+    expect(originals[HOVER_FILE]!.uuid).toBe(
+      placedOriginals(template, manifest).find((o: { file: string }) => o.file === HOVER_FILE)!
+        .uuid,
+    );
   });
 
   it("points the film slot at the re-encoded film, never an Image field", () => {
@@ -308,6 +331,8 @@ describe("seed-frozen-home: alt text", () => {
         "a55b6e53-3cad-489f-9ddd-2cbe41a53ecc.png",
         "7d5e1045-2c75-4725-a14e-ca40f3d479f9.png",
         "2d9c46d6-217d-45e3-bab0-f0d3c36d3447.png",
+        // The hover band's photograph: decorative, as the band has no text.
+        HOVER_FILE,
       ].sort(),
     );
     // Each silent icon sits in the same item as its own label.

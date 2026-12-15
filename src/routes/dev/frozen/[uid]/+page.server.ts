@@ -6,7 +6,6 @@ import { frozenArtifacts } from "$lib/frozen-page/artifacts";
 import type { FrozenPageData } from "$lib/frozen-page/load";
 import type { FrozenRenderSlot } from "$lib/frozen-page/from-doc";
 import fixture from "$lib/frozen-page/fixture/home.slots.json";
-import { HOVER_SLOT } from "$lib/frozen-page/hover-swap";
 
 // Local matching surface for the frozen page: the committed template and
 // stylesheet, filled from the freeze's own slot values
@@ -19,7 +18,7 @@ import { HOVER_SLOT } from "$lib/frozen-page/hover-swap";
 // must never reach a build). For a local visual check, put each image at
 // `static/dev-frozen/<file>` with a `static/dev-frozen/index.json` mapping slot
 // key to file name (gitignored; scratch, never deployed), and this route uses
-// them.
+// them. The hover band's photograph is one of those slots (`h.hover`).
 export const prerender = false;
 
 function localImages(): Record<string, string> {
@@ -38,8 +37,6 @@ export function load({ params }): FrozenPageData {
       ? { ...s, url: images[s.key] ? `/dev-frozen/${images[s.key]}` : undefined, alt: s.alt ?? "" }
       : s,
   );
-  if (images["hover"])
-    slots.push({ key: HOVER_SLOT, kind: "image", url: `/dev-frozen/${images["hover"]}` });
 
   return {
     frozen: true,

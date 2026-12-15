@@ -19,7 +19,8 @@
 // - freeze/live-home.html: the live page as served on 12-15 18:05Z, the
 //   fidelity test's reference.
 // - originals.json: every original image the template places, with the sha256
-//   of the file on Blux's originals host. An upload is found again by its note
+//   of the file on Blux's originals host. Plus the hover band's second
+//   photograph, which the freeze did not capture (see HOVER_SLOT). An upload is found again by its note
 //   `sha256:<hash>`, so a second run fetches nothing and uploads nothing, and
 //   still works once Blux is gone.
 // - alt-text.json: each image's alt text, for client review.
@@ -59,6 +60,18 @@ export const NOT_PLACED = new Set(["h.t0", "h.i23", "h.i24", "h.i25"]);
 /** The hero film's slot, and the re-encoded file the seed uploads for it. */
 export const FILM_SLOT = "h.i26";
 export const FILM = "the-pinnacle-film-720.mp4";
+
+/**
+ * The hover band's second photograph (page-block-3). Live's site script swapped
+ * it in on pointer-over, so the freeze never saw it: it lives only in the
+ * script, under the same Blux uuid as the band's first photograph
+ * (`8deab325…`, slot h.i4). It is not a token of the template: the seed
+ * appends it as a slot of its own, after the template's, which the page reads
+ * as HOVER_SLOT in src/lib/frozen-page/hover-swap.ts.
+ */
+export const HOVER_SLOT = "h.hover";
+export const HOVER_FILE = "b03c96a3-f782-401a-bbac-590134519338.jpg";
+export const HOVER_UUID = "9f707371-2399-4950-9293-acb43a97f118";
 
 /** The social image (og:image): the one live names, its hero photograph. */
 export const META_IMAGE = "cc9a1835-faba-4784-8c88-9155bbb7d086.jpg";
@@ -194,8 +207,8 @@ export function manifestSlots(manifest) {
 }
 
 /**
- * Every original image the template places, once each, in page order, with
- * the url of the file on Blux's originals host.
+ * Every original image the template places, once each, in page order, then the
+ * hover band's photograph, with the url of the file on Blux's originals host.
  * @param {string} template
  * @param {Manifest} manifest
  * @returns {Array<{ file: string, uuid: string, url: string }>}
@@ -211,6 +224,11 @@ export function placedOriginals(template, manifest) {
     if (!out.has(s.file))
       out.set(s.file, { file: s.file, uuid: s.uuid, url: `${ORIGINALS_HOST}/${s.uuid}/${s.file}` });
   }
+  out.set(HOVER_FILE, {
+    file: HOVER_FILE,
+    uuid: HOVER_UUID,
+    url: `${ORIGINALS_HOST}/${HOVER_UUID}/${HOVER_FILE}`,
+  });
   return [...out.values()];
 }
 
@@ -264,7 +282,7 @@ export function buildSlots({ template, manifest, assetsByFile, film, altText }) 
   const slots = manifestSlots(manifest);
   const emails = emailSlots(template);
   const crops = cropSlots(template);
-  return templateSlots(template).map(({ key, kind }) => {
+  const placed = templateSlots(template).map(({ key, kind }) => {
     const from = slots.get(key);
     if (!from) throw new Error(`the manifest has no slot ${key}`);
     if (from.kind !== kind) throw new Error(`slot ${key} is ${from.kind} in the manifest`);
@@ -288,6 +306,16 @@ export function buildSlots({ template, manifest, assetsByFile, film, altText }) 
       media_url: null,
     };
   });
+  // The hover band's photograph follows the template's own slots: no token
+  // names it, and no crop (the layer covers the band).
+  const hover = {
+    key: HOVER_SLOT,
+    kind: "image",
+    text: [],
+    image: imageField(HOVER_FILE, assetsByFile, altText),
+    media_url: null,
+  };
+  return [...placed, hover];
 }
 
 /**
