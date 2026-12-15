@@ -104,7 +104,8 @@ test(
   async ({ page }) => {
     await open(page, 390);
     await page.locator("#navigation0-menuicon").check({ force: true });
-    // The menu button moves with a transition, so read it once it settles.
+    // The menu button moves with a transition, so read it once it settles. Live
+    // measures top 10px open, at 320, 390 and 800 (2026-12-15, after round 1).
     await expect
       .poll(() =>
         page.evaluate(() => ({
@@ -113,7 +114,7 @@ test(
             .fontWeight,
         })),
       )
-      .toEqual({ top: "40px", weight: "400" });
+      .toEqual({ top: "10px", weight: "400" });
   },
 );
 
