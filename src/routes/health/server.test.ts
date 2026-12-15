@@ -36,12 +36,7 @@ import { GET } from "./+server";
 type HealthBody = {
   ok: boolean;
   prismic: "ok" | "error" | "skipped";
-  forms: {
-    ingestUrl: boolean;
-    ingestToken: boolean;
-    turnstile: boolean;
-    testMode: boolean;
-  };
+  forms: { none?: true; ingestUrl?: boolean; ingestToken?: boolean; turnstile?: boolean };
 };
 
 // Spy fetch handed to the handler. The endpoint passes it to createClient (which
@@ -89,21 +84,13 @@ describe("/health GET", () => {
     expect(mocks.getRepository).not.toHaveBeenCalled();
   });
 
-  it("maps forms env presence to booleans and always declares testMode forwarding", async () => {
+  it("declares that the site ships no form, whatever form env is set", async () => {
     mocks.getRepository.mockResolvedValue({});
     mocks.privateEnv.FORMS_INGEST_URL = "https://ingest.example/submit";
-    // FORMS_INGEST_TOKEN intentionally left unset.
+    mocks.privateEnv.FORMS_INGEST_TOKEN = "secret";
     mocks.publicEnv.PUBLIC_TURNSTILE_SITE_KEY = "0x_site_key";
     const { body } = await callHealth();
-    expect(body.forms).toEqual({
-      ingestUrl: true,
-      ingestToken: false,
-      turnstile: true,
-      // Not env-derived: this deploy's contact buildPayload forwards the
-      // marker, so the declaration is unconditional. The fleet form-e2e probe
-      // refuses to submit to any site whose /health omits it.
-      testMode: true,
-    });
+    expect(body.forms).toEqual({ none: true });
   });
 
   it("never POSTs to the ingest (public, unauthenticated endpoint)", async () => {

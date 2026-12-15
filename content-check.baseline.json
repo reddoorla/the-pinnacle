@@ -47,20 +47,6 @@
     },
     "src/routes/[[preview=preview]]/[uid]/+page.server.ts": {
       "copy\tPage not found": 1
-    },
-    "src/routes/contact/+page.server.ts": {
-      "heading\tContact": 1
-    },
-    "src/routes/contact/+page.svelte": {
-      "button\tSend message": 1,
-      "button\tSending…": 1,
-      "copy\tEmail": 1,
-      "copy\tMessage": 1,
-      "copy\tName": 1,
-      "copy\tPhone": 1,
-      "copy\tSend us a message and we'll get back to you.": 1,
-      "copy\tThanks — your message is on its way. We'll be in touch soon.": 1,
-      "heading\tContact us": 1
     }
   }
 }
