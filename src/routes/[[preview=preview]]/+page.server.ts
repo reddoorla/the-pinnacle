@@ -16,7 +16,9 @@ export async function load({ fetch, cookies }) {
   // (src/lib/frozen-page/frozen/home.html), with every text and image filled
   // from the `frozen_page` document with uid "home" (the operator, 12-14:
   // decisions/2026-12-14-2209-p1-145-switch-to-frozen-page.md in the home base).
-  // Without that document it falls back to the `page` document "home".
+  // Without that document it falls back to the `page` document "home", but
+  // only while the repository holds some other `frozen_page`: with none, the
+  // Content API rejects the uid field and `/` fails loudly (frozen-page-doc.ts).
   const frozen = await resolveFrozen(client, "home");
   if (frozen) return frozen;
   return loadPage(client, "home");

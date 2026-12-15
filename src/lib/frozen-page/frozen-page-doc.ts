@@ -29,8 +29,10 @@ type FrozenReadClient = {
 };
 
 /**
- * Resolve a `frozen_page` doc by uid, or `null` on a genuine miss — including a
- * repo that has no `frozen_page` type at all (querying it just misses). Any
+ * Resolve a `frozen_page` doc by uid, or `null` on a genuine miss. A repository
+ * with no `frozen_page` document at all does NOT miss: the Content API knows a
+ * type's fields only once a document of it exists, so the uid lookup answers a
+ * 400 parsing error, which is rethrown (measured 2026-12-15). Any
  * other failure (a timeout, a 429, a 5xx, the wrong repository) is rethrown,
  * as `page-load.ts` does: swallowing it would let a prerender quietly ship the
  * native fallback page instead of failing the build.

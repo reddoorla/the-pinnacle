@@ -496,9 +496,9 @@ async function main() {
   // Only "not found" means there is no home to update; anything else stops the
   // run rather than creating a second `home`. A repository without the
   // `frozen_page` document yet answers a parsing error naming the field: the
-  // Content API lists a type only once a document of it exists (measured
-  // 2026-12-15: after #4's apply job created the type, its `types` were still
-  // empty). So that error means "nothing published", not "no type": planWrite
+  // Content API knows a type's fields only once a document of that type exists
+  // (measured 2026-12-15: after #4's apply job created the type, a uid lookup
+  // still answered "unexpected field 'my.frozen_page.uid'"). So that error means "nothing published", not "no type": planWrite
   // still demands --create, and the Migration API refuses a type that truly
   // does not exist ("The requested custom type does not exist").
   let typeMissing = false;
@@ -512,7 +512,7 @@ async function main() {
   });
   if (typeMissing) {
     console.log(
-      "the Content API knows no frozen_page document yet (it lists a type only once a document exists); if the type itself is missing, the Migration API refuses the write",
+      "the Content API knows no frozen_page document yet (it knows a type's fields only once a document of it exists); if the type itself is missing, the Migration API refuses the write",
     );
   }
   const slots = data.slots;
