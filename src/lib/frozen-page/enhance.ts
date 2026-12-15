@@ -273,9 +273,10 @@ export const FROZEN_ENHANCE_CSS = [
   // follow the same bar.
   `@media (max-width:800px){.frozen-root.page0{padding-top:${NAV_OFFSET_MOBILE}px!important}[id^="page-block-"],#page-content,.rd-anchor{scroll-margin-top:${NAV_OFFSET_MOBILE}px}}`,
   // Live's script moves the menu button to the top corner when the menu
-  // opens (`top:40px; margin-top:0`); the checkbox's checked state does it
-  // here, with or without JS. Otherwise the close X sat mid-screen.
-  "#navigation0-menuicon:checked~.navigation0-menu{top:40px;margin-top:0}",
+  // opens: its open menu measures `top:10px` at 320, 390 and 800 (review round
+  // 1, lens B), where 40px put the close X 30px low. The checkbox's checked
+  // state does it here, with or without JS. Otherwise the close X sat mid-screen.
+  "#navigation0-menuicon:checked~.navigation0-menu{top:10px;margin-top:0}",
   // Keyboard focus that shows. Above 800px the menu checkbox is hidden with
   // its menu, so it leaves the tab order instead of being an invisible stop;
   // below, its focus rings the menu button. The gallery arrows' `outline:none`
@@ -289,7 +290,10 @@ export const FROZEN_ENHANCE_CSS = [
   // bar's logo link gets the `-m` classes on load on live (padding 20px, no
   // margin), which the frozen markup lacks.
   ".navigation0h-m .navigation0ullia{padding:20px;margin:0;display:block}.navigation0h-m .navigation0ulli{display:block;white-space:normal;list-style-type:none}",
-  "@media (max-width:800px){.navigation0h-d .navigation0ullia{font-weight:400;padding:20px;margin:0;border:0}.navigation0h-d .navigation0ulli{display:block;white-space:normal}}",
+  // The links are tappable across their whole row, not only their text.
+  "@media (max-width:800px){.navigation0h-d .navigation0ullia{font-weight:400;padding:20px;margin:0;border:0;display:block}.navigation0h-d .navigation0ulli{display:block;white-space:normal}}",
+  // The page holds still under the open mobile menu, as live's does.
+  "@media (max-width:800px){body:has(#navigation0-menuicon:checked){overflow-y:hidden}}",
   // Tailwind's preflight (`@layer base`) restyles every element the template's
   // CSS leaves to the browser: border-box sizing, a solid zero border, list
   // margins, link underlines, block images. Live has none of it. The order
