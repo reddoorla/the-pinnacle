@@ -44,10 +44,27 @@ describe("rewriteCfEmails", () => {
     expect(out).not.toContain("Todd.Doney");
   });
 
-  it("keeps editor text that is not an address, and points the href at the payload", () => {
+  // Changed in the G1 fix (review round 2): the payload is only for Cloudflare's
+  // placeholder, so editor text with no address drops the stale link.
+  it("keeps editor text that is not an address, and drops the stale link", () => {
     const out = rewriteCfEmails(paired("Email Todd"));
     expect(out).toContain(">Email Todd<");
-    expect(out).toContain('href="mailto:Todd.Doney@cbre.com"');
+    expect(out).not.toContain("href=");
+    expect(out).not.toContain("Todd.Doney");
+  });
+
+  it("drops the stale payload when the slot is an &nbsp; or empty", () => {
+    for (const text of ["&nbsp;", ""]) {
+      const out = rewriteCfEmails(paired(text));
+      expect(out, JSON.stringify(text)).not.toContain("Todd.Doney");
+      expect(out, JSON.stringify(text)).not.toContain("href=");
+    }
+  });
+
+  it("points the href at the first address in editor text holding several", () => {
+    const out = rewriteCfEmails(paired("a@b.com, c@d.com"));
+    expect(out).toContain('href="mailto:a@b.com"');
+    expect(out).not.toContain("Todd.Doney");
   });
 
   it("reads the &nbsp; spelling of Cloudflare's placeholder as the placeholder", () => {
@@ -129,7 +146,14 @@ describe("the Pinnacle's render-time patches, on the committed template", () => 
   });
 
   it("turns every Cloudflare email into a working address, link and text", () => {
-    const doc = page();
+    // The two email slots hold Cloudflare's placeholder, as the dev fixture
+    // does; an empty slot is no longer the placeholder (G1).
+    const emailSlots = new Map(
+      (fixture as { key: string; text?: string }[])
+        .filter((f) => f.key === "h.t23" || f.key === "h.t27")
+        .map((f) => [f.key, { text: f.text }]),
+    );
+    const doc = page(emailSlots);
     const hrefs = [...doc.querySelectorAll<HTMLAnchorElement>("footer a")].map((a) =>
       a.getAttribute("href"),
     );

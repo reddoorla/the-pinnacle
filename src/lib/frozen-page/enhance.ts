@@ -18,29 +18,37 @@ export function decodeCfEmail(hex: string): string {
 }
 
 /**
- * Cloudflare's placeholder text, or an empty span: the only text the payload may
- * replace. The space in it may be written as `&#160;`, `&nbsp;` or a no-break
- * space, as the freeze and the fixture write it.
+ * Cloudflare's placeholder text, trimmed, and nothing else: the only text the
+ * payload may replace. The space in it may be written as `&#160;`, `&nbsp;`, a
+ * no-break space or a plain space, as the freeze and the fixture write it. An
+ * empty, blank or `&nbsp;`-only span is an editor's emptied slot, not the
+ * placeholder, so the payload never brings back the old address through it.
  */
+const CF_PLACEHOLDERS: ReadonlySet<string> = new Set([
+  "[email&#160;protected]",
+  "[email&nbsp;protected]",
+  "[email\u00a0protected]",
+  "[email protected]",
+]);
+
 function isCfPlaceholder(text: string): boolean {
-  const t = text
-    .replace(/&#160;|&nbsp;|\u00a0/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return t === "" || t === "[email protected]";
+  return CF_PLACEHOLDERS.has(text.trim());
 }
 
-/** Text that reads as one address, for a link's href. */
-const LOOKS_LIKE_ADDRESS = /^[^\s@<>"]+@[^\s@<>"]+$/;
+/** The first address in a slot's text, for a link's href. */
+const FIRST_ADDRESS = /[^\s@<>"&;,]+@[^\s@<>"&;,]+\.[^\s@<>"&;,]+/;
 
 /**
  * The original site sat behind Cloudflare, whose email obfuscation rewrote
  * mailto links to `/cdn-cgi/l/email-protection#<hex>` hrefs and `[email
  * protected]` placeholder spans carrying `data-cfemail="<hex>"`. The decoding
- * script is gone with the CDN, so the slot text wins and the baked payload is
- * only a fallback for Cloudflare's placeholder: a paired link whose span holds
- * an address (an editor's text) gets `mailto:` that address, and a span still
- * holding the placeholder gets the decoded address in both text and href.
+ * script is gone with the CDN, so the slot is the source of truth:
+ * - a span still holding Cloudflare's placeholder gets the decoded payload in
+ *   both text and href (the only place the payload is used);
+ * - a paired link whose span holds other text keeps that text, and its href
+ *   becomes `mailto:` the first address in the text; with no address in it
+ *   (an editor's words, or an emptied slot) the `<a>` loses its href and the
+ *   text is plain, not a link to the stale payload.
  */
 export function rewriteCfEmails(html: string): string {
   return html
@@ -60,7 +68,12 @@ export function rewriteCfEmails(html: string): string {
           const payload = spanOpen.match(/data-cfemail="([0-9a-fA-F]+)"/)![1]!;
           return `${aOpen}mailto:${decodeCfEmail(hrefHex)}${aRest}${spanOpen}${decodeCfEmail(payload)}${close}`;
         }
-        const address = LOOKS_LIKE_ADDRESS.test(trimmed) ? trimmed : decodeCfEmail(hrefHex);
+        const address = text.match(FIRST_ADDRESS)?.[0];
+        if (!address) {
+          // Drop the href attribute: aOpen ends `href="`, aRest starts with the
+          // closing quote.
+          return `${aOpen.replace(/\s*href="$/, "")}${aRest.slice(1)}${spanOpen}${text}${close}`;
+        }
         return `${aOpen}mailto:${address}${aRest}${spanOpen}${text}${close}`;
       },
     )
