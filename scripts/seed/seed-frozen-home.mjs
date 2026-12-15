@@ -250,7 +250,8 @@ export function altInPlace(file, altText) {
 
 /**
  * An image field for a live media file: its uploaded original, live's crop as
- * the imgix `rect` (as the Prismic editor writes one), and its alt text.
+ * the imgix `rect` (as the Prismic editor writes one; no `edit`, which would
+ * override it), and its alt text.
  * @param {string} file
  * @param {Map<string, Asset>} assetsByFile
  * @param {AltText} altText
@@ -266,7 +267,11 @@ export function imageField(file, assetsByFile, altText, crop) {
     id: a.id,
     url: crop ? `${base}?auto=format,compress&rect=${x},${y},${w},${h}&w=${w}&h=${h}` : a.url,
     dimensions: { width: w, height: h },
-    edit: { x: 0, y: 0, zoom: 1, background: "transparent" },
+    // A cropped field carries no `edit`: Prismic derives the crop from the
+    // url's `rect` only when no edit is sent, and an explicit {x:0,y:0} wins
+    // over it (12-15: the published gallery came back as rect=0,0,1920,1180,
+    // live's crop starts at y=101, and the matching gate saw it at 0.61).
+    ...(crop ? {} : { edit: { x: 0, y: 0, zoom: 1, background: "transparent" } }),
     alt: altInPlace(file, altText),
     copyright: null,
   };

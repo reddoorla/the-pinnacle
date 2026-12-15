@@ -330,6 +330,9 @@ describe("seed-frozen-home: fidelity to the live page", () => {
       expect(s.image.url).toContain(`rect=${x},${y},${w},${h}`);
       expect(s.image.dimensions).toEqual({ width: w, height: h });
       expect(y + h).toBeLessThanOrEqual(originals[fileOfUrl(s.image.url!)!]!.height);
+      // Prismic derives the crop from the rect only when the field sends no
+      // edit; an explicit {x:0,y:0} overrides it (the published gallery, 12-15).
+      expect((s.image as { edit?: unknown }).edit, key).toBeUndefined();
     }
   });
 });
