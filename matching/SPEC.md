@@ -77,8 +77,9 @@ Page height: live 15259 at 1440 and 14287 at 390; rebuild 15286 and 14314.
 | `.text8` | Montserrat 400                      | 18/28 | 18/28 | white (gallery titles)       |
 
 Page colour `#4b4b6e` (`.page0`, line 5). The `lstb` face is Adobe Fonts'
-FreightText Pro Medium in Blux's kit; it is commercial, so the rebuild falls
-back to `serif` until its licence is settled (an open question, not a patch).
+FreightText Pro Medium in Blux's kit; it is commercial, so the rebuild serves
+`lstb` as Crimson Pro Medium (SIL OFL 1.1, self-hosted), the open substitute
+the operator chose on 12-15 (LEDGER "[deviation] display face").
 
 ### Interactions
 

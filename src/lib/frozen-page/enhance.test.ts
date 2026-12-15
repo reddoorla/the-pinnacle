@@ -37,6 +37,20 @@ describe("rewriteCfEmails", () => {
     `<a class="footer0ullia" href="/cdn-cgi/l/email-protection#${HEX}">` +
     `<span class="__cf_email__" data-cfemail="${HEX}">${text}</span></a>`;
 
+  it("fills every spelling of Cloudflare's placeholder from the payload", () => {
+    for (const text of ["[email\u00a0protected]", "[email protected]"]) {
+      const out = rewriteCfEmails(paired(text));
+      expect(out, text).toContain(">Todd.Doney@cbre.com<");
+      expect(out, text).toContain('href="mailto:Todd.Doney@cbre.com"');
+    }
+  });
+
+  it("keeps a quote in the slot text from opening an attribute on the link", () => {
+    const out = rewriteCfEmails(paired('a"onclick="alert(1)"x@b.com'));
+    const a = new DOMParser().parseFromString(out, "text/html").querySelector("a")!;
+    expect(a.getAttributeNames().sort()).toEqual(["class", "href"]);
+  });
+
   it("takes the slot's address over the baked payload, in text and href", () => {
     const out = rewriteCfEmails(paired("new.leasing@example.com"));
     expect(out).toContain('href="mailto:new.leasing@example.com"');
