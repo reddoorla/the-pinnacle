@@ -8,6 +8,7 @@ import {
   fixMenuButton,
   contactToFooter,
   COPPER_GROUNDS,
+  hasTextOutsideTags,
 } from "./enhance";
 import { substitute } from "./substitute";
 import template from "./frozen/home.html?raw";
@@ -238,6 +239,18 @@ describe("the main landmark", () => {
       '<div id="page-content" role="main" tabindex="-1">',
     );
     expect(markMainLandmark("<div>x</div>")).toBe("<div>x</div>");
+  });
+});
+
+describe("hasTextOutsideTags", () => {
+  it("is false for an image with no text, and for whitespace around tags", () => {
+    expect(hasTextOutsideTags('<img alt="">')).toBe(false);
+    expect(hasTextOutsideTags(" <span> </span> ")).toBe(false);
+  });
+
+  it("is true for text inside tags, and for a bare < after text", () => {
+    expect(hasTextOutsideTags("<b>Hi</b>")).toBe(true);
+    expect(hasTextOutsideTags("a<")).toBe(true);
   });
 });
 

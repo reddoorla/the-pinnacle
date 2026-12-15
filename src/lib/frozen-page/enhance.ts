@@ -102,13 +102,34 @@ export const IMAGE_LINK_NAMES: ReadonlyArray<readonly [href: string, name: strin
   ["https://www.theburbankportfolio.com/", "The Burbank Portfolio"],
 ];
 
+/**
+ * Whether link markup holds text outside its tags: any character that is not
+ * whitespace and not inside a `<...>`. It walks the string once and uses no
+ * regex replace (CodeQL's incomplete multi-character sanitization alert on
+ * the tag-stripping regex it replaces). It runs at server render, where there
+ * is no DOM.
+ */
+export function hasTextOutsideTags(html: string): boolean {
+  let inTag = false;
+  for (const ch of html) {
+    if (inTag) {
+      if (ch === ">") inTag = false;
+    } else if (ch === "<") {
+      inTag = true;
+    } else if (!/\s/.test(ch)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function nameImageLinks(html: string): string {
   return html.replace(
     /<a ([^>]*?)href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
     (whole, pre: string, href: string, post: string, inner: string) => {
       const name = IMAGE_LINK_NAMES.find(([h]) => h === href)?.[1];
       if (!name || /aria-label=/.test(pre + post)) return whole;
-      const hasName = /aria-label="/.test(inner) || inner.replace(/<[^>]*>/g, "").trim() !== "";
+      const hasName = /aria-label="/.test(inner) || hasTextOutsideTags(inner);
       if (hasName) return whole;
       return `<a aria-label="${name}" ${pre}href="${href}"${post}>${inner}</a>`;
     },
