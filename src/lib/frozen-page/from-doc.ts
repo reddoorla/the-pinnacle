@@ -12,7 +12,11 @@ export interface FrozenDocSlot {
   key: string;
   kind: string;
   text?: unknown;
-  image?: { url?: string | null; alt?: string | null } | null;
+  image?: {
+    url?: string | null;
+    alt?: string | null;
+    dimensions?: { width?: number | null; height?: number | null } | null;
+  } | null;
   media_url?: string | null;
 }
 
@@ -22,6 +26,10 @@ export interface FrozenRenderSlot {
   text?: string;
   url?: string;
   alt?: string;
+  /** The Prismic image's own pixel size: its shape sizes the request
+   *  (image-size.ts). Absent for a `media_url` slot. */
+  width?: number;
+  height?: number;
 }
 
 const escapeHtml = (s: string): string =>
@@ -31,7 +39,14 @@ export function frozenSlotsFromDoc(slots: FrozenDocSlot[]): FrozenRenderSlot[] {
   return slots.map((s) => {
     if (s.kind === "image") {
       const url = s.image?.url || s.media_url || undefined;
-      return { key: s.key, kind: "image", url, alt: s.image?.alt ?? "" };
+      const { width, height } = s.image?.dimensions ?? {};
+      return {
+        key: s.key,
+        kind: "image",
+        url,
+        alt: s.image?.alt ?? "",
+        ...(width && height ? { width, height } : {}),
+      };
     }
     // An empty text slot renders `&nbsp;`, as live's markup has where a slot
     // is blank (the footer's blank spacer line between the two leasing agents, which the template holds as a literal `&nbsp;`, not a slot): an

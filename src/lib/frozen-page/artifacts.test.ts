@@ -52,4 +52,15 @@ describe("frozenArtifacts", () => {
     }
     expect(fontKeys).toEqual([]);
   });
+
+  it("every committed artifact carries its measured image boxes, which size each request", () => {
+    // Without them every background goes out at its full original width
+    // (the Burbank Portfolio's P5, 2026-12-15: a 765KB hero on a 412px phone).
+    // The Pinnacle's home was frozen before the freeze wrote boxes, so its file
+    // holds no freeze-time `boxes`; the measured `tiers` are what size it.
+    for (const [uid, artifact] of Object.entries(frozenArtifacts)) {
+      expect(artifact.imageBoxes?.viewport, uid).toBeGreaterThan(0);
+      expect(artifact.imageBoxes?.tiers?.length, uid).toBeGreaterThan(0);
+    }
+  });
 });

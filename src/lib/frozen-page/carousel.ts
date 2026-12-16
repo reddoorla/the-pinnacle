@@ -221,6 +221,12 @@ function show(s: Slider, index: number, animate = false): void {
   // holds a moment longer. `s.at` only moves when the fade actually starts,
   // which means a click arriving during the wait re-targets from the slide the
   // reader can SEE rather than from one that never appeared.
+  // The slide may paint another file than the one warmed at hydration: a
+  // viewport that crossed an image-size tier since (a tablet rotating) swaps
+  // every background's URL. Warm that one, or the gate waits on a picture the
+  // slide never shows and the flash comes back (review round 1).
+  const now = slidePicture(s.slides[index]!);
+  if (now && now !== s.warm[index]?.url) s.warm[index] = warmFor(now);
   const w = s.warm[index];
   if (!w || w.done) {
     crossfade(s, from, index);
@@ -315,6 +321,8 @@ const wrap = (s: Slider, step: number): number => (s.at + step + s.slides.length
  * settles when the picture could be painted without a gap.
  */
 interface Warm {
+  /** The picture's URL. */
+  url: string;
   /** True once the image is decoded (or has failed and never will be). */
   done: boolean;
   /** True once `start` has been called, so the request is made exactly once. */
@@ -335,15 +343,26 @@ interface Warm {
  * carousel.
  */
 function warmSlide(slide: HTMLElement): Warm | null {
+  const url = slidePicture(slide);
+  return url ? warmFor(url) : null;
+}
+
+/** The URL a slide's photograph paints: the computed value, not the inline
+ *  one, because under a narrow viewport the page's image-size rules replace
+ *  the inline URL with a smaller file, and warming the inline one would fetch
+ *  a picture the slide never paints. */
+function slidePicture(slide: HTMLElement): string | undefined {
   const el = [...slide.querySelectorAll<HTMLElement>("*")].find((e) =>
     /url\(/.test(e.style.backgroundImage),
   );
-  const url = el ? /url\("?([^"')]+)"?\)/.exec(el.style.backgroundImage)?.[1] : undefined;
-  if (!url) return null;
+  return el ? /url\("?([^"')]+)"?\)/.exec(getComputedStyle(el).backgroundImage)?.[1] : undefined;
+}
 
+function warmFor(url: string): Warm {
   let resolve!: () => void;
   const wait = new Promise<void>((r) => (resolve = r));
   const w: Warm = {
+    url,
     done: false,
     pending: false,
     wait,

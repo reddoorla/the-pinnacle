@@ -46,6 +46,11 @@ describe("buildFrozenData", () => {
     expect(d.slots.find((s) => s.key === "s0.i0")?.url).toBe("https://images.prismic.io/x.jpg");
     expect(d.slots.find((s) => s.key === "s0.t0")?.text).toBe("Hi");
   });
+
+  it("carries the artifact's image boxes through to the render", () => {
+    const imageBoxes = { viewport: 1440, boxes: { "s0.i0": { w: 1440, h: 810, source: 4048 } } };
+    expect(buildFrozenData({ ...art, imageBoxes }, doc).imageBoxes).toBe(imageBoxes);
+  });
 });
 
 describe("buildFrozenData: every token has a slot", () => {

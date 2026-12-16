@@ -9,7 +9,12 @@
 {#if "frozen" in data && data.frozen}
   <!-- The frozen home page: its own nav, footer and stylesheet are in
        the template, so the root layout renders it bare. -->
-  <FrozenPage template={data.template} styleCss={data.styleCss} slots={data.slots} />
+  <FrozenPage
+    template={data.template}
+    styleCss={data.styleCss}
+    imageBoxes={data.imageBoxes}
+    slots={data.slots}
+  />
 {:else if "page" in data}
   <SliceZone slices={data.page.data.slices} {components} />
 {/if}
