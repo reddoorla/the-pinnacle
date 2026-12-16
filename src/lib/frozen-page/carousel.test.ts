@@ -58,6 +58,7 @@ afterEach(() => {
   stop = undefined;
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const hydrate = () => {
@@ -350,6 +351,51 @@ describe("preloading the offscreen photographs", () => {
     stop = undefined;
     await vi.advanceTimersByTimeAsync(50);
     expect(requested).toEqual([]);
+  });
+
+  it("warms the picture the slide paints, not the inline one a narrow-screen rule replaces", async () => {
+    // image-size.ts: under a phone viewport a stylesheet rule swaps each
+    // background for a smaller file. Warming the inline URL would fetch a
+    // desktop-sized picture the slide never shows.
+    const phone = (i: number) => `https://images.prismic.io/slide-${i}.jpg?w=960`;
+    const real = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((el, pseudo) => {
+      const cs = real(el, pseudo);
+      const m = /slide-(\d)\.jpg/.exec((el as HTMLElement).style?.backgroundImage ?? "");
+      if (!m) return cs;
+      return new Proxy(cs, {
+        get: (t, k) => (k === "backgroundImage" ? `url("${phone(+m[1]!)}")` : Reflect.get(t, k)),
+      });
+    });
+    hydrate();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(requested).toEqual([phone(0), phone(1), phone(2)]);
+  });
+
+  it("re-warms a slide whose picture changed since hydration, and waits for that one", async () => {
+    // A tablet rotating across an image-size tier swaps every background's
+    // URL; the gate must wait on the file the slide will paint now.
+    let tier = "";
+    const real = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((el, pseudo) => {
+      const cs = real(el, pseudo);
+      if (!tier || !/slide-/.test((el as HTMLElement).style?.backgroundImage ?? "")) return cs;
+      const swapped = cs.backgroundImage.replace(/\.jpg/, `.jpg?w=${tier}`);
+      return new Proxy(cs, {
+        get: (t, k) => (k === "backgroundImage" ? swapped : Reflect.get(t, k)),
+      });
+    });
+    hydrate();
+    await vi.advanceTimersByTimeAsync(10);
+    await arrive(); // every hydration-time file is in
+    tier = "1800";
+    click("page-block-8-right");
+    await vi.advanceTimersByTimeAsync(200);
+    expect(requested).toContain(`${bg(1)}?w=1800`);
+    // The old file is in cache, but it is not what the slide paints.
+    expect(shownIndex()).toBe(0);
+    await arrive();
+    expect(shownIndex()).toBe(1);
   });
 
   it("skips a slider with no background images at all", async () => {

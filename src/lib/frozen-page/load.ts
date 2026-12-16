@@ -1,6 +1,7 @@
 import { frozenSlotsFromDoc, type FrozenRenderSlot } from "./from-doc";
 import { getFrozenPageDoc, type FrozenPageDoc } from "./frozen-page-doc";
 import { frozenArtifacts, type FrozenArtifact } from "./artifacts";
+import type { ImageBoxFile } from "./image-size";
 import { IMG_BARE_RE, TEXT_RE } from "./substitute";
 
 // Production frozen-page resolution for the shared `[[preview]]` routes. A repo is
@@ -13,6 +14,7 @@ export interface FrozenPageData {
   frozen: true;
   template: string;
   styleCss: string;
+  imageBoxes?: ImageBoxFile | undefined;
   slots: FrozenRenderSlot[];
   // SEO/head keys mirror `pageMeta()` (snake_case) — the root +layout.svelte
   // <Seo> reads `page.data.meta_title|meta_description|meta_image|meta_image_alt`,
@@ -47,6 +49,7 @@ export function buildFrozenData(art: FrozenArtifact, doc: FrozenPageDoc): Frozen
     frozen: true,
     template: art.template,
     styleCss: art.styleCss,
+    imageBoxes: art.imageBoxes,
     slots,
     title: doc.data.title ?? "",
     meta_title: doc.data.meta_title || undefined,

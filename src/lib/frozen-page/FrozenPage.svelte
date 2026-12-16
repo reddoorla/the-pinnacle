@@ -5,7 +5,8 @@
   import { hydrateCarousels } from "$lib/frozen-page/carousel";
   import { hydrateFrozenMap } from "$lib/frozen-page/frozen-map";
   import { hydrateHoverSwap, HOVER_SLOT } from "$lib/frozen-page/hover-swap";
-  import { substitute, styleTag, type SlotValue } from "$lib/frozen-page/substitute";
+  import type { ImageBoxFile } from "$lib/frozen-page/image-size";
+  import { imageSizeCss, substitute, styleTag, type SlotValue } from "$lib/frozen-page/substitute";
 
   // A frozen page = the live page's own settled markup (byte-faithful layout,
   // its inline styles) with editable leaves tokenized. We inject the extracted
@@ -18,27 +19,38 @@
     text?: string;
     url?: string;
     alt?: string;
+    width?: number;
+    height?: number;
   }
 
   let {
     template,
     styleCss,
+    imageBoxes,
     slots,
   }: {
     /** Tokenized `<body>` inner HTML from the freeze (repo build artifact). */
     template: string;
     /** Extracted `<style>` block + reveal-force override. */
     styleCss: string;
+    /** The measured image boxes, which size each image request. */
+    imageBoxes?: ImageBoxFile | undefined;
     /** Content slots: image → resolved url, text → HTML-safe string. */
     slots: FrozenSlot[];
   } = $props();
 
   const values = $derived(
     new Map<string, SlotValue>(
-      slots.map((s) => [s.key, s.kind === "image" ? { url: s.url, alt: s.alt } : { text: s.text }]),
+      slots.map((s) => [
+        s.key,
+        s.kind === "image"
+          ? { url: s.url, alt: s.alt, width: s.width, height: s.height }
+          : { text: s.text },
+      ]),
     ),
   );
-  const html = $derived(enhanceFrozenHtml(substitute(template, values)));
+  const html = $derived(enhanceFrozenHtml(substitute(template, values, imageBoxes)));
+  const sizeCss = $derived(imageSizeCss(template, values, imageBoxes));
 
   // Progressive enhancement on the frozen markup (the bare frozen route owns
   // the whole document, so page-scoped document queries are safe here):
@@ -128,7 +140,7 @@
 
 <svelte:head>
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted freeze-emitted style block (build-time, no user input) -->
-  {@html styleTag(styleCss + FROZEN_ENHANCE_CSS)}
+  {@html styleTag(styleCss + FROZEN_ENHANCE_CSS + sizeCss)}
 </svelte:head>
 
 <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted freeze template; tokens substituted for CMS content -->
