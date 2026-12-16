@@ -857,3 +857,32 @@ The continuation that took #5 from "waiting on a publish" to launch-ready on the
 **Still the operator's.** The Turso row is still `archived` (the 12-16 PM pass read it): it needs `status` `building` and `netlify_id` `b7766c48-8f3f-4f7f-90ec-f45e41d28fba`. The central secret `PRISMIC_TOKEN_THE_PINNACLE` is unconfirmed, because the nightly drift sweep that would show it did not run on 12-16. DNS and launch are his.
 
 Usage: $9.07 list price, 174/37792 tokens (plus 6469 thinking), 16720375/621464 cache, rate limit allowed (session_013FT5PD7w8jhkhcYZuCyEVe, usage ledger at 10:38am PT 12-16; get_session gave no usage block).
+
+## 2026-12-16 — Every background asked for at the width it paints (P1-145, #9)
+
+**Why.** The frozen home page sent every background at its full original width, so `/` fetched 4.10MB of images at every viewport. The 1920px gallery slides went whole to a 390 phone. The Burbank Portfolio found the same gap in the shared pipeline and fixed it in reddoorla/the-burbank-portfolio#6 (`fccd7db`). This copies that fix; the card was the operator's 12-16 choice (b) after the Pinnacle's launch-ready file. It is not a gate fix: P5 already had performance at 91 against live's 88. It is for faster phone loads.
+
+**What was copied, and what was not.** `image-size.ts`, `scripts/measure-image-boxes.mjs`, the `data-rd-img` stamp, the head tier stylesheet, the Prismic `dimensions` through `from-doc`, and the carousel warming the computed URL. All of it is line for line #6's, except one rule (below). This site's own patches were kept as they were: `enhance.ts`, the `DECORATIVE_SLOTS`, `hover-swap.ts`, and the gallery's `autoplayMs: 0`. Two places needed adapting:
+
+- The home was frozen before reddoor-maintenance#506, so there were no freeze-time image boxes. `home.image-boxes.json` starts with empty `boxes`, and #6's measure script wrote its `tiers` (64 slots across 3 tiers) against a local build of this code. Every slot has its Prismic dimensions, so the freeze's `source` cap is never the one used.
+- `withWidth` sets `w` in place and drops only `h`. The gallery's editor crops (`s4.i0` `rect=0,101,1920,1180`, `s4.i2` `rect=0,67,1920,1100`) therefore reach every request with `rect` ahead of `w`. Two tests hold that, one of them through the committed boxes and the published URLs.
+
+**The belief that did not travel.** #6 serves a `contain` picture whole when it is asked for at half its width or more, because "`contain` stands in for line art": its header wordmark went grey when resized twice. Here, Blux's `imgfit` puts the photographs in `contain` boxes too. The straight copy served 12 JPEGs whole in at least one tier. In a local build, `/` fetched 2.76MB at 390 with the rule, 0.96MB with it limited to non-JPEGs, and 0.96MB with no rule at all. Changing it departed from "copy #6", so it was asked. The operator chose (b), the rule for non-JPEGs only (home base `decisions/2026-12-16-1910-…-line-art-rule.md`). The PNG logos, site plans and stacking plans stay whole where #6 serves them whole. The wordmark here is a JPEG, but it is asked for at under half its width either way (400 and 500 of 1537).
+
+**Numbers on the preview** (`cd59f8e`, 11:20 to 11:39am PT):
+
+- **Image bytes on `/`:** 1.34MB at 390, 2.41MB at 900 and 2.88MB at 1280, against production's 4.10MB at all three. Live lazy-loads and sends 0.04 to 0.34MB. The preview is heavier than the local build's 0.96MB at 390 because its carousel warmed all seven slides inside the 6s window.
+- **Lighthouse mobile** (13.8.0, medians of 3, preview / live): performance 96 / 88, accessibility 98 / 81, best practices 100 / 96, SEO 66 / 92. Without `is-crawlable` (the preview is `noindex`), SEO is 100 / 88.
+- **The matching gate:** run on the preview and on production with the same browser, both pass the same 20 of 28 cells, and the height delta is 0 everywhere. The 8 failures are the two LEDGER'd patches, the copper ground and the map. In this session's browser both also fail at 390, on production too: the map region is 10.5% there, against the 0.1 threshold, where P5 measured it as passing. `page-block-15`, the gallery, passes at every width.
+
+**Review, round 1** (3 lenses):
+
+- **Code and wiring:** clean. Its one nit, the dev route passing no boxes, is #12.
+- **Records and tests:** clean. Its minors were folded: the evidence now keeps its raw output, mutant M33 covers the one test no mutant reached, and the wording is fixed.
+- **What a visitor sees:** one major. On Retina desktops wider than about 1500px, photographs are softer than production's full originals, because #6 measures only up to 1440: 0.83 of the device pixels painted at 1728, and 0.75 at 1920. #6's journal accepts exactly that. It reproduces with live content, so it could not be relabelled as settled, and a fix would add a mechanism #6 lacks, so it was asked. The operator chose to land as #6 did and fix it once across the frozen sites: #11, home base `decisions/2026-12-16-2001-…-wide-screens.md`.
+
+That left only minors and an answered choice, so the round was clean. The same lens checked everything else, from 1280 down to 390 and at each tier edge (479, 481, 899, 901): no picture falls below 0.95 of its painted pixels except where it is capped at the original, which is the file production serves. It found no flash on any gallery click, and no wrong or blank background after resizing across the tiers.
+
+**Beliefs corrected on contact.** _"The Pinnacle's URLs have no `w=`."_ The brief said so, and the Burbank Portfolio's did not. Here, Prismic's crop URLs carry `w=` and `h=` at the image's full size, which asks for the original all the same. `withWidth` replaces `w` rather than adding a second one.
+
+**Counted, for the record.** The first decision file's "285 of 285" counted `src/lib/frozen-page` and `scripts` together; frozen-page alone was 161. `pnpm verify` is 828 unit tests passed and 3 skipped, plus 43 `@smoke` tests.
