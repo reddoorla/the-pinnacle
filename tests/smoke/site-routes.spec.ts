@@ -45,3 +45,24 @@ for (const path of ["/", "/privacy"]) {
     },
   );
 }
+
+// /privacy is the one page drawn with the starter's chrome (the home page
+// draws live's own header). Its home link must show the site's logo image,
+// which must load. With no `nav.logo` in site-config.json the starter shows
+// the placeholder word "Logo" instead, as it did on the mirror until 12-16.
+test(
+  "/privacy's home link shows the site's logo image, not a placeholder",
+  { tag: "@smoke" },
+  async ({ page, request }) => {
+    await page.goto("/privacy");
+    const home = page.locator('nav a[href="/"]').first();
+    await expect(home).not.toHaveText(/\bLogo\b/);
+    const logo = home.locator("img");
+    await expect(logo).toHaveCount(1);
+    const src = await logo.getAttribute("src");
+    expect(src, "the logo's src").toBeTruthy();
+    const response = await request.get(src!);
+    expect(response.status(), `HTTP status for the logo ${src}`).toBe(200);
+    expect(response.headers()["content-type"] ?? "", `content type of ${src}`).toMatch(/^image\//);
+  },
+);

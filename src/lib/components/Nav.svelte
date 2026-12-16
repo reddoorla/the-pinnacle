@@ -125,7 +125,7 @@
         <img
           src={logo.url}
           alt="Home"
-          class="h-8 w-auto"
+          class="h-8 w-auto object-contain object-left"
           style={logo.maxWidth ? `max-width:${logo.maxWidth}` : undefined}
         />
       {:else}

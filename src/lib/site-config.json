@@ -1,6 +1,14 @@
 {
-  "nav": { "items": [] },
-  "footer": { "socials": [] },
+  "nav": {
+    "logo": {
+      "url": "/brand/the-pinnacle-logo.jpg",
+      "maxWidth": "min(337px, calc(100vw - 4rem))"
+    },
+    "items": []
+  },
+  "footer": {
+    "socials": []
+  },
   "privacy": {
     "legalName": "Reddoor Creative",
     "contactEmail": "info@reddoorla.com",
