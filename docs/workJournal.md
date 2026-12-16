@@ -836,3 +836,24 @@ Usage: $8.15, 7516/47861 tokens, 24232386/361003 cache, rate limit allowed (sess
 **Not done, at the hand-off.** The crop fix waits on the operator's second publish of the Migration release. After it: re-gate `page-block-15` and retake the preview screenshots, land #5, then the editor-proof release and "The Pinnacle is launch-ready".
 
 Usage: $37.46, 4089/437305 tokens, 120991983/2081316 cache, rate limit allowed (session_013FT5PCyxQUexXAM8NxcSRZ, at 2:27pm PT).
+
+## 2026-12-15/16 — The gallery crops published, #5 landed, and an edit seen on the mirror and reverted (#5 `35fb3b6`, Prismic releases `ayHHVREAAKMelGss` and `ayHceREAAL4flIk8`)
+
+The continuation that took #5 from "waiting on a publish" to launch-ready on the mirror. No code changed after `aed4084`.
+
+**The second publish.** The operator published the Migration release again at about 2:36pm PT on 12-15. Prismic's own version list showed `ayG9RREAAC4AlF3x` published before the Content API's master ref moved (to `ayHA_REAACkAlGMX`, a few seconds later). Read through that ref, `s4.i0` and `s4.i2` carry `rect=0,101,1920,1180` and `rect=0,67,1920,1100`. The deploy preview prerenders at build time, so it was rebuilt by retrying its latest deploy through the Netlify API, not with an empty commit. The rebuilt preview of `aed4084` served both crops, and its gallery frames as live's does.
+
+**The final matching gate** (2:42pm PT, preview against live, `scroll-page-time=250ms x 80 steps`): 21 of 28 cells pass, with a height delta of 0 in every cell. `page-block-15` passes at all four widths (0.1% to 0.3%, from 0.61 before the fix). The seven failures are the two LEDGER'd patches and nothing else: the darkened copper ground (`page-block-6`, 88.5% to 90.2%, dE 27.8, every width) and the MapLibre map (`page-block-20`, 12.3% to 12.9% at 834 to 1440; it passes at 390). Screenshots retaken; the home base's evidence README is final. axe, Lighthouse and the overflow sweep were not re-run: the publish changed two crop rectangles only.
+
+**Landing.** The first `land-prs --dry-run` stopped: the "Test changes" section explained every changed test, but named `Footer.test.ts` by basename and five other files not at all, and the tool matches full paths. Each bullet now names its path; nothing else in the body changed. Then #5 read `UNSTABLE` because CodeQL still reported the four alerts in never-served copies of live's HTML, and `land-prs` merges only `CLEAN`. The operator dismissed them, and the check turned green on the same head. #5 merged as `35fb3b6` at 3:02pm PT. The production deploy served the frozen page on https://the-pinnacle.netlify.app: `/` and `/privacy` 200, `/contact` and unknown paths 404, both crops present, and no Blux, Typekit or Google Maps host in the HTML.
+
+**The editor proof.** A release changed slot `s0.t0`, the intro headline, to "Make a statement at The Pinnacle. (EDITOR TEST)". The operator published it, and the "Prismic publish" build hook rebuilt `main`. The mirror showed the new text at 4:33pm PT, in both the prerendered HTML and the hydration data, which is what proves the edit went through Prismic and not through a cache. A revert release set the slot back. He published it, and on 12-16 the mirror reads "Make a statement at The Pinnacle." again (master ref `ayHn_xEAAC4AlJkh`).
+
+**Beliefs corrected on contact.**
+
+- _"A ready Netlify deploy with no response body means the retry was refused."_ The retry endpoint answered with nothing parseable, but a new preview deploy of the same commit appeared and built in 21s. It was checked by its commit (`aed4084`) and by the crop strings in its HTML before it was trusted.
+- _"page-diff needs a `--proxy-server` preload in the cloud."_ In this container, Chromium reached live without it (a negative control loaded live at 200). The preload is harmless, but it is no longer what makes the gate work.
+
+**Still the operator's.** The Turso row is still `archived` (the 12-16 PM pass read it): it needs `status` `building` and `netlify_id` `b7766c48-8f3f-4f7f-90ec-f45e41d28fba`. The central secret `PRISMIC_TOKEN_THE_PINNACLE` is unconfirmed, because the nightly drift sweep that would show it did not run on 12-16. DNS and launch are his.
+
+Usage: $9.07 list price, 174/37792 tokens (plus 6469 thinking), 16720375/621464 cache, rate limit allowed (session_013FT5PD7w8jhkhcYZuCyEVe, usage ledger at 10:38am PT 12-16; get_session gave no usage block).
