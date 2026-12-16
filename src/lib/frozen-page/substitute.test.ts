@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { TIERS, type ImageBoxFile, type Sample } from "./image-size";
 import {
@@ -308,4 +310,60 @@ describe("image widths (image-size.ts)", () => {
     expect(el.getAttribute("aria-label")).toBe("The lobby");
     expect(el.getAttribute("data-rd-img")).toBe(key);
   });
+});
+
+describe("the Pinnacle's gallery through the committed boxes", () => {
+  // The real template, the measured tiers and the published crop URLs: the
+  // path a visitor's page takes. Each crop must reach every request it makes,
+  // the markup's and each tier rule's, with `rect` ahead of the width.
+  const template = readFileSync(join(__dirname, "frozen", "home.html"), "utf8");
+  const boxes = JSON.parse(
+    readFileSync(join(__dirname, "frozen", "home.image-boxes.json"), "utf8"),
+  ) as ImageBoxFile;
+  const base = "https://images.prismic.io/the-pinnacle";
+  const crops = new Map<string, SlotValue>([
+    [
+      "s4.i0",
+      {
+        url: `${base}/buikLdk89CG1UYTj_25578c26-da12-4eaa-ac2a-c3f060d14e12.jpg?auto=format%2Ccompress&rect=0%2C101%2C1920%2C1180&w=1920&h=1180`,
+        alt: "",
+        width: 1920,
+        height: 1180,
+      },
+    ],
+    [
+      "s4.i2",
+      {
+        url: `${base}/q3_gnOYLTtPNxebY_a6022ce9-1b21-4522-89a7-e24ed1e89851.jpg?auto=format%2Ccompress&rect=0%2C67%2C1920%2C1100&w=1920&h=1100`,
+        alt: "",
+        width: 1920,
+        height: 1100,
+      },
+    ],
+  ]);
+  const rect = { "s4.i0": "rect=0,101,1920,1180", "s4.i2": "rect=0,67,1920,1100" } as const;
+
+  it.each(Object.entries(rect))(
+    "%s keeps its crop in the markup and in every tier rule",
+    (key, r) => {
+      expect(template).toContain(`url(⟦i:${key}⟧)`);
+      const sized = substitute(template, crops, boxes);
+      const el = new DOMParser()
+        .parseFromString(sized, "text/html")
+        .querySelector(`[data-rd-img="${key}"]`)!;
+      const inline = /url\('([^']+)'\)/.exec(el.getAttribute("style")!)![1]!;
+      expect(inline).toMatch(new RegExp(`\\?auto=format,compress&${r}&w=\\d+$`));
+      const rules = [
+        ...imageSizeCss(template, crops, boxes).matchAll(
+          new RegExp(
+            `\\[data-rd-img="${key.replace(".", "\\.")}"\\]\\{background-image:url\\('([^']+)'\\)`,
+            "g",
+          ),
+        ),
+      ].map((m) => m[1]!);
+      // A JPEG photograph in a contain box gets a phone rule (decision (b)).
+      expect(rules.length).toBeGreaterThan(0);
+      for (const u of rules) expect(u).toMatch(new RegExp(`\\?auto=format,compress&${r}&w=\\d+$`));
+    },
+  );
 });

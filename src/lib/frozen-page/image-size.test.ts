@@ -133,6 +133,34 @@ describe("slotWidths", () => {
     expect(slotWidths("k", photo, { width: 996, height: 664 })?.base).toBe(600);
   });
 
+  it("sizes a JPEG photograph in a contain box like any other, and serves only other pictures whole (the Pinnacle, 12-16 decision (b))", () => {
+    // Blux's `imgfit` puts the Pinnacle's gallery slides in `contain` boxes, so
+    // "contain is line art" served a 1920px photograph whole to a 390 phone.
+    // The operator chose (b): the whole-serve rule is for non-JPEG pictures.
+    const slide = file([
+      [[1440, 885, "contain"]],
+      [[900, 553, "contain"]],
+      [[480, 295, "contain"]],
+    ]);
+    const dims = { width: 1920, height: 1180 };
+    expect(
+      slotWidths("k", slide, { ...dims, url: "https://images.prismic.io/r/slide.jpg?w=1920" }),
+    ).toEqual({
+      base: 1920,
+      tiers: [
+        [TIERS[0], 1800],
+        [TIERS[1], 960],
+      ],
+    });
+    expect(
+      slotWidths("k", slide, { ...dims, url: "https://images.prismic.io/r/a.JPEG" })?.tiers,
+    ).toHaveLength(2);
+    // A PNG of the same shape is still served whole, as #6 serves line art.
+    expect(
+      slotWidths("k", slide, { ...dims, url: "https://images.prismic.io/r/plan.png" }),
+    ).toEqual({ base: 1920, tiers: [] });
+  });
+
   it("writes a phone tier that only equals the desktop width, so the tablet rule does not reach the phone", () => {
     const k = file([[[480, 300, "cover"]], [[900, 562, "cover"]], [[480, 300, "cover"]]]);
     expect(slotWidths("k", k, { width: 4000, height: 2500 })?.tiers).toEqual([

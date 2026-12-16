@@ -62,7 +62,7 @@ source. It is the fastest way to recognise what a thing does.
 | [`frozen-map.ts`](../src/lib/frozen-page/frozen-map.ts) | `MAP_MOUNT_ID`, `MAP_HIGHLIGHT`, `MAP_LABEL`, `mapChips`, `mapPanels`, `selectTab`, `hydrateFrozenMap` | — | The frozen page's Burbank map, drawn with MapLibre |
 | [`frozen-page-doc.ts`](../src/lib/frozen-page/frozen-page-doc.ts) | `FROZEN_PAGE_TYPE`, `getFrozenPageDoc` | 3 |  |
 | [`hover-swap.ts`](../src/lib/frozen-page/hover-swap.ts) | `HOVER_SLOT`, `HOVER_BLOCK_ID`, `hydrateHoverSwap` | 4 | The hover-swap image band (live's page-block-3) |
-| [`image-size.ts`](../src/lib/frozen-page/image-size.ts) | `DPR`, `TIERS`, `LINE_ART_WHOLE`, `SIZED_ATTR`, `resizable`, `withWidth`, `painted`, `slotWidths` | 20 | Ask Prismic's image CDN for the width a frozen page paints, not the original |
+| [`image-size.ts`](../src/lib/frozen-page/image-size.ts) | `DPR`, `TIERS`, `LINE_ART_WHOLE`, `SIZED_ATTR`, `resizable`, `withWidth`, `painted`, `slotWidths` | 21 | Ask Prismic's image CDN for the width a frozen page paints, not the original |
 | [`load.ts`](../src/lib/frozen-page/load.ts) | `buildFrozenData`, `resolveFrozen` | 10 |  |
 | [`map-config.ts`](../src/lib/frozen-page/map-config.ts) | `MAP_STYLE_URL`, `LAYER_BASE`, `MAP_TABS`, `ALL_LAYERS`, `layersFor`, `highlightNames`, `highlightPaint`, `fallbackStyle`, `PORTFOLIO_BOUNDS`, `MAP_PAINT_TOKENS`, `mapPaint` | 15 |  |
 | [`substitute.ts`](../src/lib/frozen-page/substitute.ts) | `TEXT_RE`, `IMG_BARE_RE`, `ANY_TOKEN_RE`, `DECORATIVE_SLOTS`, `annotateAlts`, `substitute`, `imageSizeCss`, `styleTag` | 23 | Frozen-page render: substitute the freeze template's slot tokens with current content values. The freeze (reddoor-maintenance freeze command) tokenizes every editable leaf — text runs as `⟦t:KEY⟧`, image urls as `⟦i:KEY⟧` (inside a CSS `url(...)` for backgrounds, or bare in a `src`/`href`). This is the inverse. The token grammar is single-sourced there; kept in lockstep by the gate tests |
@@ -88,4 +88,4 @@ source. It is the fastest way to recognise what a thing does.
 | [`richTextHeadings.ts`](../src/lib/utils/richTextHeadings.ts) | `RT_HEADING_CTX`, `defaultLevel`, `buildHeadingLevelMap` | 9 | Editors author arbitrary heading levels inside Prismic rich-text bodies (heading1–6 are all enabled in the slice models). Rendered verbatim, those break the page's heading-order — e.g. a page <h1> title followed by an editor <h3>, or an editor who skips from <h3> to <h5>. axe/Lighthouse flag both |
 | [`vimeo.ts`](../src/lib/utils/vimeo.ts) | `checkVimeoVideo` | 5 | True when the Vimeo video exists and is embeddable (oEmbed responds 200) |
 
-67 modules, 568 tests behind them.
+67 modules, 569 tests behind them.

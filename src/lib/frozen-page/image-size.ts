@@ -63,6 +63,8 @@ export interface ImageBoxFile {
 export interface ImageContent {
   width?: number | undefined;
   height?: number | undefined;
+  /** The picture's URL: a JPEG is a photograph, never line art. */
+  url?: string | undefined;
 }
 
 /** Device pixels per CSS pixel each request is sized for. */
@@ -82,8 +84,24 @@ export const TIERS: readonly number[] = [900, 480];
  *  is a `decision` from that one case (the wordmark was at 0.60): on these
  *  pages it serves 23 slots whole, the wordmark (+2.6KB) and `/burbank`'s 13
  *  logos (+3.4KB each) and also two building drawings, `/3800-alameda` and
- *  `/central-park` `h.i2` (+20 to +44KB above 480px). Phones are unchanged. */
+ *  `/central-park` `h.i2` (+20 to +44KB above 480px). Phones are unchanged.
+ *
+ *  The Pinnacle departs from the Burbank Portfolio here (the operator,
+ *  2026-12-16, `decisions/2026-12-16-1910-…-line-art-rule.md` (b)): Blux's
+ *  `imgfit` puts its photographs in `contain` boxes too, and the rule served
+ *  12 JPEGs whole, the 1920px gallery slides to a 390 phone among them
+ *  (`/` 2.76MB of images at 390, against 0.96MB without them). So a JPEG is
+ *  never served whole by this rule; a PNG logo or drawing still is. */
 export const LINE_ART_WHOLE = 0.5;
+
+/** A JPEG: a photograph, which the line-art rule never serves whole. */
+const isJpeg = (url: string | undefined): boolean => {
+  try {
+    return /\.jpe?g$/i.test(new URL(url ?? "").pathname);
+  } catch {
+    return false;
+  }
+};
 
 /** The attribute that ties a background element to its tier rules. */
 export const SIZED_ATTR = "data-rd-img";
@@ -148,9 +166,9 @@ export function slotWidths(
 
   const need = (t: ImageTier | undefined) =>
     Math.max(0, ...(t?.boxes[key] ?? []).map((s) => painted(s, aspect)));
-  const contain = measured.every((t) =>
-    (t.boxes[key] ?? []).every(([, , size]) => /\bcontain\b/.test(size)),
-  );
+  const contain =
+    !isJpeg(content.url) &&
+    measured.every((t) => (t.boxes[key] ?? []).every(([, , size]) => /\bcontain\b/.test(size)));
   const ask = (px: number) => {
     const w = Math.min(cap, Math.ceil(px * DPR));
     return contain && w >= cap * LINE_ART_WHOLE ? cap : w;
