@@ -9,6 +9,7 @@ import {
   contactToFooter,
   COPPER_GROUNDS,
   hasTextOutsideTags,
+  filmStill,
 } from "./enhance";
 import { substitute } from "./substitute";
 import template from "./frozen/home.html?raw";
@@ -287,5 +288,27 @@ describe("the mobile menu button", () => {
     const out = enhanceFrozenHtml(template);
     expect(out).toContain('id="navigation0-menu" class="navigation0-menu" style="right: 20px;"');
     expect(fixMenuButton("<div>x</div>")).toBe("<div>x</div>");
+  });
+});
+
+describe("filmStill (MarkUp 12-17: the band film's still is 0:01, not black)", () => {
+  it("points a band film at 0:01", () => {
+    const out = filmStill(
+      '<video src="https://x.cdn.prismic.io/a/film.mp4" playsinline="playsinline" controls="controls">',
+    );
+    expect(out).toContain('src="https://x.cdn.prismic.io/a/film.mp4#t=1"');
+  });
+  it("leaves a looping autoplay film, a named fragment and an empty source alone", () => {
+    for (const tag of [
+      '<video src="https://x/loop.mp4" autoplay muted>',
+      '<video src="https://x/film.mp4#t=5" controls>',
+      '<video src="" controls>',
+    ])
+      expect(filmStill(tag)).toBe(tag);
+  });
+  it("is in the repairs production runs on the substituted page", () => {
+    const html =
+      '<video src="https://x.cdn.prismic.io/a/film.mp4" playsinline="playsinline" controls="controls"></video>';
+    expect(enhanceFrozenHtml(html)).toContain("film.mp4#t=1");
   });
 });
