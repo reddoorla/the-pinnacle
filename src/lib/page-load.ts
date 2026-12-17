@@ -24,6 +24,12 @@ export type PageClient = {
  *  (The route loaders answer 404 themselves on the placeholder repo before
  *  calling this, so an unconfigured clone still builds.) */
 export async function loadPage(client: PageClient, uid: string) {
+  // A uid holding a backslash or a control character is a 404 before any
+  // query: no Prismic uid can hold one, and @prismicio/client does not escape
+  // `\` when it builds the query, so `/foo%5C` (uid `foo\`) would otherwise
+  // throw a ParsingError and answer 500. (Ported from
+  // reddoorla/reddoor-starter#262, 2026-12-16; P1-145.)
+  if (/[\\\p{Cc}]/u.test(uid)) error(404, "Page not found");
   try {
     const page = withDocumentLinks(await client.getByUID("page", uid), linkResolver);
     return { page, ...pageMeta(page) };

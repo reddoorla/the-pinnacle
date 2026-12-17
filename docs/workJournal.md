@@ -886,3 +886,11 @@ That left only minors and an answered choice, so the round was clean. The same l
 **Beliefs corrected on contact.** _"The Pinnacle's URLs have no `w=`."_ The brief said so, and the Burbank Portfolio's did not. Here, Prismic's crop URLs carry `w=` and `h=` at the image's full size, which asks for the original all the same. `withWidth` replaces `w` rather than adding a second one.
 
 **Counted, for the record.** The first decision file's "285 of 285" counted `src/lib/frozen-page` and `scripts` together; frozen-page alone was 161. `pnpm verify` is 828 unit tests passed and 3 skipped, plus 43 `@smoke` tests.
+
+## 2026-12-17 — A backslash or control character in a uid answers 404, not 500 (P1-145, #13)
+
+`/foo%5C` and `/foo%0A` answered 500 on production while a plain miss answered 404 (probed 2026-12-16, 4:03pm PT). `@prismicio/client` escapes `"` but not `\` when it builds a query, so uid `foo\` threw a ParsingError, and the loader rethrows anything that is not a miss. `loadPage` now answers 404 before it queries when the uid holds a backslash or a `\p{Cc}` control character, the guard from reddoorla/reddoor-starter#262 (squash `17bd9a9`). No Prismic uid can hold either, so nothing real is turned away.
+
+The new test went red with the guard removed (one failure, the others passing). `pnpm verify` passed: 832 unit tests and 44 `@smoke`. The a11y step first failed for want of the Playwright build this repo pins; after `pnpm exec playwright install chromium` it and the unit tests were rerun and passed.
+
+This repo has no `staging`, so the fix lands on `main` and deploys to production.

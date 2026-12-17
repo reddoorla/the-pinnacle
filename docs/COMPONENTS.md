@@ -68,7 +68,7 @@ source. It is the fastest way to recognise what a thing does.
 | [`substitute.ts`](../src/lib/frozen-page/substitute.ts) | `TEXT_RE`, `IMG_BARE_RE`, `ANY_TOKEN_RE`, `DECORATIVE_SLOTS`, `annotateAlts`, `substitute`, `imageSizeCss`, `styleTag` | 23 | Frozen-page render: substitute the freeze template's slot tokens with current content values. The freeze (reddoor-maintenance freeze command) tokenizes every editable leaf — text runs as `⟦t:KEY⟧`, image urls as `⟦i:KEY⟧` (inside a CSS `url(...)` for backgrounds, or bare in a `src`/`href`). This is the inverse. The token grammar is single-sourced there; kept in lockstep by the gate tests |
 | [`index.ts`](../src/lib/index.ts) | — | — | place files you want to import through the `$lib` alias in this folder |
 | [`indexability.ts`](../src/lib/indexability.ts) | `MIRROR_ROBOTS_TAG`, `isNetlifyMirrorHost` | 6 | Which HOST a request arrived on decides whether it may be indexed (#140) |
-| [`page-load.ts`](../src/lib/page-load.ts) | `loadPage` | 7 |  |
+| [`page-load.ts`](../src/lib/page-load.ts) | `loadPage` | 8 |  |
 | [`page-meta.ts`](../src/lib/page-meta.ts) | `pageMeta` | 2 |  |
 | [`prismicio.ts`](../src/lib/prismicio.ts) | `repositoryName`, `isPlaceholderRepo`, `linkResolver`, `createClient` | 4 |  |
 | [`policy.ts`](../src/lib/privacy/policy.ts) | `PRIVACY_POLICY_DRAFT`, `PRIVACY_PATH`, `formatEffectiveDate` | 2 |  |
@@ -88,4 +88,4 @@ source. It is the fastest way to recognise what a thing does.
 | [`richTextHeadings.ts`](../src/lib/utils/richTextHeadings.ts) | `RT_HEADING_CTX`, `defaultLevel`, `buildHeadingLevelMap` | 9 | Editors author arbitrary heading levels inside Prismic rich-text bodies (heading1–6 are all enabled in the slice models). Rendered verbatim, those break the page's heading-order — e.g. a page <h1> title followed by an editor <h3>, or an editor who skips from <h3> to <h5>. axe/Lighthouse flag both |
 | [`vimeo.ts`](../src/lib/utils/vimeo.ts) | `checkVimeoVideo` | 5 | True when the Vimeo video exists and is embeddable (oEmbed responds 200) |
 
-67 modules, 569 tests behind them.
+67 modules, 570 tests behind them.

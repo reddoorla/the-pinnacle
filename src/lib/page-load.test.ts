@@ -16,6 +16,18 @@ const clientThat = (behaviour: () => Promise<never> | Promise<typeof doc>) =>
   ({ getByUID: behaviour }) as unknown as PageClient;
 
 describe("loadPage", () => {
+  it("answers 404 for a backslash or control character without querying", async () => {
+    let queried = 0;
+    const client = clientThat(async () => {
+      queried++;
+      return doc;
+    });
+    for (const uid of ["foo\\", '\\"', "a\nb", "a\tb", "a\rb", "a\u0000b", "a\u007fb"]) {
+      await expect(loadPage(client, uid)).rejects.toMatchObject({ status: 404 });
+    }
+    expect(queried).toBe(0);
+  });
+
   it("returns the document plus its head payload", async () => {
     const client = clientThat(async () => doc);
     await expect(loadPage(client, "about")).resolves.toMatchObject({
