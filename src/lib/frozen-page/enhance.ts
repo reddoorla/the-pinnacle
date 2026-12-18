@@ -257,8 +257,8 @@ export function fixMenuButton(html: string): string {
 
 /**
  * A band film's still is its frame at 0:01. Live's films open on a black
- * frame 0, and a `preload="metadata"` video with no poster paints that frame,
- * so the band read as a black box (Nicole, MarkUp 12-17: "can frame 0:01 be
+ * frame 0, and a video with no poster and the browser's default preload paints
+ * that frame, so the band read as a black box (Nicole, MarkUp 12-17: "can frame 0:01 be
  * the still on this so its not just black?"). The media fragment `#t=1` makes
  * the browser paint 0:01 instead, and play from there: the first second is
  * the black fade-in. It follows whichever film the editor puts in the slot,

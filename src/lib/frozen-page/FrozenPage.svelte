@@ -5,6 +5,7 @@
   import { hydrateCarousels } from "$lib/frozen-page/carousel";
   import { hydrateFrozenMap } from "$lib/frozen-page/frozen-map";
   import { hydrateHoverSwap, HOVER_SLOT } from "$lib/frozen-page/hover-swap";
+  import { rewindFilmOnFirstPlay } from "$lib/frozen-page/film-start";
   import type { ImageBoxFile } from "$lib/frozen-page/image-size";
   import { imageSizeCss, substitute, styleTag, type SlotValue } from "$lib/frozen-page/substitute";
 
@@ -131,6 +132,10 @@
     // The hover-swap band: a second photograph fades in on pointer-over
     // (hover-swap.ts).
     cleanups.push(hydrateHoverSwap(values.get(HOVER_SLOT)?.url));
+
+    // The band film opens on its 0:01 still (filmStill); a first play starts
+    // it from 0 so the soundtrack's first second is not lost (film-start.ts).
+    cleanups.push(rewindFilmOnFirstPlay(document));
 
     return () => {
       for (const fn of cleanups) fn();
