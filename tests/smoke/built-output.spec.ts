@@ -58,8 +58,8 @@ const FORBIDDEN: [label: string, pattern: RegExp][] = [
   // serif), so only use.typekit.net and p.typekit.net may appear; any other
   // Typekit host is refused. The map is replaced (the MapLibre map).
   [
-    "an Adobe Fonts host other than the kit's",
-    /\b(?!(?:use|p)\.typekit\.net\b)[\w-]+\.typekit\.net/i,
+    "an Adobe Fonts host other than the kit's, or another kit on use.typekit.net",
+    /\/\/(?:(?!use\.typekit\.net(?![\w.-])|p\.typekit\.net(?![\w.-]))[\w.-]*typekit\.net|use\.typekit\.net\/(?!noj4tji\.css|af\/)[\w-]+\.css)/i,
   ],
   ["a Google Maps host", /maps\.(?:googleapis|google|gstatic)\.com/i],
 ];

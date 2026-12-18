@@ -145,6 +145,8 @@
 
 <svelte:head>
   <!-- Reddoor's Adobe Fonts kit: the headline serif (FreightText Pro, 12-17). -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin="anonymous" />
   <link rel="stylesheet" href="https://use.typekit.net/noj4tji.css" />
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted freeze-emitted style block (build-time, no user input) -->
   {@html styleTag(useKitSerif(styleCss) + FROZEN_ENHANCE_CSS + sizeCss)}
