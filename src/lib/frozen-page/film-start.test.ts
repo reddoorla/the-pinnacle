@@ -28,6 +28,27 @@ describe("rewindFilmOnFirstPlay", () => {
     expect(film.currentTime).toBe(0);
   });
 
+  it("a seek made before the first play is kept", () => {
+    const film = mountFilm();
+    cleanup = rewindFilmOnFirstPlay(document);
+    film.currentTime = 40;
+    film.dispatchEvent(new Event("play"));
+    expect(film.currentTime).toBe(40);
+  });
+
+  it("rewinds every non-autoplay film on the page, not just the first", () => {
+    document.body.innerHTML =
+      '<video src="https://x/a.mp4#t=1"></video><video src="https://x/b.mp4#t=1"></video>';
+    const [a, b] = Array.from(document.querySelectorAll("video")) as HTMLVideoElement[];
+    cleanup = rewindFilmOnFirstPlay(document);
+    a!.currentTime = 1;
+    b!.currentTime = 1;
+    a!.dispatchEvent(new Event("play"));
+    b!.dispatchEvent(new Event("play"));
+    expect(a!.currentTime).toBe(0);
+    expect(b!.currentTime).toBe(0);
+  });
+
   it("does nothing on a later play: a seek the visitor made is kept", () => {
     const film = mountFilm();
     cleanup = rewindFilmOnFirstPlay(document);

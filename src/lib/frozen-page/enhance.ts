@@ -260,8 +260,9 @@ export function fixMenuButton(html: string): string {
  * frame 0, and a video with no poster and the browser's default preload paints
  * that frame, so the band read as a black box (Nicole, MarkUp 12-17: "can frame 0:01 be
  * the still on this so its not just black?"). The media fragment `#t=1` makes
- * the browser paint 0:01 instead, and play from there: the first second is
- * the black fade-in. It follows whichever film the editor puts in the slot,
+ * the browser paint 0:01 as the still. The first play rewinds to 0 (the
+ * helper is `rewindFilmOnFirstPlay` in film-start.ts), so the first second is
+ * the black fade-in and is not lost. It follows whichever film the editor puts in the slot,
  * so there is no poster file to keep in step. A film that already names a
  * fragment, autoplays (a loop, never seen still) or has no http(s) source
  * is left alone. Runs after substitution (`FrozenPage.svelte` repairs the substituted
