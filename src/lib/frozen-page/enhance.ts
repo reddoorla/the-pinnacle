@@ -411,3 +411,13 @@ export const FROZEN_ENHANCE_CSS = [
   // LEDGER "[a11y] copper links".
   ".frozen-root a.links{color:#9c622f}",
 ].join("");
+
+/**
+ * The headline serif is FreightText Pro from Reddoor's Adobe Fonts kit noj4tji
+ * (12-17, replacing the open Crimson Pro substitute). The committed frozen CSS
+ * names the live family `lstb` and stays byte-faithful; at render, `lstb` is
+ * pointed at the kit's family. The kit stylesheet is loaded by FrozenPage.svelte.
+ */
+export function useKitSerif(css: string): string {
+  return css.replace(/font-family:\s*lstb\b/g, 'font-family:"freight-text-pro"');
+}

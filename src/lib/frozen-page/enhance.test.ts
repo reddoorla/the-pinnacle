@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   decodeCfEmail,
@@ -10,6 +12,7 @@ import {
   COPPER_GROUNDS,
   hasTextOutsideTags,
   filmStill,
+  useKitSerif,
 } from "./enhance";
 import { substitute } from "./substitute";
 import template from "./frozen/home.html?raw";
@@ -118,6 +121,31 @@ describe("enhanceFrozenHtml + css", () => {
     expect(FROZEN_ENHANCE_CSS).toContain(
       '.map_icon[data-clicked="1"] .map_icon_plusm:before{top:50%;height:0}',
     );
+  });
+});
+
+// The committed frozen style sheet (byte-faithful to the freeze; it names the
+// live family `lstb`). FrozenPage rewrites it with useKitSerif at render.
+const homeStyle = readFileSync(
+  join(process.cwd(), "src/lib/frozen-page/frozen/home.style.css"),
+  "utf8",
+);
+
+describe("useKitSerif (the headline serif is FreightText Pro from Reddoor's Adobe Fonts kit, 12-17)", () => {
+  it("turns the lstb serif stack into the kit family and leaves other families alone", () => {
+    const css =
+      ".a{font-family:lstb,serif}.b{font-family:Montserrat;font-weight:300}.c{font-family: lstb}";
+    const out = useKitSerif(css);
+    expect(out).toContain('.a{font-family:"freight-text-pro",serif}');
+    expect(out).toContain('.c{font-family:"freight-text-pro"}');
+    expect(out).toContain(".b{font-family:Montserrat;font-weight:300}");
+  });
+
+  it("leaves no lstb in the committed frozen style sheet, and the kit family in its place", () => {
+    expect(homeStyle).toMatch(/font-family:\s*lstb\b/);
+    const out = useKitSerif(homeStyle);
+    expect(out).not.toMatch(/font-family:\s*lstb\b/);
+    expect(out).toContain('font-family:"freight-text-pro"');
   });
 });
 

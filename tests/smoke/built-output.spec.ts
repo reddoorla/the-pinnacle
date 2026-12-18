@@ -54,8 +54,13 @@ const FORBIDDEN: [label: string, pattern: RegExp][] = [
   ["the Blux CDN host dv4tl7yyk1zlp", /dv4tl7yyk1zlp\.cloudfront\.net/i],
   ["the Blux CDN host d3syaxnfm3oj0e", /d3syaxnfm3oj0e\.cloudfront\.net/i],
   // The live page loads its display face from Adobe Fonts and its map from
-  // Google Maps; both are replaced here (self-hosted faces, the MapLibre map).
-  ["the Typekit (Adobe Fonts) hosts", /(?:use|p)\.typekit\.net/i],
+  // Google Maps. Adobe Fonts is the one kit Reddoor owns (noj4tji, the headline
+  // serif), so only use.typekit.net and p.typekit.net may appear; any other
+  // Typekit host is refused. The map is replaced (the MapLibre map).
+  [
+    "an Adobe Fonts host other than the kit's",
+    /\b(?!(?:use|p)\.typekit\.net\b)[\w-]+\.typekit\.net/i,
+  ],
   ["a Google Maps host", /maps\.(?:googleapis|google|gstatic)\.com/i],
 ];
 // Google Fonts is not here: the starter's CSP still names its hosts (an

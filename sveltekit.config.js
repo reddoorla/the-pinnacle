@@ -191,8 +191,16 @@ const config = {
         "https://challenges.cloudflare.com",
       ],
       // Google Fonts stylesheet host (paired with fonts.gstatic.com under
-      // font-src). Self-hosted fonts need nothing extra.
-      "style-src": ["self", "unsafe-inline", "https://fonts.googleapis.com"],
+      // font-src). Self-hosted fonts need nothing extra. Adobe Fonts (Reddoor's
+      // kit noj4tji, the headline serif): the kit stylesheet and its @import
+      // of Adobe's page-view counter, p.typekit.net.
+      "style-src": [
+        "self",
+        "unsafe-inline",
+        "https://fonts.googleapis.com",
+        "https://use.typekit.net",
+        "https://p.typekit.net",
+      ],
       // tiles.openfreemap.org: the frozen home page's MapLibre style, its
       // vector tiles, glyphs and sprites. No blob: anywhere: the worker is a
       // same-origin file (setWorkerUrl in src/lib/frozen-page/frozen-map.ts).
@@ -213,7 +221,7 @@ const config = {
       // same-origin file frozen-map.ts points it at with setWorkerUrl.
       "worker-src": ["self"],
       "child-src": ["self"],
-      "font-src": ["self", "data:", "https://fonts.gstatic.com"],
+      "font-src": ["self", "data:", "https://fonts.gstatic.com", "https://use.typekit.net"],
       "base-uri": ["self"],
       "form-action": ["self"],
       "frame-ancestors": ["self"],
