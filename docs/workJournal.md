@@ -894,3 +894,13 @@ That left only minors and an answered choice, so the round was clean. The same l
 The new test went red with the guard removed (one failure, the others passing). `pnpm verify` passed: 832 unit tests and 44 `@smoke`. The a11y step first failed for want of the Playwright build this repo pins; after `pnpm exec playwright install chromium` it and the unit tests were rerun and passed.
 
 This repo has no `staging`, so the fix lands on `main` and deploys to production.
+
+## 2026-12-17 — FreightText from Reddoor's Adobe kit, the film's still at 0:01 and live's blue-grey chips (#15)
+
+Three of Nicole's MarkUp pins. **P2**, the band film's still: the same aerial as Media Studios, black at frame 0, so the same `filmStill` (`#t=1`) and, after review rounds 1 and 2, the same first-play rewind (`film-start.ts`, every non-autoplay film, only while the playhead is within 0.25s of 0:01, so a pre-play seek is kept; the round-2 defect was introduced by the round-1 fix). **P3**, the map chips: they were darkened for AA earlier, but the darkening had also turned live's blue-grey `#919FAD` into purple `#5f5f87`. Now `#647586`, live's hue (210°, 15% saturation) darkened until white reads 4.74:1.
+
+**P1, the serif.** The operator added FreightText Pro to Reddoor's broad Adobe Fonts kit `noj4tji` at 5:57pm PT on 12-17, as family `freight-text-pro`. `useKitSerif` rewrites the frozen stylesheet's `font-family:lstb` at render, so the committed stylesheet stays byte-faithful, and Crimson Pro's faces, preload and licence file are gone. The weight stays live's Medium (500), though Nicole's note says Book: the brief follows live. Measured on the preview: the headline computes `freight-text-pro` 500, only the 500 face loads, and no element still uses `lstb`.
+
+**Defects, named.** Removing the `useKitSerif` call from `FrozenPage.svelte` turns no unit test red (176 frozen-page tests pass); only the built page shows it. Review round 3 found the Typekit gate let any kit on `use.typekit.net` through, and, through a `\b`, a host like `use.typekit.net.evil.com`; it now refuses both, and linking another kit turns it red.
+
+**Left for the operator.** The kit's faces declare `font-display:auto`, so on a slow line the headline can be invisible for up to 3s (Crimson used `swap`); `swap` is a setting on the shared kit. Preconnects to both Typekit hosts shorten the wait. `docs/launch-handoff.md` still describes Crimson Pro (#18). Review: r1 dirty, r2 dirty, r3 clean.
