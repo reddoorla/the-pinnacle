@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
-  import { enhanceFrozenHtml, FROZEN_ENHANCE_CSS } from "$lib/frozen-page/enhance";
+  import { enhanceFrozenHtml, FROZEN_ENHANCE_CSS, useKitSerif } from "$lib/frozen-page/enhance";
   import { hydrateCarousels } from "$lib/frozen-page/carousel";
   import { hydrateFrozenMap } from "$lib/frozen-page/frozen-map";
   import { hydrateHoverSwap, HOVER_SLOT } from "$lib/frozen-page/hover-swap";
+  import { rewindFilmOnFirstPlay } from "$lib/frozen-page/film-start";
   import type { ImageBoxFile } from "$lib/frozen-page/image-size";
   import { imageSizeCss, substitute, styleTag, type SlotValue } from "$lib/frozen-page/substitute";
 
@@ -132,6 +133,10 @@
     // (hover-swap.ts).
     cleanups.push(hydrateHoverSwap(values.get(HOVER_SLOT)?.url));
 
+    // The band film opens on its 0:01 still (filmStill); a first play starts
+    // it from 0 so the soundtrack's first second is not lost (film-start.ts).
+    cleanups.push(rewindFilmOnFirstPlay(document));
+
     return () => {
       for (const fn of cleanups) fn();
     };
@@ -139,8 +144,12 @@
 </script>
 
 <svelte:head>
+  <!-- Reddoor's Adobe Fonts kit: the headline serif (FreightText Pro, 12-17). -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://use.typekit.net/noj4tji.css" />
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted freeze-emitted style block (build-time, no user input) -->
-  {@html styleTag(styleCss + FROZEN_ENHANCE_CSS + sizeCss)}
+  {@html styleTag(useKitSerif(styleCss) + FROZEN_ENHANCE_CSS + sizeCss)}
 </svelte:head>
 
 <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted freeze template; tokens substituted for CMS content -->

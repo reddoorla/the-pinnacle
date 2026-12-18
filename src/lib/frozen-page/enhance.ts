@@ -255,8 +255,32 @@ export function fixMenuButton(html: string): string {
   );
 }
 
+/**
+ * A band film's still is its frame at 0:01. Live's films open on a black
+ * frame 0, and a video with no poster and the browser's default preload paints
+ * that frame, so the band read as a black box (Nicole, MarkUp 12-17: "can frame 0:01 be
+ * the still on this so its not just black?"). The media fragment `#t=1` makes
+ * the browser paint 0:01 as the still. The first play rewinds to 0 (the
+ * helper is `rewindFilmOnFirstPlay` in film-start.ts), so the first second is
+ * the black fade-in and is not lost. It follows whichever film the editor puts in the slot,
+ * so there is no poster file to keep in step. A film that already names a
+ * fragment, autoplays (a loop, never seen still) or has no http(s) source
+ * is left alone. Runs after substitution (`FrozenPage.svelte` repairs the substituted
+ * markup), since the url is a slot value.
+ */
+export function filmStill(html: string): string {
+  return html.replace(/<video\b[^>]*>/g, (tag) => {
+    if (/\sautoplay\b/.test(tag)) return tag;
+    return tag.replace(
+      /(\ssrc=")(https?:\/\/[^"#]+)"/,
+      (_m, pre: string, url: string) => `${pre}${url}#t=1"`,
+    );
+  });
+}
+
 /** All render-time markup repairs, applied after token substitution, in order. */
 const REPAIRS: ReadonlyArray<(html: string) => string> = [
+  filmStill,
   rewriteCfEmails,
   fixMenuButton,
   nameMenuToggle,
@@ -354,9 +378,12 @@ export const FROZEN_ENHANCE_CSS = [
   ".map_icon_plusm:before{top:calc(50% - 7px);height:14px}",
   '.map_icon[data-clicked="1"] .map_icon_plusm:before{top:50%;height:0}',
   // The map's inactive legend chips: live is white on #919fad, 2.70:1, under
-  // AA for 14px text. #5f5f87 (the page's ink #4b4b6e, lightened) gives white
-  // 6.05:1. The active chip keeps live's #4b4b6e on white. LEDGER "[a11y]".
-  '.map_icon:not([data-clicked="1"]){background-color:#5f5f87}',
+  // AA for 14px text. #647586 is live's own blue-grey (hue 210deg, saturation
+  // 15%) darkened until white reads 4.74:1. It replaced #5f5f87, the page's
+  // ink lightened, which passed but turned the chips purple (Nicole, MarkUp
+  // 12-17: "this color is off"). The active chip keeps live's #4b4b6e on
+  // white. LEDGER "[a11y] map chips".
+  '.map_icon:not([data-clicked="1"]){background-color:#647586}',
   // Two 32px headlines in the narrow text column beside a photograph (the
   // `.text0.margin-60l` box is 40% of its cell, about 0.18 of the screen)
   // hold a word wider than the column, so the word ran past it and under the
@@ -384,3 +411,13 @@ export const FROZEN_ENHANCE_CSS = [
   // LEDGER "[a11y] copper links".
   ".frozen-root a.links{color:#9c622f}",
 ].join("");
+
+/**
+ * The headline serif is FreightText Pro from Reddoor's Adobe Fonts kit noj4tji
+ * (12-17, replacing the open Crimson Pro substitute). The committed frozen CSS
+ * names the live family `lstb` and stays byte-faithful; at render, `lstb` is
+ * pointed at the kit's family. The kit stylesheet is loaded by FrozenPage.svelte.
+ */
+export function useKitSerif(css: string): string {
+  return css.replace(/font-family:\s*lstb\b/g, 'font-family:"freight-text-pro"');
+}

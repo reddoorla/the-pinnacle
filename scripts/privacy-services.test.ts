@@ -75,7 +75,7 @@ export default { csp: { directives: { ...base } } };`,
 });
 
 describe("the starter itself", () => {
-  it("lists Netlify, the Vimeo its CSP admits and the map tiles, and no forms, GA4 or fonts it never loads", async () => {
+  it("lists Netlify, the Vimeo its CSP admits and the map tiles, and no forms or GA4, and only the fonts it loads", async () => {
     // The /contact route (the starter's only ingest form) is removed on this
     // site, so no form action is built and the forms service is off. The
     // frozen home page ships the MapLibre map on OpenFreeMap tiles, so
@@ -89,7 +89,9 @@ describe("the starter itself", () => {
       vimeo: true,
       youtube: false,
       googleFonts: false,
-      adobeFonts: false,
+      // The frozen home's headline serif is FreightText Pro from Reddoor's
+      // Adobe Fonts kit (use.typekit.net, p.typekit.net), so Adobe Fonts is on.
+      adobeFonts: true,
       openFreeMap: true,
     });
   });

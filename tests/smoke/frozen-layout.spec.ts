@@ -178,10 +178,11 @@ test(
   },
 );
 
-// No request may leave for Blux, Typekit, Google Fonts or Google Maps: the
-// page's faces, images and map are all self-hosted or replaced.
+// No request may leave for Blux, Google Fonts or Google Maps, nor for an Adobe
+// Fonts host other than Reddoor's kit: the page's faces, images and map are
+// self-hosted or replaced, except the kit (use.typekit.net, p.typekit.net).
 test(
-  "the frozen page asks no Blux, Typekit or Google host",
+  "the frozen page asks no Blux or Google host, and only Reddoor's Typekit kit",
   { tag: "@smoke" },
   async ({ page }) => {
     const hosts = new Set<string>();
@@ -191,8 +192,11 @@ test(
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForLoadState("networkidle");
     expect(hosts.size, "requests seen").toBeGreaterThan(0);
-    const forbidden = [...hosts].filter((h) =>
-      /blux|cloudfront\.net|typekit\.net|googleapis\.com|gstatic\.com|google\.com/i.test(h),
+    const KIT_HOSTS = new Set(["use.typekit.net", "p.typekit.net"]);
+    const forbidden = [...hosts].filter(
+      (h) =>
+        /blux|cloudfront\.net|googleapis\.com|gstatic\.com|google\.com/i.test(h) ||
+        (/typekit\.net/i.test(h) && !KIT_HOSTS.has(h)),
     );
     expect(forbidden).toEqual([]);
   },

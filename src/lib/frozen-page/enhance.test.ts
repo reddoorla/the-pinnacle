@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   decodeCfEmail,
@@ -9,6 +11,8 @@ import {
   contactToFooter,
   COPPER_GROUNDS,
   hasTextOutsideTags,
+  filmStill,
+  useKitSerif,
 } from "./enhance";
 import { substitute } from "./substitute";
 import template from "./frozen/home.html?raw";
@@ -117,6 +121,31 @@ describe("enhanceFrozenHtml + css", () => {
     expect(FROZEN_ENHANCE_CSS).toContain(
       '.map_icon[data-clicked="1"] .map_icon_plusm:before{top:50%;height:0}',
     );
+  });
+});
+
+// The committed frozen style sheet (byte-faithful to the freeze; it names the
+// live family `lstb`). FrozenPage rewrites it with useKitSerif at render.
+const homeStyle = readFileSync(
+  join(process.cwd(), "src/lib/frozen-page/frozen/home.style.css"),
+  "utf8",
+);
+
+describe("useKitSerif (the headline serif is FreightText Pro from Reddoor's Adobe Fonts kit, 12-17)", () => {
+  it("turns the lstb serif stack into the kit family and leaves other families alone", () => {
+    const css =
+      ".a{font-family:lstb,serif}.b{font-family:Montserrat;font-weight:300}.c{font-family: lstb}";
+    const out = useKitSerif(css);
+    expect(out).toContain('.a{font-family:"freight-text-pro",serif}');
+    expect(out).toContain('.c{font-family:"freight-text-pro"}');
+    expect(out).toContain(".b{font-family:Montserrat;font-weight:300}");
+  });
+
+  it("leaves no lstb in the committed frozen style sheet, and the kit family in its place", () => {
+    expect(homeStyle).toMatch(/font-family:\s*lstb\b/);
+    const out = useKitSerif(homeStyle);
+    expect(out).not.toMatch(/font-family:\s*lstb\b/);
+    expect(out).toContain('font-family:"freight-text-pro"');
   });
 });
 
@@ -287,5 +316,27 @@ describe("the mobile menu button", () => {
     const out = enhanceFrozenHtml(template);
     expect(out).toContain('id="navigation0-menu" class="navigation0-menu" style="right: 20px;"');
     expect(fixMenuButton("<div>x</div>")).toBe("<div>x</div>");
+  });
+});
+
+describe("filmStill (MarkUp 12-17: the band film's still is 0:01, not black)", () => {
+  it("points a band film at 0:01", () => {
+    const out = filmStill(
+      '<video src="https://x.cdn.prismic.io/a/film.mp4" playsinline="playsinline" controls="controls">',
+    );
+    expect(out).toContain('src="https://x.cdn.prismic.io/a/film.mp4#t=1"');
+  });
+  it("leaves a looping autoplay film, a named fragment and an empty source alone", () => {
+    for (const tag of [
+      '<video src="https://x/loop.mp4" autoplay muted>',
+      '<video src="https://x/film.mp4#t=5" controls>',
+      '<video src="" controls>',
+    ])
+      expect(filmStill(tag)).toBe(tag);
+  });
+  it("is in the repairs production runs on the substituted page", () => {
+    const html =
+      '<video src="https://x.cdn.prismic.io/a/film.mp4" playsinline="playsinline" controls="controls"></video>';
+    expect(enhanceFrozenHtml(html)).toContain("film.mp4#t=1");
   });
 });
