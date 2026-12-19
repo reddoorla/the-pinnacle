@@ -904,3 +904,7 @@ Three of Nicole's MarkUp pins. **P2**, the band film's still: the same aerial as
 **Defects, named.** Removing the `useKitSerif` call from `FrozenPage.svelte` turns no unit test red (176 frozen-page tests pass); only the built page shows it. Review round 3 found the Typekit gate let any kit on `use.typekit.net` through, and, through a `\b`, a host like `use.typekit.net.evil.com`; it now refuses both, and linking another kit turns it red.
 
 **Left for the operator.** The kit's faces declare `font-display:auto`, so on a slow line the headline can be invisible for up to 3s (Crimson used `swap`); `swap` is a setting on the shared kit. Preconnects to both Typekit hosts shorten the wait. `docs/launch-handoff.md` still describes Crimson Pro (#18). Review: r1 dirty, r2 dirty, r3 clean.
+
+## 2026-12-19 — The privacy page's Turnstile clause keeps its space ("your message and is used", not "messageand")
+
+Ported from reddoorla/reddoor-starter#263. Svelte 5 trims whitespace at a block's edge, so the line break between `{#if s.turnstile}` and "and" vanished, and with Turnstile on a visitor read "goes to Reddoor with your messageand is used to confirm the form came from a real browser". "message" now sits inside both branches, so the space is inside a text node; the lawyer's wording is otherwise unchanged. The starter's test came with it: it asserts the full phrase with Turnstile on and off, and it fails on the old page (1 of 15 or 16).
