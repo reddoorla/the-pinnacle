@@ -32,7 +32,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
     "@eslint/js": "^10.0.1",
-    "@maplibre/maplibre-gl-style-spec": "27.2.0",
+    "@maplibre/maplibre-gl-style-spec": "27.6.0",
     "@playwright/test": "^1.60.0",
     "@sveltejs/adapter-netlify": "^7.0.0",
     "@sveltejs/kit": "^3.0.0",
