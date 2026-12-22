@@ -13,8 +13,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [firefox]
-        target: ["start"]
+        browser: [webkit, firefox]
+        target:
+          - "the-pinnacle 26 2"
+          - "the-pointe-burbank 15 6"
+          - "the-tower-burbank 39 2"
+          - "the-burbank-portfolio 16 2"
+          - "media-studios 24 3"
+          - "fit-health-club 31 3"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -28,4 +34,7 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: |
           cd "$RUNNER_TEMP/pw"
-          node start.mjs https://deploy-preview-15--the-pointe-burbank.netlify.app/ contact 1280 900 6
+          set -- $TARGET
+          P="https://deploy-preview-$2--$1.netlify.app"
+          node landing-check.mjs "$1" --browser "$BROWSER" --font-delay 1500 --base "$P" || true
+          node landing-check.mjs "$1" --browser "$BROWSER" --loads "$3" --base "$P" || true
