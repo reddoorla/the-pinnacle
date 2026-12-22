@@ -931,6 +931,6 @@ Fixes the direct-link landings (#25). The starter's `html{scroll-behavior:smooth
 
 **Defects of the instruments, named.** The browser test for that second aim first passed about half the time, because the load event could beat the browser's jump; it now holds the load event open until the page's script is running. And two mutation scripts run at once in one checkout edited the same file, so one mutant read green and another repo's `glide.ts` was left mutated; both were rerun alone.
 
-**Left open.** A page that changes height between the browser's jump and the script's start, in a browser that does not hold its place, is not aimed again: the script cannot tell that from a visitor's scroll. If the fonts arrive during a slider's fade, Safari or Firefox can rest about 36px low (reddoorla/the-tower-burbank#41, reproduced there only).
+**Left open.** A page that changes height between the browser's jump and the script's start, in a browser that does not hold its place, is not aimed again: the script cannot tell that from a visitor's scroll. Up to 48px of that is allowed for, after Firefox left the Pointe's `#contact` 27px short of the page's end on two loads in review round 3. And a visitor who moves the page less than half a screen with no input event before it has loaded is brought back to the section. If the fonts arrive during a slider's fade, Safari or Firefox can rest about 36px low (reddoorla/the-tower-burbank#41, reproduced there only).
 
-Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22, Worthe anchor landing), because one session did all four sites.
+Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22, Worthe anchor landing), because one session did all six sites.
