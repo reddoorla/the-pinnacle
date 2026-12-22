@@ -14,13 +14,13 @@ jobs:
       fail-fast: false
       matrix:
         browser: [firefox]
-        target: ["1", "2", "3"]
+        target: ["1"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-      - run: mkdir -p "$RUNNER_TEMP/pw" && cp *.mjs "$RUNNER_TEMP/pw/" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1
+      - run: mkdir -p "$RUNNER_TEMP/pw" && cp *.mjs *.cjs "$RUNNER_TEMP/pw/" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1
       - run: sudo rm -f /etc/apt/sources.list.d/google-chrome.list && cd "$RUNNER_TEMP/pw" && npx playwright install --with-deps ${{ matrix.browser }} >/dev/null
       - name: measure
         env:
@@ -28,4 +28,4 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: |
           cd "$RUNNER_TEMP/pw"
-          node start.mjs https://media-studios.netlify.app/ contact 1280 900 8
+          BROWSER=firefox node shrink.cjs; BROWSER=firefox node shrink.cjs
