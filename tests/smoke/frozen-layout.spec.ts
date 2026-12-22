@@ -91,7 +91,7 @@ test(
       Vision: "#vision",
       Amenities: "#amenities",
       Burbank: "#burbank",
-      "Contact Us": "#footer0",
+      "Contact Us": "#contact",
     });
     const reach = page.locator("#page-content a", { hasText: "within reach" });
     await expect(reach).toHaveAttribute("href", "#map");

@@ -190,12 +190,15 @@ export function aliasLiveAnchors(html: string): string {
 
 /** The sections the page links to, by the name their links use. Vision,
  * Amenities and Burbank are the menu's words; `page-block-20` (the "within
- * reach" link) is the Burbank map, which has no heading and no menu item. */
+ * reach" link) is the Burbank map, which has no heading and no menu item, so
+ * the operator chose "map" (12-22). `footer0` is where Contact Us goes; "contact"
+ * is FIT Health Club's word for the same link. */
 const SECTION_NAMES: Readonly<Record<string, string>> = {
   "page-block-1": "vision",
   "page-block-4": "amenities",
   "page-block-16": "burbank",
   "page-block-20": "map",
+  footer0: "contact",
 };
 
 /**
@@ -208,11 +211,11 @@ const SECTION_NAMES: Readonly<Record<string, string>> = {
  */
 export function nameSectionAnchors(html: string): string {
   return html
-    .replace(/href="#(page-block-\d+)"/g, (link, id: string) => {
+    .replace(/href="#(page-block-\d+|footer0)"/g, (link, id: string) => {
       const name = SECTION_NAMES[id];
       return name ? `href="#${name}"` : link;
     })
-    .replace(/<[a-z]+\b[^>]*\bid="(page-block-\d+)"[^>]*>/g, (tag, id: string) => {
+    .replace(/<[a-z]+\b[^>]*\bid="(page-block-\d+|footer0)"[^>]*>/g, (tag, id: string) => {
       const name = SECTION_NAMES[id];
       return name ? `${tag}<span id="${name}" class="rd-anchor" aria-hidden="true"></span>` : tag;
     });

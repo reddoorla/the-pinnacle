@@ -224,7 +224,7 @@ describe("the Pinnacle's render-time patches, on the committed template", () => 
         a.getAttribute("href"),
       ]),
     );
-    expect(nav["Contact Us"]).toBe("#footer0");
+    expect(nav["Contact Us"]).toBe("#contact");
     expect(nav["Burbank"]).toBe("#burbank");
     expect(contactToFooter('<a href="#page-block-16">Burbank</a>')).toBe(
       '<a href="#page-block-16">Burbank</a>',
@@ -249,6 +249,11 @@ describe("the Pinnacle's render-time patches, on the committed template", () => 
       expect(doc.querySelectorAll(`[id="${band}"]`).length, `#${band}`).toBe(1);
     }
     expect(links.filter((a) => /^#page-block-\d+$/.test(a.getAttribute("href")!))).toEqual([]);
+    // Contact Us goes to the footer, by name too.
+    const contact = links.find((a) => a.textContent?.trim() === "Contact Us");
+    expect(contact?.getAttribute("href")).toBe("#contact");
+    expect(doc.querySelectorAll('[id="contact"]').length).toBe(1);
+    expect(doc.getElementById("contact")?.closest("footer")?.id).toBe("footer0");
   });
 
   it("leaves a link to a band with no name alone", () => {
