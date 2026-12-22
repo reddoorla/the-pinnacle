@@ -188,6 +188,36 @@ export function aliasLiveAnchors(html: string): string {
   return out;
 }
 
+/** The sections the page links to, by the name their links use. Vision,
+ * Amenities and Burbank are the menu's words; `page-block-20` (the "within
+ * reach" link) is the Burbank map, which has no heading and no menu item. */
+const SECTION_NAMES: Readonly<Record<string, string>> = {
+  "page-block-1": "vision",
+  "page-block-4": "amenities",
+  "page-block-16": "burbank",
+  "page-block-20": "map",
+};
+
+/**
+ * Every link to a named section uses its name, so the address reads
+ * `/#amenities` and not `/#page-block-4` (Nicole, 12-22; FIT Health Club's
+ * MarkUp fix, reddoorla/fit-health-club#22). The name's target is an alias span
+ * just inside the band, as `aliasLiveAnchors` places live's own ids. The band
+ * keeps its id, so its stylesheet rules still match and an old
+ * `#page-block-4` link still lands. LEDGER "[patch] named sections".
+ */
+export function nameSectionAnchors(html: string): string {
+  return html
+    .replace(/href="#(page-block-\d+)"/g, (link, id: string) => {
+      const name = SECTION_NAMES[id];
+      return name ? `href="#${name}"` : link;
+    })
+    .replace(/<[a-z]+\b[^>]*\bid="(page-block-\d+)"[^>]*>/g, (tag, id: string) => {
+      const name = SECTION_NAMES[id];
+      return name ? `${tag}<span id="${name}" class="rd-anchor" aria-hidden="true"></span>` : tag;
+    });
+}
+
 /**
  * White text on the two copper grounds (#cc9966 → #e7d9bf): live measures
  * 2.53:1 at the copper end and 1.39:1 at the cream end. The 12-10 rule for
@@ -286,6 +316,7 @@ const REPAIRS: ReadonlyArray<(html: string) => string> = [
   nameMenuToggle,
   contactToFooter,
   aliasLiveAnchors,
+  nameSectionAnchors,
   darkenCopperGrounds,
   nameImageLinks,
   addPrivacyLink,
@@ -319,8 +350,8 @@ export const FROZEN_ENHANCE_CSS = [
   ".block-effects.rd-fx-wait{opacity:0!important;transform:translateY(18px)!important;transition:none!important}",
   ".block-effects.rd-fx-run{opacity:1!important;transform:none!important;transition:opacity .65s cubic-bezier(.2,.55,.88,.95),transform .65s cubic-bezier(.2,.55,.88,.95)!important}",
   `[id^="page-block-"]{scroll-margin-top:${NAV_OFFSET}px}`,
-  // The alias spans for live's deep links (aliasLiveAnchors): empty and out of
-  // flow, with the same scroll margin as the bands they sit in.
+  // The alias spans for live's deep links (aliasLiveAnchors) and the section
+  // names (nameSectionAnchors): empty and out of flow, with the same scroll margin as the bands they sit in.
   `.rd-anchor{position:absolute;width:0;height:0;overflow:hidden;scroll-margin-top:${NAV_OFFSET}px}`,
   // The starter's base `html` rule reserves a scrollbar gutter and pads anchor
   // jumps. Live has neither: the gutter narrows every column by 15px where

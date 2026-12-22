@@ -67,7 +67,7 @@ test(
 );
 
 test(
-  "the nav's in-page links point at live's targets, without scripts",
+  "the in-page links name their sections, without scripts",
   { tag: "@smoke" },
   async ({ browser }) => {
     const context = await browser.newContext({
@@ -85,15 +85,19 @@ test(
       ),
     );
     // Live: Vision /#1, Amenities /#4, Burbank /#16, and Contact Us scrolls to
-    // the footer (its own script), though it shares /#16 with Burbank.
+    // the footer (its own script), though it shares /#16 with Burbank. Here the
+    // three bands go by name (Nicole, 12-22).
     expect(targets).toEqual({
-      Vision: "#page-block-1",
-      Amenities: "#page-block-4",
-      Burbank: "#page-block-16",
+      Vision: "#vision",
+      Amenities: "#amenities",
+      Burbank: "#burbank",
       "Contact Us": "#footer0",
     });
-    for (const href of Object.values(targets))
+    const reach = page.locator("#page-content a", { hasText: "within reach" });
+    await expect(reach).toHaveAttribute("href", "#map");
+    for (const href of [...Object.values(targets), "#map"])
       await expect(page.locator(href!), href!).toHaveCount(1);
+    await expect(page.locator("a[href^='#page-block-']")).toHaveCount(0);
     await context.close();
   },
 );
