@@ -15,10 +15,8 @@ jobs:
       matrix:
         browser: [webkit, firefox]
         target:
-          - "the-pinnacle 26"
-          - "the-pointe-burbank 15"
-          - "the-tower-burbank 39"
-          - "the-burbank-portfolio 16"
+          - "media-studios"
+          - "fit-health-club"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -32,7 +30,5 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: |
           cd "$RUNNER_TEMP/pw"
-          set -- $TARGET
-          P="https://deploy-preview-$2--$1.netlify.app"
-          node landing-check.mjs "$1" --browser "$BROWSER" --font-delay 1500 --base "$P" || true
-          node landing-check.mjs "$1" --browser "$BROWSER" --loads 2 --base "$P" || true
+          node landing-check.mjs "$TARGET" --browser "$BROWSER" --font-delay 1500 || true
+          node landing-check.mjs "$TARGET" --browser "$BROWSER" --loads 2 || true
