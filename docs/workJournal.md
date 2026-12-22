@@ -908,3 +908,17 @@ Three of Nicole's MarkUp pins. **P2**, the band film's still: the same aerial as
 ## 2026-12-19 — The privacy page's Turnstile clause keeps its space ("your message and is used", not "messageand")
 
 Ported from reddoorla/reddoor-starter#263. Svelte 5 trims whitespace at a block's edge, so the line break between `{#if s.turnstile}` and "and" vanished, and with Turnstile on a visitor read "goes to Reddoor with your messageand is used to confirm the form came from a real browser". "message" now sits inside both branches, so the space is inside a text node; the lawyer's wording is otherwise unchanged. The starter's test came with it: it asserts the full phrase with Turnstile on and off, and it fails on the old page (1 of 15 or 16).
+
+## 2026-12-22 — The section links read #vision, #amenities, #burbank, #map and #contact (#24)
+
+Nicole, in sign-off: name the page blocks "so the url looks like "thepinnacleburbank.com/amenities" instead of "thepinnacleburbank.com/page-block-20"". These are sections of one page, so they are hash names, as on FIT Health Club (reddoorla/fit-health-club#22), not pages. The bands and the footer keep their own ids, because the frozen stylesheet is keyed to them and old links should still land. Each name is an empty span inside its section, placed the way `aliasLiveAnchors` already placed live's `/#1`, `/#4` and `/#16`.
+
+**Two names were asked, not assumed.** The "within reach" link goes to the Burbank map, which has no heading or menu item; the operator chose `#map`. Contact Us pointed at `#footer0`, which the brief had not listed; he chose `#contact` (home base `decisions/2026-12-22-1757-nicole-section-names.md`).
+
+**Measured on the preview.** Every click lands the band's top at the bar's bottom: 89px at 1280 and 900, 40px at 390. Contact Us stops where the page ends.
+
+**Found and not fixed.** Opening a section link directly, instead of clicking it, can land low: at 900 × 1000 the map's top was at 131px, not 89, in 7 of 7 preview loads and 5 of 8 production loads (#25). Production's old `#page-block-N` links do the same, so it is not from this change. The cause is not proven; something above the section probably changes height after the browser has aimed its scroll.
+
+**An instrument corrected.** The first browser check reported misses of thousands of pixels at 900. It was reading the page mid-scroll; tracing one load every 500ms showed the scroll arriving about 1.5s later. The 42px was what was left.
+
+Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22, Worthe section names), because one session did all the sites.

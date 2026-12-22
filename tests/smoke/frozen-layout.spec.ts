@@ -67,7 +67,7 @@ test(
 );
 
 test(
-  "the nav's in-page links point at live's targets, without scripts",
+  "the in-page links name their sections, without scripts",
   { tag: "@smoke" },
   async ({ browser }) => {
     const context = await browser.newContext({
@@ -85,15 +85,19 @@ test(
       ),
     );
     // Live: Vision /#1, Amenities /#4, Burbank /#16, and Contact Us scrolls to
-    // the footer (its own script), though it shares /#16 with Burbank.
+    // the footer (its own script), though it shares /#16 with Burbank. Here the
+    // three bands and the footer go by name (Nicole, 12-22).
     expect(targets).toEqual({
-      Vision: "#page-block-1",
-      Amenities: "#page-block-4",
-      Burbank: "#page-block-16",
-      "Contact Us": "#footer0",
+      Vision: "#vision",
+      Amenities: "#amenities",
+      Burbank: "#burbank",
+      "Contact Us": "#contact",
     });
-    for (const href of Object.values(targets))
+    const reach = page.locator("#page-content a", { hasText: "within reach" });
+    await expect(reach).toHaveAttribute("href", "#map");
+    for (const href of [...Object.values(targets), "#map"])
       await expect(page.locator(href!), href!).toHaveCount(1);
+    await expect(page.locator("a[href^='#page-block-']")).toHaveCount(0);
     await context.close();
   },
 );
@@ -241,4 +245,32 @@ test("the copper link text is 4.5:1 or better on white", { tag: "@smoke" }, asyn
   );
   expect(ratios.length).toBeGreaterThan(0);
   for (const ratio of ratios) expect(ratio ?? 0).toBeGreaterThanOrEqual(4.5);
+});
+
+// Untagged: it measures boxes, so it is scaffold tier. Contact Us is left out:
+// its target is the footer, and the page can end before that reaches the bar.
+test("each section link lands its section clear of the bar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [1280, 900, 390]) {
+    for (const [name, band] of [
+      ["vision", "page-block-1"],
+      ["amenities", "page-block-4"],
+      ["burbank", "page-block-16"],
+      ["map", "page-block-20"],
+    ] as const) {
+      await open(page, width);
+      await page.locator(`a[href="#${name}"]`).first().dispatchEvent("click");
+      await expect
+        .poll(
+          () =>
+            page.evaluate((id) => {
+              const top = document.getElementById(id)!.getBoundingClientRect().top;
+              const bar = document.querySelector("#navigation0")!.getBoundingClientRect().bottom;
+              return top - bar >= -1 && top - bar < 80;
+            }, band),
+          { message: `#${name} at ${width}px` },
+        )
+        .toBe(true);
+    }
+  }
 });

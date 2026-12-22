@@ -9,6 +9,7 @@ import {
   markMainLandmark,
   fixMenuButton,
   contactToFooter,
+  nameSectionAnchors,
   COPPER_GROUNDS,
   hasTextOutsideTags,
   filmStill,
@@ -211,22 +212,53 @@ describe("the Pinnacle's render-time patches, on the committed template", () => 
     expect(doc.body.innerHTML).not.toContain("cdn-cgi");
   });
 
+  // The links' own text, as the freeze captured it.
+  const texts = new Map(
+    (fixture as { key: string; text?: string }[]).map((f) => [f.key, { text: f.text }]),
+  );
+
   it("sends Contact Us to the footer, as live's script does, and Burbank to its band", () => {
-    // The links' own text, as the freeze captured it.
-    const texts = new Map(
-      (fixture as { key: string; text?: string }[]).map((f) => [f.key, { text: f.text }]),
-    );
     const nav = Object.fromEntries(
       [...page(texts).querySelectorAll<HTMLAnchorElement>("nav a[href^='#']")].map((a) => [
         a.textContent,
         a.getAttribute("href"),
       ]),
     );
-    expect(nav["Contact Us"]).toBe("#footer0");
-    expect(nav["Burbank"]).toBe("#page-block-16");
+    expect(nav["Contact Us"]).toBe("#contact");
+    expect(nav["Burbank"]).toBe("#burbank");
     expect(contactToFooter('<a href="#page-block-16">Burbank</a>')).toBe(
       '<a href="#page-block-16">Burbank</a>',
     );
+  });
+
+  it("links each section by name, and each name lands in its own band (Nicole, 12-22)", () => {
+    const doc = page(texts);
+    const links = [...doc.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
+    for (const [text, name, band] of [
+      ["Vision", "vision", "page-block-1"],
+      ["Amenities", "amenities", "page-block-4"],
+      ["Burbank", "burbank", "page-block-16"],
+      ["within reach", "map", "page-block-20"],
+    ] as const) {
+      const link = links.find((a) => a.textContent?.trim() === text);
+      expect(link?.getAttribute("href"), text).toBe(`#${name}`);
+      const targets = doc.querySelectorAll(`[id="${name}"]`);
+      expect(targets.length, `#${name}`).toBe(1);
+      expect(targets[0]!.closest('[id^="page-block-"]')?.id, `#${name}`).toBe(band);
+      // An old link still lands: the band keeps the id the freeze gave it.
+      expect(doc.querySelectorAll(`[id="${band}"]`).length, `#${band}`).toBe(1);
+    }
+    expect(links.filter((a) => /^#page-block-\d+$/.test(a.getAttribute("href")!))).toEqual([]);
+    // Contact Us goes to the footer, by name too.
+    const contact = links.find((a) => a.textContent?.trim() === "Contact Us");
+    expect(contact?.getAttribute("href")).toBe("#contact");
+    expect(doc.querySelectorAll('[id="contact"]').length).toBe(1);
+    expect(doc.getElementById("contact")?.closest("footer")?.id).toBe("footer0");
+  });
+
+  it("leaves a link to a band with no name alone", () => {
+    const html = '<a href="#page-block-7">x</a><div id="page-block-7"></div>';
+    expect(nameSectionAnchors(html)).toBe(html);
   });
 });
 
