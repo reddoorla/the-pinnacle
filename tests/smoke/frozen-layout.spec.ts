@@ -246,3 +246,30 @@ test("the copper link text is 4.5:1 or better on white", { tag: "@smoke" }, asyn
   expect(ratios.length).toBeGreaterThan(0);
   for (const ratio of ratios) expect(ratio ?? 0).toBeGreaterThanOrEqual(4.5);
 });
+
+// Untagged: it measures boxes, so it is scaffold tier.
+test("each section link lands its section clear of the bar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [1280, 900, 390]) {
+    for (const [name, band] of [
+      ["vision", "page-block-1"],
+      ["amenities", "page-block-4"],
+      ["burbank", "page-block-16"],
+      ["map", "page-block-20"],
+    ] as const) {
+      await open(page, width);
+      await page.locator(`a[href="#${name}"]`).first().dispatchEvent("click");
+      await expect
+        .poll(
+          () =>
+            page.evaluate((id) => {
+              const top = document.getElementById(id)!.getBoundingClientRect().top;
+              const bar = document.querySelector("#navigation0")!.getBoundingClientRect().bottom;
+              return top - bar >= -1 && top - bar < 80;
+            }, band),
+          { message: `#${name} at ${width}px` },
+        )
+        .toBe(true);
+    }
+  }
+});
