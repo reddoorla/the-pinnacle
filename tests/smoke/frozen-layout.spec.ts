@@ -86,7 +86,7 @@ test(
     );
     // Live: Vision /#1, Amenities /#4, Burbank /#16, and Contact Us scrolls to
     // the footer (its own script), though it shares /#16 with Burbank. Here the
-    // three bands go by name (Nicole, 12-22).
+    // three bands and the footer go by name (Nicole, 12-22).
     expect(targets).toEqual({
       Vision: "#vision",
       Amenities: "#amenities",
@@ -247,7 +247,8 @@ test("the copper link text is 4.5:1 or better on white", { tag: "@smoke" }, asyn
   for (const ratio of ratios) expect(ratio ?? 0).toBeGreaterThanOrEqual(4.5);
 });
 
-// Untagged: it measures boxes, so it is scaffold tier.
+// Untagged: it measures boxes, so it is scaffold tier. Contact Us is left out:
+// its target is the footer, and the page can end before that reaches the bar.
 test("each section link lands its section clear of the bar", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [1280, 900, 390]) {
