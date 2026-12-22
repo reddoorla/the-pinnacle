@@ -5,10 +5,14 @@ import { describe, it, expect, vi } from "vitest";
 // STATIC_ROUTES in +server.ts). A draft policy is left out: see the draft cases.
 // `getAllByType` is a spy so the netlify.app cases can assert the CMS is never
 // asked for documents the response would not list.
+// The mock answers by type, as Prismic does, so a sitemap that asked for only
+// one of the two types would lose the other's pages here, not just live.
 const prismic = vi.hoisted(() => ({
   isPlaceholderRepo: true,
-  getAllByType: vi.fn(async () => [] as unknown[]),
+  byType: {} as Record<string, unknown[]>,
+  getAllByType: vi.fn(),
 }));
+prismic.getAllByType.mockImplementation(async (type: string) => prismic.byType[type] ?? []);
 vi.mock("$lib/prismicio", () => ({
   get isPlaceholderRepo() {
     return prismic.isPlaceholderRepo;
@@ -69,10 +73,10 @@ describe("GET /sitemap.xml on a netlify.app host", () => {
   const wired = () => {
     prismic.isPlaceholderRepo = false;
     prismic.getAllByType.mockClear();
-    prismic.getAllByType.mockResolvedValue([
-      { uid: "home", last_publication_date: "2026-09-01T00:00:00Z" },
-      { uid: "about", last_publication_date: "2026-09-01T00:00:00Z" },
-    ]);
+    prismic.byType = {
+      frozen_page: [{ uid: "home", last_publication_date: "2026-09-01T00:00:00Z" }],
+      page: [{ uid: "about", last_publication_date: "2026-09-01T00:00:00Z" }],
+    };
   };
 
   it("is rendered per request, not baked at build time", () => {
@@ -98,13 +102,38 @@ describe("GET /sitemap.xml on a netlify.app host", () => {
     expect(xml).toContain("<lastmod>2026-09-01T00:00:00.000Z</lastmod>");
   });
 
-  it("lists exactly the site's paths and /privacy on the production domain", async () => {
+  it("lists every frozen page and /privacy on the production domain", async () => {
     wired();
-    prismic.getAllByType.mockResolvedValue([
-      { uid: "home", last_publication_date: "2026-09-01T00:00:00Z" },
-    ]);
+    const at = "2026-09-01T00:00:00Z";
+    prismic.byType = {
+      frozen_page: ["home"].map((uid) => ({ uid, last_publication_date: at })),
+    };
     expect(locs(await body("https://thepinnacleburbank.com"))).toEqual([
       "https://thepinnacleburbank.com/",
+      "https://thepinnacleburbank.com/privacy",
+    ]);
+  });
+
+  it("lists a uid once when both types publish it, with the frozen page's date", async () => {
+    wired();
+    prismic.byType = {
+      frozen_page: [{ uid: "home", last_publication_date: "2026-09-01T00:00:00Z" }],
+      page: [{ uid: "home", last_publication_date: "2026-01-01T00:00:00Z" }],
+    };
+    const xml = await body("https://thepinnacleburbank.com");
+    expect(locs(xml)).toEqual([
+      "https://thepinnacleburbank.com/",
+      "https://thepinnacleburbank.com/privacy",
+    ]);
+    expect(xml).toContain("<lastmod>2026-09-01T00:00:00.000Z</lastmod>");
+  });
+
+  it("leaves out a frozen_page document that has no committed template", async () => {
+    wired();
+    prismic.byType = {
+      frozen_page: [{ uid: "no-template", last_publication_date: "2026-09-01T00:00:00Z" }],
+    };
+    expect(locs(await body("https://thepinnacleburbank.com"))).toEqual([
       "https://thepinnacleburbank.com/privacy",
     ]);
   });
@@ -126,12 +155,12 @@ describe("GET /sitemap.xml on a netlify.app host", () => {
 });
 
 describe("GET /sitemap.xml while the privacy policy is a draft", () => {
-  const home = [{ uid: "home", last_publication_date: "2026-09-01T00:00:00Z" }];
+  const home = { frozen_page: [{ uid: "home", last_publication_date: "2026-09-01T00:00:00Z" }] };
   const origin = "https://thepinnacleburbank.com";
 
   it("omits /privacy and lists only the CMS pages", async () => {
     prismic.isPlaceholderRepo = false;
-    prismic.getAllByType.mockResolvedValue(home);
+    prismic.byType = home;
     const get = await handlerWithDraft(true);
     const response = await get({
       url: new URL(`${origin}/sitemap.xml`),
@@ -142,7 +171,7 @@ describe("GET /sitemap.xml while the privacy policy is a draft", () => {
 
   it("lists /privacy once the flag is cleared, so the draft case is the flag's doing", async () => {
     prismic.isPlaceholderRepo = false;
-    prismic.getAllByType.mockResolvedValue(home);
+    prismic.byType = home;
     const get = await handlerWithDraft(false);
     const response = await get({
       url: new URL(`${origin}/sitemap.xml`),

@@ -1,3 +1,4 @@
+import { frozenArtifacts } from "$lib/frozen-page/artifacts";
 import { isNetlifyMirrorHost } from "$lib/indexability";
 import { PRIVACY_PATH, PRIVACY_POLICY_DRAFT } from "$lib/privacy/policy";
 import { createClient, isPlaceholderRepo } from "$lib/prismicio";
@@ -25,16 +26,30 @@ export const GET: RequestHandler = async ({ fetch, url }) => {
   // Prismic query per request building a list it would throw away.
   const mirror = isNetlifyMirrorHost(url.hostname);
 
-  // One entry per page document ("home" renders at "/"). Empty on an
-  // unconfigured starter so the route works before Prismic is wired.
+  // One entry per page the site serves ("home" renders at "/"): every
+  // published `frozen_page` with a committed template, which is what the live
+  // pages are, and every `page` document, which the routes serve when no
+  // frozen page has that uid. Empty on an unconfigured starter so the route
+  // works before Prismic is wired.
   type Entry = { path: string; lastmod?: string };
-  const pageEntries: Entry[] =
-    mirror || isPlaceholderRepo
-      ? []
-      : (await createClient({ fetch }).getAllByType("page")).map((page) => ({
-          path: page.uid === "home" ? "/" : `/${page.uid}`,
-          lastmod: new Date(page.last_publication_date ?? Date.now()).toISOString(),
-        }));
+  const published = new Map<string, string | null>(); // uid -> last publication date
+  if (!mirror && !isPlaceholderRepo) {
+    const client = createClient({ fetch });
+    const [frozen, pages] = await Promise.all([
+      client.getAllByType("frozen_page"),
+      client.getAllByType("page"),
+    ]);
+    for (const { uid, last_publication_date } of frozen) {
+      if (uid && Object.hasOwn(frozenArtifacts, uid)) published.set(uid, last_publication_date);
+    }
+    for (const { uid, last_publication_date } of pages) {
+      if (uid && !published.has(uid)) published.set(uid, last_publication_date);
+    }
+  }
+  const pageEntries: Entry[] = [...published].map(([uid, date]) => ({
+    path: uid === "home" ? "/" : `/${uid}`,
+    lastmod: new Date(date ?? Date.now()).toISOString(),
+  }));
 
   // A static route carries no <lastmod>. While this was prerendered, build time
   // stood in for it; rendered per request, "now" would claim the page changed on

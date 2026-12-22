@@ -934,3 +934,13 @@ Fixes the direct-link landings (#25). The starter's `html{scroll-behavior:smooth
 **Left open.** A page that changes height between the browser's jump and the script's start, in a browser that does not hold its place, is not aimed again: the script cannot tell that from a visitor's scroll. Up to 48px of that is allowed for, after Firefox left the Pointe's `#contact` 27px short of the page's end on two loads in review round 3. And a visitor who moves the page less than half a screen with no input event before it has loaded is brought back to the section. If the fonts arrive during a slider's fade, Safari or Firefox can rest about 36px low (reddoorla/the-tower-burbank#41, reproduced there only).
 
 Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22, Worthe anchor landing), because one session did all six sites.
+
+## 2026-12-22 — GA4 tag and Search Console proof, and the sitemap lists the frozen pages (P1-145)
+
+`thepinnacleburbank.com` is still on Blux, so the tag is inert until its DNS moves. It goes in now because GA4 does not backfill. `src/hooks.client.ts` starts `initAnalytics` for `G-YNKGY5RVNK`, gated on `thepinnacleburbank.com` and its `www` twin. It went in by hand, as on reddoorla/julia-johnson#159, because `analytics-tag` edits only `svelte.config.js` (reddoorla/reddoor-maintenance#2401). The CSP gained the loader host in script-src and Google's hosts in img-src and connect-src. `scripts/privacy-services.test.ts` pinned `ga4: false`; the launch changes that, so it now reads `true`, and `/privacy` discloses Google Analytics. Its effective date was left as it was. `src/app.html` carries the Search Console meta tag.
+
+The sitemap asked Prismic only for `page` documents, but the live pages are `frozen_page` ones, so it would leave out the home page, because the repository publishes no `page` document. It now lists both types, a frozen page only when its template is committed. reddoorla/media-studios lists `frozen_page` alone. `page` stays here because the routes still serve one, so an editor's new page would otherwise be live and unlisted. Five mutations of the query each turned the test red.
+
+On the production build answered as `https://thepinnacleburbank.com`, with Google intercepted, the loader was requested once per load at 1280, 900 and 390 with no CSP refusal, and never on localhost. The control, with the loader host stripped from the CSP, failed as it should (run on reddoorla/the-pointe-burbank).
+
+Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22), because one session did all six sites.

@@ -75,7 +75,7 @@ export default { csp: { directives: { ...base } } };`,
 });
 
 describe("the starter itself", () => {
-  it("lists Netlify, the Vimeo its CSP admits and the map tiles, and no forms or GA4, and only the fonts it loads", async () => {
+  it("lists Netlify, the Vimeo its CSP admits and the map tiles, GA4, and no forms, and only the fonts it loads", async () => {
     // The /contact route (the starter's only ingest form) is removed on this
     // site, so no form action is built and the forms service is off. The
     // frozen home page ships the MapLibre map on OpenFreeMap tiles, so
@@ -84,7 +84,8 @@ describe("the starter itself", () => {
     expect(await collectBuildServices(starter)).toEqual({
       forms: false,
       newsletter: false,
-      ga4: false,
+      // src/hooks.client.ts starts it (launch, 2026-12-22).
+      ga4: true,
       netlify: true,
       vimeo: true,
       youtube: false,
