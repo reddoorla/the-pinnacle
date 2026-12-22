@@ -13,27 +13,21 @@ jobs:
       fail-fast: false
       matrix:
         browser: [webkit, firefox]
-        target:
-          [
-            "the-pinnacle 26",
-            "the-pointe-burbank 15",
-            "the-tower-burbank 39",
-            "the-burbank-portfolio 16",
-          ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-      - run: mkdir -p "$RUNNER_TEMP/pw" && cp landing-check.mjs "$RUNNER_TEMP/pw/" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1
-      - run: sudo rm -f /etc/apt/sources.list.d/google-chrome.list && cd "$RUNNER_TEMP/pw" && npx playwright install --with-deps ${{ matrix.browser }}
-      - name: measure
+      - run: mkdir -p "$RUNNER_TEMP/pw" && cp *.mjs "$RUNNER_TEMP/pw/" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.66.1
+      - run: sudo rm -f /etc/apt/sources.list.d/google-chrome.list && cd "$RUNNER_TEMP/pw" && npx playwright install --with-deps ${{ matrix.browser }} >/dev/null
+      - name: trace
         env:
-          TARGET: ${{ matrix.target }}
           BROWSER: ${{ matrix.browser }}
         run: |
           cd "$RUNNER_TEMP/pw"
-          set -- $TARGET
-          node landing-check.mjs "$1" --browser "$BROWSER" --font-delay 1500 || true
-          node landing-check.mjs "$1" --browser "$BROWSER" --font-delay 1500 --base "https://deploy-preview-$2--$1.netlify.app" || true
-          node landing-check.mjs "$1" --browser "$BROWSER" --base "https://deploy-preview-$2--$1.netlify.app" || true
+          t() { timeout 60 node trace.mjs "$@" on || true; }
+          t https://deploy-preview-39--the-tower-burbank.netlify.app/ '#burbank' 390
+          t https://deploy-preview-39--the-tower-burbank.netlify.app/ '#burbank' 900
+          t https://deploy-preview-15--the-pointe-burbank.netlify.app/ '#burbank' 390
+          t https://deploy-preview-15--the-pointe-burbank.netlify.app/ '#contact' 1280
+          t https://deploy-preview-16--the-burbank-portfolio.netlify.app/amenities '#footer0' 1280
