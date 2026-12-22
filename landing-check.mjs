@@ -34,7 +34,7 @@ for (const [site, pages] of Object.entries(SITES)) if (which === "all" || which 
     for (let n = 0; n < loads; n++) jobs.push({ site, path, id, width, n });
 if (!jobs.length) { console.error(`no such site: ${which}`); process.exit(2); }
 const engine = opt("--browser", "chromium");
-const browser = await playwright[engine].launch();
+const browser = await playwright[engine].launch(process.env.WEBGL ? { firefoxUserPrefs: { "webgl.force-enabled": true, "webgl.disabled": false, "webgl.out-of-process": false, "gfx.webrender.software": true } } : {});
 const results = [];
 async function run(j) {
   const context = await browser.newContext({ viewport: { width: j.width, height: HEIGHT[j.width] ?? 900 } });

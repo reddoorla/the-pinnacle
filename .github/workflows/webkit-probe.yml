@@ -14,7 +14,13 @@ jobs:
       fail-fast: false
       matrix:
         browser: [firefox]
-        target: ["1"]
+        target:
+          - "off media-studios https://6b2ad971017dd2057a47a3f6--media-studios.netlify.app 6"
+          - "1 media-studios https://6b2ad971017dd2057a47a3f6--media-studios.netlify.app 10"
+          - "1 media-studios https://media-studios.netlify.app 10"
+          - "1 the-pinnacle https://the-pinnacle.netlify.app 4"
+          - "1 the-pointe-burbank https://the-pointe-burbank.netlify.app 4"
+          - "1 the-tower-burbank https://the-tower-burbank.netlify.app 4"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -28,4 +34,8 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: |
           cd "$RUNNER_TEMP/pw"
-          BROWSER=firefox node shrink.cjs; BROWSER=firefox node shrink.cjs
+          set -- $TARGET
+          [ "$1" = off ] || export WEBGL=1
+          xvfb-run -a node gl.mjs
+          echo "## webgl $1 $2 $3"
+          xvfb-run -a node landing-check.mjs "$2" --browser firefox --loads "$4" --base "$3" || true
