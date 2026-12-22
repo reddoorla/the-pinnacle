@@ -13,14 +13,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [firefox]
+        browser: [webkit]
         target:
-          - "firefox fit-health-club https://6b2adbbebd97ba3e8bcde315--fit-health-club.netlify.app 10 0"
-          - "firefox fit-health-club https://6b2adbbebd97ba3e8bcde315--fit-health-club.netlify.app 4 1500"
-          - "firefox fit-health-club https://fit-health-club.netlify.app 10 0"
-          - "firefox media-studios https://6b2ad971017dd2057a47a3f6--media-studios.netlify.app 6 1500"
-          - "firefox the-burbank-portfolio https://the-burbank-portfolio.netlify.app 3 0"
-          - "firefox the-burbank-portfolio https://the-burbank-portfolio.netlify.app 1 1500"
+          - "webkit the-pointe-burbank https://the-pointe-burbank.netlify.app 3 0"
+          - "webkit the-pointe-burbank https://the-pointe-burbank.netlify.app 1 1500"
+          - "webkit the-burbank-portfolio https://the-burbank-portfolio.netlify.app 3 0"
+          - "webkit the-burbank-portfolio https://the-burbank-portfolio.netlify.app 1 1500"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -37,4 +35,4 @@ jobs:
           set -- $TARGET
           export WEBGL=1
           echo "## webgl $*"
-          xvfb-run -a node landing-check.mjs "$2" --browser firefox --loads "$4" --font-delay "$5" --base "$3" || true
+          xvfb-run -a node landing-check.mjs "$2" --browser "$1" --loads "$4" --font-delay "$5" --base "$3" || true
