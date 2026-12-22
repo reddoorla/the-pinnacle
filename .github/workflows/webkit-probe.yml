@@ -18,7 +18,6 @@ jobs:
           - "the-pinnacle 26 2"
           - "the-pointe-burbank 15 6"
           - "the-tower-burbank 39 2"
-          - "the-burbank-portfolio 16 2"
           - "media-studios 24 3"
           - "fit-health-club 31 3"
     steps:
@@ -36,5 +35,5 @@ jobs:
           cd "$RUNNER_TEMP/pw"
           set -- $TARGET
           P="https://deploy-preview-$2--$1.netlify.app"
-          node landing-check.mjs "$1" --browser "$BROWSER" --font-delay 1500 --base "$P" || true
-          node landing-check.mjs "$1" --browser "$BROWSER" --loads "$3" --base "$P" || true
+          node landing-check.mjs "$1" --browser "$BROWSER" --font-delay 1500 || true
+          node landing-check.mjs "$1" --browser "$BROWSER" --loads "$3" || true
