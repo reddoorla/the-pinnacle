@@ -275,47 +275,70 @@ test("each section link lands its section clear of the bar", async ({ page }) =>
   }
 });
 
-test(
-  "a link opened straight to a section lands on it when the page above grows late",
-  { tag: "@smoke" },
-  async ({ page }) => {
-    // The web fonts rewrap the text above a section after the browser has
-    // aimed at it. The growth is made here instead, on the first frame the page
-    // has scrolled, so the test needs no font to be slow. The gate asks for
-    // reduced motion everywhere; the fault needs motion on.
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.addInitScript(() => {
-      const grow = () => {
-        const target = document.getElementById("burbank");
-        const above = target?.closest('[id^="page-block-"]')?.previousElementSibling;
-        if (!(above instanceof HTMLElement) || window.scrollY === 0)
-          return void requestAnimationFrame(grow);
-        const before = above.offsetHeight;
-        above.style.paddingBottom = `${parseFloat(getComputedStyle(above).paddingBottom) + 300}px`;
-        document.documentElement.dataset.grew = String(above.offsetHeight - before);
-      };
-      requestAnimationFrame(grow);
-    });
-    await page.goto(`${FROZEN_PATH}#burbank`);
-    await expect
-      .poll(() => page.evaluate(() => Number(document.documentElement.dataset.grew ?? 0)))
-      .toBeGreaterThan(100);
-    // How far the page rests from where the section's own scroll margin puts
-    // it, or from the page's end where that comes first.
-    const off = () =>
-      page.evaluate(() => {
-        const target = document.getElementById("burbank")!;
-        const wanted =
-          target.getBoundingClientRect().top +
-          window.scrollY -
-          parseFloat(getComputedStyle(target).scrollMarginTop);
-        const end = document.documentElement.scrollHeight - window.innerHeight;
-        return Math.abs(window.scrollY - Math.min(wanted, end));
+// Chromium holds a section in place as the page above it changes; WebKit and
+// Firefox do not always. The second case is theirs: the growth comes with the
+// load event, with Chromium's own hold switched off.
+for (const [when, atLoad] of [
+  ["late", false],
+  ["as it finishes loading, unheld by the browser", true],
+] as const)
+  test(
+    `a link opened straight to a section lands on it when the page above grows ${when}`,
+    { tag: "@smoke" },
+    async ({ page }) => {
+      // The web fonts rewrap the text above a section after the browser has
+      // aimed at it. The growth is made here instead, on the first frame the page
+      // has scrolled, so the test needs no font to be slow. The gate asks for
+      // reduced motion everywhere; the fault needs motion on. It measures a box
+      // and is still @smoke: it compares the page with its own scroll margin, so
+      // no design change can turn it red, and a link that misses is a client's bug.
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.route("**/held-until-started.png", async (route) => {
+        // Landed, and the page's own script running: it is what pins the bar.
+        await page.waitForFunction(
+          () =>
+            document.querySelector<HTMLElement>('nav[data-type^="sticky"]')?.style.position ===
+            "fixed",
+        );
+        await route.abort();
       });
-    await expect.poll(off).toBeLessThanOrEqual(8);
-    // And it stays there once everything is in.
-    await page.waitForLoadState("load");
-    await page.evaluate(() => document.fonts.ready.then(() => {}));
-    await expect.poll(off).toBeLessThanOrEqual(8);
-  },
-);
+      await page.addInitScript((atLoad) => {
+        const grow = () => {
+          const target = document.getElementById("burbank");
+          const above = target?.closest('[id^="page-block-"]')?.previousElementSibling;
+          if (!(above instanceof HTMLElement) || window.scrollY === 0)
+            return void requestAnimationFrame(grow);
+          if (atLoad) document.documentElement.style.overflowAnchor = "none";
+          const before = above.offsetHeight;
+          above.style.paddingBottom = `${parseFloat(getComputedStyle(above).paddingBottom) + 300}px`;
+          document.documentElement.dataset.grew = String(above.offsetHeight - before);
+        };
+        if (!atLoad) return void requestAnimationFrame(grow);
+        window.addEventListener("load", grow);
+        // A picture on its way holds the load event back.
+        new Image().src = "/held-until-started.png";
+      }, atLoad);
+      await page.goto(`${FROZEN_PATH}#burbank`);
+      await expect
+        .poll(() => page.evaluate(() => Number(document.documentElement.dataset.grew ?? 0)))
+        .toBeGreaterThan(100);
+      // How far the page rests from where the section's own scroll margin puts
+      // it, or from the page's end where that comes first.
+      const off = () =>
+        page.evaluate(() => {
+          const target = document.getElementById("burbank")!;
+          const wanted =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            parseFloat(getComputedStyle(target).scrollMarginTop);
+          const end = document.documentElement.scrollHeight - window.innerHeight;
+          return Math.abs(window.scrollY - Math.min(wanted, end));
+        });
+      await expect.poll(off).toBeLessThanOrEqual(8);
+      // Once the page is in, menu clicks glide, and switching that on moved nothing.
+      await expect
+        .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior))
+        .toBe("smooth");
+      await expect.poll(off).toBeLessThanOrEqual(8);
+    },
+  );

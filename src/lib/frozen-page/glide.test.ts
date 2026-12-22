@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GLIDE_CLASS, glideOnceLoaded } from "./glide";
 
 const gliding = () => document.documentElement.classList.contains(GLIDE_CLASS);
-const settle = () => new Promise((r) => setTimeout(r));
+/** Past the fonts promise and the frame after it. */
+const settle = () => new Promise((r) => setTimeout(r, 40));
 
 /** jsdom has no `document.fonts`: a stand-in whose fonts arrive on demand. */
 function slowFonts() {
@@ -61,5 +62,80 @@ describe("glideOnceLoaded", () => {
     arrive();
     await settle();
     expect(gliding()).toBe(false);
+  });
+});
+
+describe("glideOnceLoaded, on an address that names a section", () => {
+  let undo = () => {};
+  const aim = vi.fn();
+
+  /** Starts the page up on `#map`, `top` px down, scrolled to `scrollY`. */
+  function open({ scrollY = 0, top = 900, visit = "navigate" } = {}) {
+    document.body.innerHTML = `<div id="map"></div>`;
+    const map = document.getElementById("map")!;
+    map.getBoundingClientRect = () => ({ top }) as DOMRect;
+    map.scrollIntoView = aim;
+    // jsdom matches no `:target` and lays nothing out.
+    vi.spyOn(document, "querySelector").mockImplementation((q) => (q === ":target" ? map : null));
+    vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(20000);
+    vi.stubGlobal("scrollY", scrollY);
+    Object.defineProperty(performance, "getEntriesByType", {
+      value: () => [{ type: visit }],
+      configurable: true,
+    });
+    readyState("interactive");
+    undo = glideOnceLoaded();
+  }
+  const load = () => {
+    window.dispatchEvent(new Event("load"));
+    return settle();
+  };
+
+  afterEach(() => {
+    undo();
+    aim.mockReset();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(performance, "getEntriesByType");
+    document.body.innerHTML = "";
+  });
+
+  it("aims once more when the page is in, at once and before the glide goes on", async () => {
+    aim.mockImplementation(() => expect(gliding()).toBe(false));
+    open();
+    await settle();
+    expect(aim).not.toHaveBeenCalled();
+    await load();
+    expect(aim).toHaveBeenCalledExactlyOnceWith({ behavior: "instant" });
+    expect(gliding()).toBe(true);
+  });
+
+  it("aims when the browser had already jumped to the section", async () => {
+    open({ scrollY: 5000, top: 0 });
+    await load();
+    expect(aim).toHaveBeenCalledOnce();
+  });
+
+  it.each(["wheel", "touchstart", "pointerdown", "keydown"])(
+    "leaves the page to a visitor who has moved it (%s)",
+    async (type) => {
+      open();
+      window.dispatchEvent(new Event(type));
+      await load();
+      expect(aim).not.toHaveBeenCalled();
+      expect(gliding()).toBe(true);
+    },
+  );
+
+  it("leaves a page that was scrolled away before this code arrived", async () => {
+    open({ scrollY: 300, top: 900 });
+    await load();
+    expect(aim).not.toHaveBeenCalled();
+  });
+
+  it.each(["reload", "back_forward"])("leaves the place a %s restores", async (visit) => {
+    open({ visit });
+    await load();
+    expect(aim).not.toHaveBeenCalled();
   });
 });
