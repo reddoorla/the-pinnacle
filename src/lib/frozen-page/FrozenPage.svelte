@@ -4,6 +4,7 @@
   import { enhanceFrozenHtml, FROZEN_ENHANCE_CSS, useKitSerif } from "$lib/frozen-page/enhance";
   import { hydrateCarousels } from "$lib/frozen-page/carousel";
   import { hydrateFrozenMap } from "$lib/frozen-page/frozen-map";
+  import { glideOnceLoaded } from "$lib/frozen-page/glide";
   import { hydrateHoverSwap, HOVER_SLOT } from "$lib/frozen-page/hover-swap";
   import { rewindFilmOnFirstPlay } from "$lib/frozen-page/film-start";
   import type { ImageBoxFile } from "$lib/frozen-page/image-size";
@@ -62,6 +63,9 @@
   // 2. Map and slider: see the calls below.
   onMount(() => {
     const cleanups: (() => void)[] = [];
+
+    // In-page links glide once the page has loaded, not before (glide.ts).
+    cleanups.push(glideOnceLoaded());
 
     // Sticky nav: the live site's runtime flips the `data-type="sticky"` nav from its
     // settled position:absolute to fixed once the page scrolls (measured on

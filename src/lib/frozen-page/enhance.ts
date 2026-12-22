@@ -4,6 +4,8 @@
 // (reddoorla/the-tower-burbank `2cfdd12`); the site-specific ones were
 // measured on the Pinnacle's live page (2026-12-15).
 
+import { GLIDE_CLASS } from "./glide";
+
 /**
  * Decode one Cloudflare email-protection payload: first hex byte is the XOR
  * key, the rest are the address's chars.
@@ -347,7 +349,8 @@ export const NAV_OFFSET_MOBILE = 40;
  *   intersection. No-JS and reduced-motion users keep the force-visible page.
  * - `scroll-margin-top`: anchor targets clear the fixed nav, at live's
  *   measured landing gap.
- * - `scroll-behavior`: smooth native anchor scrolling, motion-gated.
+ * - `scroll-behavior`: smooth native anchor scrolling, motion-gated, and only
+ *   once the page has loaded (glide.ts).
  */
 export const FROZEN_ENHANCE_CSS = [
   ".block-effects.rd-fx-wait{opacity:0!important;transform:translateY(18px)!important;transition:none!important}",
@@ -404,7 +407,10 @@ export const FROZEN_ENHANCE_CSS = [
   // wins over it. `properties` must be named first, or older Safari and
   // Firefox rank it above the utilities (the Tower's review round 2).
   "@layer properties,theme,base,components,utilities,frozen-ua;@layer frozen-ua{.frozen-root,.frozen-root *,.frozen-root ::before,.frozen-root ::after{all:revert}}",
-  "@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}",
+  // A link opened straight to a section jumps; later clicks glide (glide.ts).
+  // The first rule beats the starter's smooth `html` rule in `@layer base`.
+  "html{scroll-behavior:auto}",
+  `@media (prefers-reduced-motion:no-preference){html.${GLIDE_CLASS}{scroll-behavior:smooth}}`,
   // Map legend plus/minus glyph: the live CSS centers the horizontal bar at
   // 50% of the chip but hardcodes the vertical bar at top:10px (and the active
   // collapse at 17px), correct only for a 34px chip. Center both bars

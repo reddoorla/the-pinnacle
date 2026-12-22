@@ -1,6 +1,7 @@
-import { render, cleanup } from "@testing-library/svelte";
+import { render, cleanup, waitFor } from "@testing-library/svelte";
 import { describe, it, expect, afterEach } from "vitest";
 import FrozenPage from "./FrozenPage.svelte";
+import { GLIDE_CLASS } from "./glide";
 
 afterEach(() => cleanup());
 
@@ -24,6 +25,16 @@ describe("FrozenPage", () => {
     // The freeze's stylesheet lands in the head: without it the page renders
     // unstyled and nothing else here would notice.
     expect(document.head.innerHTML).toContain(".x{color:red}");
+  });
+
+  it("lets in-page links glide once the page has loaded, and only while it is up", async () => {
+    const root = document.documentElement;
+    const { unmount } = render(FrozenPage, {
+      props: { template: `<div class="frozen-root"></div>`, styleCss: "", slots: [] },
+    });
+    await waitFor(() => expect(root.classList.contains(GLIDE_CLASS)).toBe(true));
+    unmount();
+    expect(root.classList.contains(GLIDE_CLASS)).toBe(false);
   });
 
   it("renders missing slots as empty without leaving a raw token", () => {
