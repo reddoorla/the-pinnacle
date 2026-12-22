@@ -67,18 +67,29 @@ describe("glideOnceLoaded", () => {
 
 describe("glideOnceLoaded, on an address that names a section", () => {
   let undo = () => {};
+  let target: Element | null;
+  /** Where the page is: scrolled `scrollY` down, the section `top` px from the
+   *  top of the screen, `height` px long. The section's scroll margin is 100. */
+  const page = { scrollY: 0, top: 0, height: 0 };
   const aim = vi.fn();
 
-  /** Starts the page up on `#map`, `top` px down, scrolled to `scrollY`. */
-  function open({ scrollY = 0, top = 900, visit = "navigate" } = {}) {
+  /** Starts the script, by default on a page the browser has already landed. */
+  function open(at: Partial<typeof page> = {}, visit = "navigate") {
+    Object.assign(page, { scrollY: 5000, top: 100, height: 20000 }, at);
     document.body.innerHTML = `<div id="map"></div>`;
     const map = document.getElementById("map")!;
-    map.getBoundingClientRect = () => ({ top }) as DOMRect;
+    map.getBoundingClientRect = () => ({ top: page.top }) as DOMRect;
     map.scrollIntoView = aim;
+    target = map;
     // jsdom matches no `:target` and lays nothing out.
-    vi.spyOn(document, "querySelector").mockImplementation((q) => (q === ":target" ? map : null));
-    vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(20000);
-    vi.stubGlobal("scrollY", scrollY);
+    vi.spyOn(document, "querySelector").mockImplementation((q) =>
+      q === ":target" ? target : null,
+    );
+    vi.spyOn(document.documentElement, "scrollHeight", "get").mockImplementation(() => page.height);
+    vi.spyOn(window, "scrollY", "get").mockImplementation(() => page.scrollY);
+    vi.spyOn(window, "getComputedStyle").mockReturnValue({
+      scrollMarginTop: "100px",
+    } as CSSStyleDeclaration);
     Object.defineProperty(performance, "getEntriesByType", {
       value: () => [{ type: visit }],
       configurable: true,
@@ -95,14 +106,15 @@ describe("glideOnceLoaded, on an address that names a section", () => {
     undo();
     aim.mockReset();
     vi.restoreAllMocks();
-    vi.unstubAllGlobals();
     Reflect.deleteProperty(performance, "getEntriesByType");
+    Reflect.deleteProperty(document, "fonts");
     document.body.innerHTML = "";
   });
 
   it("aims once more when the page is in, at once and before the glide goes on", async () => {
     aim.mockImplementation(() => expect(gliding()).toBe(false));
     open();
+    page.top = 231;
     await settle();
     expect(aim).not.toHaveBeenCalled();
     await load();
@@ -110,8 +122,15 @@ describe("glideOnceLoaded, on an address that names a section", () => {
     expect(gliding()).toBe(true);
   });
 
-  it("aims when the browser had already jumped to the section", async () => {
-    open({ scrollY: 5000, top: 0 });
+  it("aims when the browser jumped only after the script started", async () => {
+    open({ scrollY: 0, top: 5100 });
+    Object.assign(page, { scrollY: 5000, top: 170 });
+    await load();
+    expect(aim).toHaveBeenCalledOnce();
+  });
+
+  it("counts the page's end as landed, for a section too near it to reach the top", async () => {
+    open({ top: 500, height: 5000 + window.innerHeight });
     await load();
     expect(aim).toHaveBeenCalledOnce();
   });
@@ -127,14 +146,38 @@ describe("glideOnceLoaded, on an address that names a section", () => {
     },
   );
 
+  it("still listens to the visitor between the load event and the fonts", async () => {
+    const arrive = slowFonts();
+    open();
+    await load();
+    window.dispatchEvent(new Event("wheel"));
+    arrive();
+    await settle();
+    expect(aim).not.toHaveBeenCalled();
+  });
+
+  it("leaves a visitor whom no input event gave away (voice control, a screen reader)", async () => {
+    open();
+    Object.assign(page, { scrollY: 0, top: 5100 });
+    await load();
+    expect(aim).not.toHaveBeenCalled();
+  });
+
+  it("leaves a page whose address has come to name another section", async () => {
+    open();
+    target = document.createElement("div");
+    await load();
+    expect(aim).not.toHaveBeenCalled();
+  });
+
   it("leaves a page that was scrolled away before this code arrived", async () => {
-    open({ scrollY: 300, top: 900 });
+    open({ top: 300 });
     await load();
     expect(aim).not.toHaveBeenCalled();
   });
 
   it.each(["reload", "back_forward"])("leaves the place a %s restores", async (visit) => {
-    open({ visit });
+    open({}, visit);
     await load();
     expect(aim).not.toHaveBeenCalled();
   });

@@ -291,7 +291,8 @@ for (const [when, atLoad] of [
       // has scrolled, so the test needs no font to be slow. The gate asks for
       // reduced motion everywhere; the fault needs motion on. It measures a box
       // and is still @smoke: it compares the page with its own scroll margin, so
-      // no design change can turn it red, and a link that misses is a client's bug.
+      // no change of size can turn it red, and a link that misses is a client's
+      // bug. Dropping the glide on purpose does turn it red, at the last step.
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.route("**/held-until-started.png", async (route) => {
         // Landed, and the page's own script running: it is what pins the bar.

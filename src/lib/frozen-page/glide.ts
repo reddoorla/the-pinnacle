@@ -41,6 +41,14 @@ function sectionToHold(): Element | null {
   return section && (window.scrollY === 0 || offAim(section) <= 8) ? section : null;
 }
 
+/** Whether the page has only slipped off `section`. Some visitors move it with
+ *  none of the events above (voice control, a screen reader, an edited
+ *  address), so the address must still name the section, and it must be near:
+ *  the page's own late changes moved it 131px at most, measured. */
+function onlySlipped(section: Element): boolean {
+  return document.querySelector(":target") === section && offAim(section) < window.innerHeight / 2;
+}
+
 /** Once the page has loaded, aim at the address's section a last time and turn
  *  the glide on. Returns its undo. */
 export function glideOnceLoaded(): () => void {
@@ -58,7 +66,7 @@ export function glideOnceLoaded(): () => void {
     await new Promise(requestAnimationFrame);
     stopListening();
     if (!mounted) return;
-    section?.scrollIntoView({ behavior: "instant" });
+    if (section && onlySlipped(section)) section.scrollIntoView({ behavior: "instant" });
     root.classList.add(GLIDE_CLASS);
   };
   if (document.readyState === "complete") void turnOn();
