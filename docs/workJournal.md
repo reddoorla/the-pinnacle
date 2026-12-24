@@ -944,3 +944,13 @@ The sitemap asked Prismic only for `page` documents, but the live pages are `fro
 On the production build answered as `https://thepinnacleburbank.com`, with Google intercepted, the loader was requested once per load at 1280, 900 and 390 with no CSP refusal, and never on localhost. The control, with the loader host stripped from the CSP, failed as it should (run on reddoorla/the-pointe-burbank).
 
 Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22), because one session did all six sites.
+
+## 2026-12-24 — `@reddoorla/maintenance` 0.122.0 to 0.126.0 (#21)
+
+The first weekly run that lands the held maintenance bumps, because they had waited on a person who never came and shared fixes reach a site only through this package. The bump changes no code this site ships: the published `client`, `images`, `forms/prismic` and `configs/svelte` files are byte-identical between the two versions. What it brings is in CI: since 0.123.0 the a11y audit fails text the same colour as its ground.
+
+**Measured on the deploy preview against `the-pinnacle.netlify.app`**, at 1280, 900 and 390, on `/`, `/privacy` and a 404, with Google's analytics hosts blocked: every built asset has the same hashed name, and outside the map the full-page screenshots differ by at most 0.012% of pixels, which is also what two loads of production differ by.
+
+**Belief corrected.** The first run read a 0.7% difference on `/` at 1280, which looked like a finding. It is the map: its tiles and its attribution line arrive at different times, and two production loads differ by up to 1.003%. The check now measures the map's box apart from the rest of the page.
+
+Evidence and changelog notes: reddoorla/reddoor-workspace `briefs/2026-12-24-review-workers/evidence/07/`. Usage: recorded in the home base entry for this session, because one session did several repos.
