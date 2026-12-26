@@ -30,7 +30,9 @@ export function rewindFilmOnFirstPlay(root: ParentNode = document): () => void {
       else rewind();
     };
     const arm = () => film.addEventListener("play", onFirstPlay, { once: true });
-    arm();
+    // A film already playing was started before the page's scripts ran.
+    if (film.paused) arm();
+    else onFirstPlay();
     return () => {
       film.removeEventListener("play", onFirstPlay);
       film.removeEventListener("loadeddata", rewind);

@@ -1,4 +1,6 @@
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
@@ -494,5 +496,56 @@ describe("seed-frozen-home: which write", () => {
     expect(() => planWrite({ published: null, create: false })).toThrow(
       /no published frozen_page\/home[\s\S]*--update <id>[\s\S]*--create/,
     );
+  });
+});
+
+// The whole script, run with a `fetch` that reaches nothing: an empty media
+// library, no published home, and every other request answered 500 and logged.
+describe("seed-frozen-home: a run that names no write", () => {
+  const STUB = `
+    const json = (body) => new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+    globalThis.fetch = async (input) => {
+      const url = String(input?.url ?? input);
+      console.log("FETCH " + url);
+      if (url.startsWith("https://asset-api.prismic.io/")) return json({ items: [] });
+      if (url.includes("/documents/search")) return json({ results: [], total_pages: 0, total_results_size: 0, page: 1 });
+      if (url.includes("/api/v2")) return json({ refs: [{ id: "master", ref: "r", isMasterRef: true }] });
+      return new Response("", { status: 500 });
+    };`;
+  const run = (...args: string[]) => {
+    const dir = mkdtempSync(join(tmpdir(), "seed-"));
+    try {
+      writeFileSync(join(dir, "stub.mjs"), STUB);
+      const r = spawnSync(
+        process.execPath,
+        ["--import", join(dir, "stub.mjs"), join(here, "seed-frozen-home.mjs"), ...args],
+        { encoding: "utf8", env: { ...process.env, PRISMIC_TOKEN_THE_PINNACLE: "test" } },
+      );
+      return {
+        ...r,
+        fetched: r.stdout.split("\n").filter((l) => l.startsWith("FETCH ")),
+      };
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
+  };
+  const asksForFiles = (fetched: string[]) => fetched.some((l) => l.includes("cloudfront.net"));
+
+  it("refuses before it lists, fetches or uploads a single file", () => {
+    const r = run();
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/no published frozen_page\/home/);
+    expect(r.fetched.length).toBeGreaterThan(0);
+    expect(r.fetched.filter((l) => !l.includes("/api/v2"))).toEqual([]);
+  });
+
+  it("goes on to the files with --create", () => {
+    expect(asksForFiles(run("--create").fetched)).toBe(true);
+  });
+
+  it("--assets-only goes to the files without looking for a home", () => {
+    const { fetched } = run("--assets-only");
+    expect(asksForFiles(fetched)).toBe(true);
+    expect(fetched.filter((l) => l.includes("/api/v2"))).toEqual([]);
   });
 });

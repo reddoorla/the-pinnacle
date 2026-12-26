@@ -955,9 +955,9 @@ The first weekly run that lands the held maintenance bumps, because they had wai
 
 Evidence and changelog notes: reddoorla/reddoor-workspace `briefs/2026-12-24-review-workers/evidence/07/`. Usage: recorded in the home base entry for this session, because one session did several repos.
 
-## 2026-12-26 — Seven review leftovers: sharper photographs on wide screens, and a gate without live's pixels (#29)
+## 2026-12-26 — Eight review leftovers: sharper photographs on wide screens, and a gate without live's pixels (#29)
 
-Clears #7, #11, #12, #14, #16, #17 and #18, all filed by earlier reviews.
+Clears #6, #7, #11, #12, #14, #16, #17 and #18, all filed by earlier reviews.
 
 **Photographs above 1440 (#11).** The CDN sizing asked for twice what a picture paints at 1440 and stopped there, so a full-width band on a 1920 screen at 2x was stretched. The markup's own width is unchanged; one `min-width: 1441px` rule per picture asks for more. The boxes are measured every 20px up to 2560. Re-measuring left the three older tiers byte-identical, so 390, 900 and 1280 load exactly the files they did. At 1920 and 2560, 10 of 36 pictures change and the page goes from 2,812 to 3,622 kB. A 1x wide screen pays that too, because the rule goes by width and not by density, as every tier here does. Above 2560 the 2560 file is used.
 
@@ -968,5 +968,9 @@ Clears #7, #11, #12, #14, #16, #17 and #18, all filed by earlier reviews.
 **Belief corrected (#18).** The handoff still told the operator the serif was a substitute that wraps differently at many widths. It has been FreightText Pro since 12-17. Against live every 20px from 320 to 1440, every serif headline breaks where live's do, except two headlines between 820 and 1020, and the bands match live's heights at 50 of 57 widths; the other seven are one line taller.
 
 **An old flake explained.** The headline overflow test failed once at 976px. It was measuring the browser's fallback serif, which is wider here, before Adobe's font had arrived. (`matching/LEDGER.md` says the headlines fit with the fallback too: that was another machine's serif.) It now waits for the face itself, because `document.fonts.check` says yes to a font the page has never heard of.
+
+**The first review's small notes (#6).** The operator accepted the visible ones as they are on 12-26: the 1 s menu glide, the phone menu that stays open without scripts, two browser defaults. The rest is done. The nav's contact link is found by its place, not its words, so an editor may reword it. A seed run that names no write now refuses before it uploads anything; an earlier try at that broke `--assets-only`, so both are run as whole scripts with a stubbed `fetch`. Two scans of the built pages had once read no pages at all, and now a test says the home page is among them. Punctuation typed around a footer address stays out of its link. The font note had gone by itself: the serif comes from Adobe's kit, which `/privacy` never loads.
+
+**The captured live page held a Google Maps key.** It was The Pointe's old one, restricted since 10-20. The file now has a placeholder; the history still holds the key, and closing the alert is the operator's.
 
 Usage: recorded in the home base entry for this session (`journal/`, 2026-12-26), because one session did four repos.
