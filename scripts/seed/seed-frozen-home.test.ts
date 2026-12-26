@@ -23,6 +23,7 @@ import {
   HOVER_SLOT,
   META_IMAGE,
   NOT_PLACED,
+  ORIGINALS_HOST,
   // @ts-expect-error -- a plain .mjs script with no type declarations
 } from "./seed-frozen-home.mjs";
 
@@ -529,7 +530,8 @@ describe("seed-frozen-home: a run that names no write", () => {
       rmSync(dir, { recursive: true });
     }
   };
-  const asksForFiles = (fetched: string[]) => fetched.some((l) => l.includes("cloudfront.net"));
+  const asksForFiles = (fetched: string[]) =>
+    fetched.some((l) => l.startsWith(`FETCH ${ORIGINALS_HOST}/`));
 
   it("refuses before it lists, fetches or uploads a single file", () => {
     const r = run();
