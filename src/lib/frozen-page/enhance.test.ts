@@ -96,6 +96,8 @@ describe("rewriteCfEmails", () => {
       "a@b.com.",
       "Write to a@b.com!",
       "“a@b.com”",
+      "'a@b.com'",
+      "a@b.com—call",
     ]) {
       const out = rewriteCfEmails(paired(text));
       expect(out, text).toContain('href="mailto:a@b.com"');

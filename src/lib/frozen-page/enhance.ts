@@ -39,10 +39,9 @@ function isCfPlaceholder(text: string): boolean {
 
 /**
  * The first address in a slot's text, for a link's href, without what an editor
- * types around it: a `mailto:`, brackets, or the full stop of a sentence.
+ * types around it: a `mailto:`, brackets, quotes, or the full stop of a sentence.
  */
-const FIRST_ADDRESS =
-  /[^\s@<>"&;,:()[\]“”‘]+@(?:[^\s@<>"&;,:()[\].!?'’”]+\.)+[^\s@<>"&;,:()[\].!?'’”]+/;
+const FIRST_ADDRESS = /[\p{L}\p{N}_][^\s@<>"&;,:()[\]]*@(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]+/u;
 
 /**
  * The original site sat behind Cloudflare, whose email obfuscation rewrote

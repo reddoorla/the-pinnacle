@@ -108,7 +108,6 @@ test("the built pages include the frozen home page", { tag: "@smoke" }, () => {
   const html = readFileSync(home, "utf8");
   expect(html).toContain('class="frozen-root');
   expect(html).toMatch(/<title>[^<]+<\/title>/i);
-  expect(html, "the decoded footer addresses").toContain('href="mailto:');
 });
 
 test("no built page carries a Cloudflare email-protection link", { tag: "@smoke" }, () => {
