@@ -35,6 +35,20 @@ describe("GET /api/preview", () => {
     expect(cookies.set).toHaveBeenCalledWith("io.prismic.preview", "abc", expect.anything());
   });
 
+  it("answers 404 to a document id no document can have, before it reaches the query", async () => {
+    resolvePreviewURL.mockClear();
+    for (const id of ["foo%5C", "foo%00"])
+      await expect(
+        GET({
+          fetch: globalThis.fetch,
+          request: new Request(`https://example.com/api/preview?token=abc&documentId=${id}`),
+          cookies: { set: vi.fn() },
+        } as never),
+        id,
+      ).rejects.toMatchObject({ status: 404 });
+    expect(resolvePreviewURL).not.toHaveBeenCalled();
+  });
+
   it("lets a failed lookup fail the request rather than redirecting home", async () => {
     resolvePreviewURL.mockRejectedValueOnce(new Error("expired token"));
     await expect(

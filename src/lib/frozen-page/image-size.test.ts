@@ -8,6 +8,7 @@ import {
   resizable,
   slotWidths,
   TIERS,
+  WIDE_MIN,
   withWidth,
   type ImageBoxFile,
   type Sample,
@@ -194,6 +195,26 @@ describe("slotWidths", () => {
     expect(slotWidths("k", file([[[0, 0, "cover"]], [], []]), { width: 9, height: 9 })).toBeNull();
   });
 
+  it("asks for more above 1440 wherever the picture paints wider there, and leaves the markup's own width alone (#11)", () => {
+    const band = file([[[1440, 400, "cover"]], [[900, 400, "cover"]], [[480, 400, "cover"]]]);
+    const wide = (w: number, h: number): ImageBoxFile => ({
+      ...band,
+      tiers: [
+        { min: WIDE_MIN, max: null, viewports: [2560], boxes: { k: [[w, h, "cover"]] } },
+        ...band.tiers!,
+      ],
+    });
+    const picture = { width: 6000, height: 1600 };
+    const today = slotWidths("k", band, picture)!;
+    expect(today).toEqual({ base: 1500 * DPR, tiers: [] });
+    expect(slotWidths("k", wide(2560, 400), picture)).toEqual({ ...today, wide: 2560 * DPR });
+    // Never past the picture's own width.
+    expect(slotWidths("k", wide(2560, 400), { width: 4000, height: 1067 })?.wide).toBe(4000);
+    // A picture that stops growing, or is not shown up there, needs no rule.
+    expect(slotWidths("k", wide(1440, 400), picture)).toEqual(today);
+    expect(slotWidths("k", wide(0, 0), picture)).toEqual(today);
+  });
+
   it("orders the tiers widest first, so the narrower rule comes later and wins (a decision: DPR 2)", () => {
     expect([...TIERS].sort((a, b) => b - a)).toEqual([...TIERS]);
     expect(DPR).toBe(2);
@@ -212,9 +233,14 @@ describe("the committed boxes", () => {
     const boxes = JSON.parse(
       readFileSync(join(dir, `${uid}.image-boxes.json`), "utf8"),
     ) as ImageBoxFile;
-    expect(boxes.tiers?.map((t) => t.max)).toEqual([null, ...TIERS]);
+    const [wide, ...tiers] = boxes.tiers!;
+    expect(wide?.min).toBe(WIDE_MIN);
+    expect(Math.min(...wide!.viewports)).toBe(WIDE_MIN);
+    expect(Math.max(...wide!.viewports)).toBeGreaterThanOrEqual(2560);
+    expect(tiers.map((t) => t.max)).toEqual([null, ...TIERS]);
+    expect(Math.max(...tiers[0]!.viewports)).toBeLessThan(WIDE_MIN);
     // Each tier was sampled inside its own bounds, or its widths are another's.
-    boxes.tiers!.forEach((t, i) => {
+    tiers.forEach((t, i) => {
       const below = TIERS[i] ?? 0;
       for (const v of t.viewports) {
         expect(v, `${t.max} sampled at ${v}`).toBeGreaterThan(below);

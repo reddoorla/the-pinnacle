@@ -954,3 +954,19 @@ The first weekly run that lands the held maintenance bumps, because they had wai
 **Belief corrected.** The first run read a 0.7% difference on `/` at 1280, which looked like a finding. It is the map: its tiles and its attribution line arrive at different times, and two production loads differ by up to 1.003%. The check now measures the map's box apart from the rest of the page.
 
 Evidence and changelog notes: reddoorla/reddoor-workspace `briefs/2026-12-24-review-workers/evidence/07/`. Usage: recorded in the home base entry for this session, because one session did several repos.
+
+## 2026-12-26 — Seven review leftovers: sharper photographs on wide screens, and a gate without live's pixels (#27)
+
+Clears #7, #11, #12, #14, #16, #17 and #18, all filed by earlier reviews.
+
+**Photographs above 1440 (#11).** The CDN sizing asked for twice what a picture paints at 1440 and stopped there, so a full-width band on a 1920 screen at 2x was stretched. The markup's own width is unchanged; one `min-width: 1441px` rule per picture asks for more. The boxes are measured every 20px up to 2560. Re-measuring left the three older tiers byte-identical, so 390, 900 and 1280 load exactly the files they did. At 1920 and 2560, 10 of 36 pictures change and the page goes from 2,812 to 3,622 kB. A 1x wide screen pays that too, because the rule goes by width and not by density, as every tier here does. Above 2560 the 2560 file is used.
+
+**Live's numbers left the gate (#7).** The computed values, gaps and offsets that hold live's design are now untagged in `frozen-layout.spec.ts`, so a design change no longer blocks a merge. The gate keeps what a visitor would report: the menu opens and shows its links, focus shows, the gallery steps through seven slides. Two unit tests that matched CSS source text became browser measurements.
+
+**The film (#17).** Pressed before its metadata was in, the film started at 0:01: the playhead still read 0, so nothing was rewound, and then the browser moved it. The rewind now waits for the metadata.
+
+**Belief corrected (#18).** The handoff still told the operator the serif was a substitute that wraps differently at many widths. It has been FreightText Pro since 12-17. Against live every 20px from 320 to 1440, all 13 serif texts break where live's do, except two headlines between 820 and 1020, and the bands match live's heights at 50 of 57 widths; the other seven are one line taller.
+
+**An old flake explained.** The headline overflow test failed once at 976px. It was measuring the browser's fallback serif, which is wider, before Adobe's font had arrived. It now waits for the font, and passed 6 of 6 repeats.
+
+Usage: recorded in the home base entry for this session (`journal/`, 2026-12-26), because one session did four repos.

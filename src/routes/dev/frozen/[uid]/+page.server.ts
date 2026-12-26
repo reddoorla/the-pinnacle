@@ -42,6 +42,7 @@ export function load({ params }): FrozenPageData {
     frozen: true,
     template: art.template,
     styleCss: art.styleCss,
+    imageBoxes: art.imageBoxes,
     slots,
     title: "",
   };

@@ -116,13 +116,6 @@ describe("enhanceFrozenHtml + css", () => {
     expect(FROZEN_ENHANCE_CSS).toContain("scroll-margin-top");
     expect(FROZEN_ENHANCE_CSS).toContain("prefers-reduced-motion");
   });
-
-  it("re-centers the map plus/minus glyph relatively (both states)", () => {
-    expect(FROZEN_ENHANCE_CSS).toContain(".map_icon_plusm:before{top:calc(50% - 7px)");
-    expect(FROZEN_ENHANCE_CSS).toContain(
-      '.map_icon[data-clicked="1"] .map_icon_plusm:before{top:50%;height:0}',
-    );
-  });
 });
 
 // The committed frozen style sheet (byte-faithful to the freeze; it names the
@@ -343,10 +336,9 @@ describe("live's deep links", () => {
 });
 
 describe("the mobile menu button", () => {
-  it("sits where live's served markup puts it", () => {
-    expect(template).toContain('style="right: 90px; top: 50%; margin-top: -10px;"');
-    const out = enhanceFrozenHtml(template);
-    expect(out).toContain('id="navigation0-menu" class="navigation0-menu" style="right: 20px;"');
+  // Where it sits is measured in tests/smoke/frozen-layout.spec.ts, untagged.
+  it("loses the place the freeze caught it in, and nothing else changes", () => {
+    expect(fixMenuButton(template)).not.toBe(template);
     expect(fixMenuButton("<div>x</div>")).toBe("<div>x</div>");
   });
 });
@@ -367,8 +359,7 @@ describe("filmStill (MarkUp 12-17: the band film's still is 0:01, not black)", (
       expect(filmStill(tag)).toBe(tag);
   });
   it("is in the repairs production runs on the substituted page", () => {
-    const html =
-      '<video src="https://x.cdn.prismic.io/a/film.mp4" playsinline="playsinline" controls="controls"></video>';
-    expect(enhanceFrozenHtml(html)).toContain("film.mp4#t=1");
+    const film = new Map([["h.i26", { url: "https://x.cdn.prismic.io/a/film.mp4" }]]);
+    expect(enhanceFrozenHtml(substitute(template, film))).toContain("film.mp4#t=1");
   });
 });

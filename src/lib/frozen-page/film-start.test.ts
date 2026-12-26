@@ -10,7 +10,9 @@ let cleanup: (() => void) | undefined;
 function mountFilm(): HTMLVideoElement {
   document.body.innerHTML =
     '<video src="https://x.cdn.prismic.io/a/film.mp4#t=1" playsinline="playsinline" controls="controls"></video>';
-  return document.querySelector("video") as HTMLVideoElement;
+  const film = document.querySelector("video") as HTMLVideoElement;
+  Object.defineProperty(film, "readyState", { value: 1, configurable: true });
+  return film;
 }
 
 afterEach(() => {
@@ -40,6 +42,7 @@ describe("rewindFilmOnFirstPlay", () => {
     document.body.innerHTML =
       '<video src="https://x/a.mp4#t=1"></video><video src="https://x/b.mp4#t=1"></video>';
     const [a, b] = Array.from(document.querySelectorAll("video")) as HTMLVideoElement[];
+    for (const film of [a!, b!]) Object.defineProperty(film, "readyState", { value: 1 });
     cleanup = rewindFilmOnFirstPlay(document);
     a!.currentTime = 1;
     b!.currentTime = 1;
@@ -47,6 +50,33 @@ describe("rewindFilmOnFirstPlay", () => {
     b!.dispatchEvent(new Event("play"));
     expect(a!.currentTime).toBe(0);
     expect(b!.currentTime).toBe(0);
+  });
+
+  it("rewinds a film played before its metadata came, once the browser has put it on the still", () => {
+    const film = mountFilm();
+    cleanup = rewindFilmOnFirstPlay(document);
+    let ready = 0;
+    Object.defineProperty(film, "readyState", { get: () => ready });
+    film.dispatchEvent(new Event("play"));
+    ready = 1;
+    film.currentTime = 1;
+    film.dispatchEvent(new Event("loadedmetadata"));
+    expect(film.currentTime).toBe(0);
+    // Once: a source loaded again later is left where it opens.
+    film.currentTime = 1;
+    film.dispatchEvent(new Event("loadedmetadata"));
+    expect(film.currentTime).toBe(1);
+  });
+
+  it("the cleanup also drops a rewind still waiting for the metadata", () => {
+    const film = mountFilm();
+    const stop = rewindFilmOnFirstPlay(document);
+    Object.defineProperty(film, "readyState", { get: () => 0 });
+    film.dispatchEvent(new Event("play"));
+    stop();
+    film.currentTime = 1;
+    film.dispatchEvent(new Event("loadedmetadata"));
+    expect(film.currentTime).toBe(1);
   });
 
   it("does nothing on a later play: a seek the visitor made is kept", () => {

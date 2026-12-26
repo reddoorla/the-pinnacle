@@ -9,6 +9,7 @@ import {
   SIZED_ATTR,
   slotWidths,
   TIERS,
+  WIDE_MIN,
   withWidth,
   type ImageBoxFile,
   type SlotWidths,
@@ -171,7 +172,7 @@ function markSized(template: string, sized: Map<string, SlotWidths | null>): str
 
 /**
  * The stylesheet that serves each background at a narrower width under each
- * viewport tier (image-size.ts). `!important` because it must beat the
+ * viewport tier, and a wider one above 1440px (image-size.ts). `!important` because it must beat the
  * element's inline `background-image`; tiers are written widest first, so the
  * narrowest matching one wins. Empty when no slot needs a tier.
  */
@@ -181,20 +182,21 @@ export function imageSizeCss(
   boxes: ImageBoxFile | undefined,
 ): string {
   if (!boxes) return "";
+  const wide: string[] = [];
   const rules = new Map<number, string[]>(TIERS.map((t) => [t, []]));
   for (const [key, widths] of sizedSlots(template, values, boxes)) {
     const url = values.get(key)!.url!;
-    for (const [max, w] of widths?.tiers ?? []) {
-      rules
-        .get(max)!
-        .push(
-          `[${SIZED_ATTR}="${key}"]{background-image:url('${cssUrl(withWidth(url, w))}')!important}`,
-        );
-    }
+    const rule = (w: number) =>
+      `[${SIZED_ATTR}="${key}"]{background-image:url('${cssUrl(withWidth(url, w))}')!important}`;
+    if (widths?.wide) wide.push(rule(widths.wide));
+    for (const [max, w] of widths?.tiers ?? []) rules.get(max)!.push(rule(w));
   }
-  return TIERS.filter((t) => rules.get(t)!.length)
-    .map((t) => `@media (max-width:${t}px){${rules.get(t)!.join("")}}`)
-    .join("");
+  return [
+    ...(wide.length ? [`@media (min-width:${WIDE_MIN}px){${wide.join("")}}`] : []),
+    ...TIERS.filter((t) => rules.get(t)!.length).map(
+      (t) => `@media (max-width:${t}px){${rules.get(t)!.join("")}}`,
+    ),
+  ].join("");
 }
 
 /**
