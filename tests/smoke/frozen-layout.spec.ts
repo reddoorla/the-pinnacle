@@ -39,10 +39,18 @@ test(
   async ({ page }) => {
     await open(page, 1100);
     // The headlines are set in Adobe's font; the fallback serif is wider, so measure once it is in.
+    // `document.fonts.check` would say yes to a font the page never heard of, so ask for the face.
     await expect
-      .poll(() => page.evaluate(() => document.fonts.check('500 20px "freight-text-pro"')))
+      .poll(
+        () =>
+          page.evaluate(() =>
+            [...document.fonts].some(
+              (face) => /freight-text-pro/.test(face.family) && face.status === "loaded",
+            ),
+          ),
+        { message: "FreightText Pro never arrived from Adobe Fonts (kit noj4tji)" },
+      )
       .toBe(true);
-    await page.evaluate(() => document.fonts.ready);
     for (let w = 801; w <= 1100; w += 25) {
       await page.setViewportSize({ width: w, height: 900 });
       const over = await page.evaluate(() =>
@@ -108,13 +116,30 @@ test(
   },
 );
 
-test("the mobile menu opens and shows its links", { tag: "@smoke" }, async ({ page }) => {
-  await open(page, 390);
-  const contact = page.locator("nav a", { hasText: "Contact Us" });
-  await expect(contact).not.toBeInViewport();
-  await page.locator('label[for="navigation0-menuicon"]').click();
-  await expect(contact).toBeInViewport();
+test("a phone's first band is not under the menu bar", { tag: "@smoke" }, async ({ page }) => {
+  for (const width of [320, 390, 800]) {
+    await open(page, width);
+    const [band, bar] = await page.evaluate(() => [
+      document.querySelector("#page-block-0")!.getBoundingClientRect().top,
+      document.querySelector("#navigation0")!.getBoundingClientRect().bottom,
+    ]);
+    expect(band!, `the band's top at ${width}px`).toBeGreaterThanOrEqual(bar!);
+  }
 });
+
+test(
+  "the mobile menu opens, shows Contact Us, and closes again",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    await open(page, 390);
+    const contact = page.locator("nav a", { hasText: "Contact Us" });
+    await expect(contact).not.toBeInViewport();
+    await page.locator('label[for="navigation0-menuicon"]').click();
+    await expect(contact).toBeInViewport();
+    await page.locator('label[for="navigation0-menuicon"]').click();
+    await expect(contact).not.toBeInViewport();
+  },
+);
 
 test("the mobile menu opens where live's does, with live's link weight", async ({ page }) => {
   await open(page, 390);
@@ -160,14 +185,17 @@ test(
   { tag: "@smoke" },
   async ({ page }) => {
     await open(page, 1280);
-    await expect(page.locator("#navigation0-menuicon")).toBeHidden();
+    await expect(page.locator("#navigation0-menuicon")).toHaveCSS("display", "none");
     await page.locator("#page-block-15-right").focus();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     await expect(page.locator("#page-block-15-right")).toBeFocused();
-    const outline = () =>
-      page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
-    await expect.poll(outline).not.toBe("none");
+    const outlined = () =>
+      page.evaluate(() => {
+        const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement!);
+        return outlineStyle !== "none" && parseFloat(outlineWidth) > 0;
+      });
+    await expect.poll(outlined).toBe(true);
   },
 );
 

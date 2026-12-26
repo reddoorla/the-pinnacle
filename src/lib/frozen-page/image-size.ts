@@ -78,8 +78,8 @@ export const DPR = 2;
 
 /** Viewport tiers, as `max-width` in CSS px, widest first: the stylesheet
  *  writes them in this order, so a narrower tier wins where both match. The
- *  measured files carry the same tiers after the widest (a test holds them
- *  together). */
+ *  measured files carry the same tiers, after the wide tier and the markup's
+ *  own (a test holds them together). */
 export const TIERS: readonly number[] = [900, 480];
 
 /** Where the wide tier starts, as `min-width` in CSS px: past the widest

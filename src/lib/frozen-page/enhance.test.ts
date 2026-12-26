@@ -337,8 +337,10 @@ describe("live's deep links", () => {
 
 describe("the mobile menu button", () => {
   // Where it sits is measured in tests/smoke/frozen-layout.spec.ts, untagged.
-  it("loses the place the freeze caught it in, and nothing else changes", () => {
-    expect(fixMenuButton(template)).not.toBe(template);
+  it("loses the place the freeze caught it in, on the page production renders", () => {
+    const caught = "right: 90px; top: 50%";
+    expect(template).toContain(caught);
+    expect(enhanceFrozenHtml(template)).not.toContain(caught);
     expect(fixMenuButton("<div>x</div>")).toBe("<div>x</div>");
   });
 });

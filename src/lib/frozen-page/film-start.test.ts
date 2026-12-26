@@ -7,11 +7,17 @@ import { rewindFilmOnFirstPlay } from "./film-start";
 
 let cleanup: (() => void) | undefined;
 
+/** jsdom never loads or plays a film: say how far it has loaded, and whether it is paused. */
+function set(film: HTMLVideoElement, state: { readyState?: number; paused?: boolean }) {
+  for (const [key, value] of Object.entries(state))
+    Object.defineProperty(film, key, { value, configurable: true });
+}
+
 function mountFilm(): HTMLVideoElement {
   document.body.innerHTML =
     '<video src="https://x.cdn.prismic.io/a/film.mp4#t=1" playsinline="playsinline" controls="controls"></video>';
   const film = document.querySelector("video") as HTMLVideoElement;
-  Object.defineProperty(film, "readyState", { value: 1, configurable: true });
+  set(film, { readyState: 2, paused: false });
   return film;
 }
 
@@ -42,7 +48,7 @@ describe("rewindFilmOnFirstPlay", () => {
     document.body.innerHTML =
       '<video src="https://x/a.mp4#t=1"></video><video src="https://x/b.mp4#t=1"></video>';
     const [a, b] = Array.from(document.querySelectorAll("video")) as HTMLVideoElement[];
-    for (const film of [a!, b!]) Object.defineProperty(film, "readyState", { value: 1 });
+    for (const film of [a!, b!]) set(film, { readyState: 2, paused: false });
     cleanup = rewindFilmOnFirstPlay(document);
     a!.currentTime = 1;
     b!.currentTime = 1;
@@ -52,30 +58,46 @@ describe("rewindFilmOnFirstPlay", () => {
     expect(b!.currentTime).toBe(0);
   });
 
-  it("rewinds a film played before its metadata came, once the browser has put it on the still", () => {
+  it.each([0, 1])(
+    "a play pressed at readyState %i rewinds once the first frame is in, as Safari jumps to the still only then",
+    (readyState) => {
+      const film = mountFilm();
+      cleanup = rewindFilmOnFirstPlay(document);
+      set(film, { readyState });
+      film.dispatchEvent(new Event("play"));
+      film.dispatchEvent(new Event("loadedmetadata"));
+      film.currentTime = 1;
+      film.dispatchEvent(new Event("loadeddata"));
+      expect(film.currentTime).toBe(0);
+      // Once: a source loaded again later is left where it opens.
+      film.currentTime = 1;
+      film.dispatchEvent(new Event("loadeddata"));
+      expect(film.currentTime).toBe(1);
+    },
+  );
+
+  it("a film paused again before it loads keeps its still, and rewinds on the next play", () => {
     const film = mountFilm();
     cleanup = rewindFilmOnFirstPlay(document);
-    let ready = 0;
-    Object.defineProperty(film, "readyState", { get: () => ready });
+    set(film, { readyState: 0 });
     film.dispatchEvent(new Event("play"));
-    ready = 1;
+    set(film, { readyState: 2, paused: true });
     film.currentTime = 1;
-    film.dispatchEvent(new Event("loadedmetadata"));
-    expect(film.currentTime).toBe(0);
-    // Once: a source loaded again later is left where it opens.
-    film.currentTime = 1;
-    film.dispatchEvent(new Event("loadedmetadata"));
+    film.dispatchEvent(new Event("loadeddata"));
     expect(film.currentTime).toBe(1);
+    set(film, { paused: false });
+    film.dispatchEvent(new Event("play"));
+    expect(film.currentTime).toBe(0);
   });
 
-  it("the cleanup also drops a rewind still waiting for the metadata", () => {
+  it("the cleanup also drops a rewind still waiting for the film to load", () => {
     const film = mountFilm();
     const stop = rewindFilmOnFirstPlay(document);
-    Object.defineProperty(film, "readyState", { get: () => 0 });
+    set(film, { readyState: 0 });
     film.dispatchEvent(new Event("play"));
     stop();
     film.currentTime = 1;
-    film.dispatchEvent(new Event("loadedmetadata"));
+    film.dispatchEvent(new Event("loadeddata"));
     expect(film.currentTime).toBe(1);
   });
 
