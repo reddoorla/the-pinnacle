@@ -955,7 +955,7 @@ The first weekly run that lands the held maintenance bumps, because they had wai
 
 Evidence and changelog notes: reddoorla/reddoor-workspace `briefs/2026-12-24-review-workers/evidence/07/`. Usage: recorded in the home base entry for this session, because one session did several repos.
 
-## 2026-12-26 — Seven review leftovers: sharper photographs on wide screens, and a gate without live's pixels (#27)
+## 2026-12-26 — Seven review leftovers: sharper photographs on wide screens, and a gate without live's pixels (#29)
 
 Clears #7, #11, #12, #14, #16, #17 and #18, all filed by earlier reviews.
 
