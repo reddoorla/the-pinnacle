@@ -433,6 +433,45 @@ async function main() {
 
   const prismic = await import("@prismicio/client");
   const writeClient = prismic.createWriteClient(REPOSITORY, { writeToken: token });
+  // The write is planned before anything is uploaded, so a run that names no
+  // write (or the wrong document) refuses with nothing sent. `--assets-only`
+  // writes no document, so it needs no plan.
+  /** @type {any} */
+  let home = null;
+  /** @type {ReturnType<typeof planWrite> | null} */
+  let plan = null;
+  if (!assetsOnly) {
+    let typeMissing = false;
+    const client = prismic.createClient(REPOSITORY, { accessToken: undefined });
+    // Only "not found" means there is no home to update; anything else stops the
+    // run rather than creating a second `home`. A repository without the
+    // `frozen_page` document yet answers a parsing error naming the field: the
+    // Content API knows a type's fields only once a document of that type exists
+    // (measured 2026-12-15: after #4's apply job created the type, a uid lookup
+    // still answered "unexpected field 'my.frozen_page.uid'"). So that error means "nothing published", not "no type": planWrite
+    // still demands --create, and the Migration API refuses a type that truly
+    // does not exist ("The requested custom type does not exist").
+    home = await client.getByUID("frozen_page", "home").catch((e) => {
+      if (e instanceof prismic.NotFoundError) return null;
+      if (e instanceof prismic.ParsingError && /my\.frozen_page\.uid/.test(e.message)) {
+        typeMissing = true;
+        return null;
+      }
+      return Promise.reject(e);
+    });
+    if (typeMissing) {
+      console.log(
+        "the Content API knows no frozen_page document yet (it knows a type's fields only once a document of it exists); if the type itself is missing, the Migration API refuses the write",
+      );
+    }
+    try {
+      plan = planWrite({ published: home, create, updateId });
+    } catch (e) {
+      if (!dryRun) throw e;
+      console.log(`dry run: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+
   const existing = await listAssets(token);
   const bySha = assetsBySha(existing);
 
@@ -498,42 +537,11 @@ async function main() {
     film: /** @type {Asset} */ (film),
     altText,
   });
-  const client = prismic.createClient(REPOSITORY, { accessToken: undefined });
-  // Only "not found" means there is no home to update; anything else stops the
-  // run rather than creating a second `home`. A repository without the
-  // `frozen_page` document yet answers a parsing error naming the field: the
-  // Content API knows a type's fields only once a document of that type exists
-  // (measured 2026-12-15: after #4's apply job created the type, a uid lookup
-  // still answered "unexpected field 'my.frozen_page.uid'"). So that error means "nothing published", not "no type": planWrite
-  // still demands --create, and the Migration API refuses a type that truly
-  // does not exist ("The requested custom type does not exist").
-  let typeMissing = false;
-  const home = await client.getByUID("frozen_page", "home").catch((e) => {
-    if (e instanceof prismic.NotFoundError) return null;
-    if (e instanceof prismic.ParsingError && /my\.frozen_page\.uid/.test(e.message)) {
-      typeMissing = true;
-      return null;
-    }
-    return Promise.reject(e);
-  });
-  if (typeMissing) {
-    console.log(
-      "the Content API knows no frozen_page document yet (it knows a type's fields only once a document of it exists); if the type itself is missing, the Migration API refuses the write",
-    );
-  }
   const slots = data.slots;
   const images = slots.filter((s) => s.kind === "image" && s.image.id).length;
   console.log(
     `frozen_page/home: ${slots.length} slots (${images} images bound, ${slots.filter((s) => s.kind === "text").length} text, ${slots.filter((s) => s.media_url).length} media)`,
   );
-  /** @type {ReturnType<typeof planWrite> | null} */
-  let plan = null;
-  try {
-    plan = planWrite({ published: home, create, updateId });
-  } catch (e) {
-    if (!dryRun) throw e;
-    console.log(`dry run: ${e instanceof Error ? e.message : e}`);
-  }
   const fresh = { type: "frozen_page", uid: "home", lang: "en-us", data };
   const doc =
     plan?.action === "update" ? (home ? { ...home, data } : { id: plan.id, ...fresh }) : fresh;

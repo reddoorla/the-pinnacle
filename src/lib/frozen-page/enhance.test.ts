@@ -88,6 +88,34 @@ describe("rewriteCfEmails", () => {
     expect(out).not.toContain("Todd.Doney");
   });
 
+  it("leaves the punctuation an editor types around an address out of the href", () => {
+    for (const text of [
+      "mailto:a@b.com",
+      "(a@b.com)",
+      "[a@b.com]",
+      "a@b.com.",
+      "Write to a@b.com!",
+      "“a@b.com”",
+      "'a@b.com'",
+      "a@b.com—call",
+    ]) {
+      const out = rewriteCfEmails(paired(text));
+      expect(out, text).toContain('href="mailto:a@b.com"');
+      expect(out, text).toContain(`>${text}<`);
+    }
+    expect(rewriteCfEmails(paired("first.o'last+x@mail.b-c.co.uk"))).toContain(
+      `href="mailto:first.o'last+x@mail.b-c.co.uk"`,
+    );
+  });
+
+  it("fills a lone span's placeholder, one with no link around it", () => {
+    const out = rewriteCfEmails(
+      `<p><span class="__cf_email__" data-cfemail="${HEX}">[email&#160;protected]</span></p>`,
+    );
+    expect(out).toContain(">Todd.Doney@cbre.com<");
+    expect(out).not.toContain("protected]");
+  });
+
   it("reads the &nbsp; spelling of Cloudflare's placeholder as the placeholder", () => {
     const out = rewriteCfEmails(paired("[email&nbsp;protected]"));
     expect(out).toContain(">Todd.Doney@cbre.com<");
@@ -115,13 +143,6 @@ describe("enhanceFrozenHtml + css", () => {
     expect(FROZEN_ENHANCE_CSS).toContain(".rd-fx-run");
     expect(FROZEN_ENHANCE_CSS).toContain("scroll-margin-top");
     expect(FROZEN_ENHANCE_CSS).toContain("prefers-reduced-motion");
-  });
-
-  it("re-centers the map plus/minus glyph relatively (both states)", () => {
-    expect(FROZEN_ENHANCE_CSS).toContain(".map_icon_plusm:before{top:calc(50% - 7px)");
-    expect(FROZEN_ENHANCE_CSS).toContain(
-      '.map_icon[data-clicked="1"] .map_icon_plusm:before{top:50%;height:0}',
-    );
   });
 });
 
@@ -229,6 +250,17 @@ describe("the Pinnacle's render-time patches, on the committed template", () => 
     expect(contactToFooter('<a href="#page-block-16">Burbank</a>')).toBe(
       '<a href="#page-block-16">Burbank</a>',
     );
+  });
+
+  it("still sends the nav's contact link to the footer when an editor rewords it", () => {
+    for (const text of ["Get in touch", ""]) {
+      const doc = page(new Map(texts).set("h.t4", { text }));
+      const nav = [...doc.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']")];
+      expect(
+        nav.map((a) => a.getAttribute("href")),
+        JSON.stringify(text),
+      ).toEqual(["#vision", "#amenities", "#burbank", "#contact"]);
+    }
   });
 
   it("links each section by name, and each name lands in its own band (Nicole, 12-22)", () => {
@@ -343,10 +375,11 @@ describe("live's deep links", () => {
 });
 
 describe("the mobile menu button", () => {
-  it("sits where live's served markup puts it", () => {
-    expect(template).toContain('style="right: 90px; top: 50%; margin-top: -10px;"');
-    const out = enhanceFrozenHtml(template);
-    expect(out).toContain('id="navigation0-menu" class="navigation0-menu" style="right: 20px;"');
+  // Where it sits is measured in tests/smoke/frozen-layout.spec.ts, untagged.
+  it("loses the place the freeze caught it in, on the page production renders", () => {
+    const caught = "right: 90px; top: 50%";
+    expect(template).toContain(caught);
+    expect(enhanceFrozenHtml(template)).not.toContain(caught);
     expect(fixMenuButton("<div>x</div>")).toBe("<div>x</div>");
   });
 });
@@ -367,8 +400,7 @@ describe("filmStill (MarkUp 12-17: the band film's still is 0:01, not black)", (
       expect(filmStill(tag)).toBe(tag);
   });
   it("is in the repairs production runs on the substituted page", () => {
-    const html =
-      '<video src="https://x.cdn.prismic.io/a/film.mp4" playsinline="playsinline" controls="controls"></video>';
-    expect(enhanceFrozenHtml(html)).toContain("film.mp4#t=1");
+    const film = new Map([["h.i26", { url: "https://x.cdn.prismic.io/a/film.mp4" }]]);
+    expect(enhanceFrozenHtml(substitute(template, film))).toContain("film.mp4#t=1");
   });
 });

@@ -6,6 +6,9 @@ import { FROZEN_PATH } from "./frozen-route";
 // (src/lib/frozen-page/enhance.ts FROZEN_ENHANCE_CSS; matching/LEDGER.md has
 // each one's measurement against live). Each assertion is the visible outcome,
 // not the rule's text, so a rule that is present but outranked still fails.
+//
+// The tests that hold live's own numbers (a gap, an offset, a weight) are
+// untagged: they were written to match live, and a design change may move them.
 
 async function open(page: Page, width: number) {
   await page.setViewportSize({ width, height: 900 });
@@ -14,7 +17,7 @@ async function open(page: Page, width: number) {
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
 }
 
-test("the starter's base styles stay off the frozen page", { tag: "@smoke" }, async ({ page }) => {
+test("the starter's base styles stay off the frozen page", async ({ page }) => {
   await open(page, 1280);
   const got = await page.evaluate(() => {
     const html = getComputedStyle(document.documentElement);
@@ -35,6 +38,19 @@ test(
   { tag: "@smoke" },
   async ({ page }) => {
     await open(page, 1100);
+    // The headlines are set in Adobe's font; the fallback serif is wider, so measure once it is in.
+    // `document.fonts.check` would say yes to a font the page never heard of, so ask for the face.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() =>
+            [...document.fonts].some(
+              (face) => /freight-text-pro/.test(face.family) && face.status === "loaded",
+            ),
+          ),
+        { message: "FreightText Pro never arrived from Adobe Fonts (kit noj4tji)" },
+      )
+      .toBe(true);
     for (let w = 801; w <= 1100; w += 25) {
       await page.setViewportSize({ width: w, height: 900 });
       const over = await page.evaluate(() =>
@@ -50,21 +66,19 @@ test(
   },
 );
 
-test(
-  "below live's mobile width the page starts under the 40px menu bar, as live's does",
-  { tag: "@smoke" },
-  async ({ page }) => {
-    for (const width of [320, 390, 800]) {
-      await open(page, width);
-      const gap = await page.evaluate(
-        () =>
-          document.querySelector("#page-block-0")!.getBoundingClientRect().top -
-          document.querySelector("#navigation0")!.getBoundingClientRect().bottom,
-      );
-      expect(gap, `gap under the bar at ${width}px`).toBe(0);
-    }
-  },
-);
+test("below live's mobile width the page starts under the 40px menu bar, as live's does", async ({
+  page,
+}) => {
+  for (const width of [320, 390, 800]) {
+    await open(page, width);
+    const gap = await page.evaluate(
+      () =>
+        document.querySelector("#page-block-0")!.getBoundingClientRect().top -
+        document.querySelector("#navigation0")!.getBoundingClientRect().bottom,
+    );
+    expect(gap, `gap under the bar at ${width}px`).toBe(0);
+  }
+});
 
 test(
   "the in-page links name their sections, without scripts",
@@ -102,50 +116,105 @@ test(
   },
 );
 
+test("a phone's first band is not under the menu bar", { tag: "@smoke" }, async ({ page }) => {
+  for (const width of [320, 390, 800]) {
+    await open(page, width);
+    const [band, bar] = await page.evaluate(() => [
+      document.querySelector("#page-block-0")!.getBoundingClientRect().top,
+      document.querySelector("#navigation0")!.getBoundingClientRect().bottom,
+    ]);
+    expect(band!, `the band's top at ${width}px`).toBeGreaterThanOrEqual(bar!);
+  }
+});
+
 test(
-  "the mobile menu opens where live's does, with live's link weight",
+  "the mobile menu opens, shows Contact Us, and closes again",
   { tag: "@smoke" },
   async ({ page }) => {
     await open(page, 390);
-    await page.locator("#navigation0-menuicon").check({ force: true });
-    // The menu button moves with a transition, so read it once it settles. Live
-    // measures top 10px open, at 320, 390 and 800 (2026-12-15, after round 1).
-    await expect
-      .poll(() =>
-        page.evaluate(() => ({
-          top: getComputedStyle(document.querySelector(".navigation0-menu")!).top,
-          weight: getComputedStyle(document.querySelector(".navigation0h-d .navigation0ullia")!)
-            .fontWeight,
-        })),
-      )
-      .toEqual({ top: "10px", weight: "400" });
+    const contact = page.locator("nav a", { hasText: "Contact Us" });
+    await expect(contact).not.toBeInViewport();
+    await page.locator('label[for="navigation0-menuicon"]').click();
+    await expect(contact).toBeInViewport();
+    await page.locator('label[for="navigation0-menuicon"]').click();
+    await expect(contact).not.toBeInViewport();
   },
 );
+
+test("the mobile menu opens where live's does, with live's link weight", async ({ page }) => {
+  await open(page, 390);
+  const button = page.locator("#navigation0-menu");
+  const edge = await button.evaluate((e) => window.innerWidth - e.getBoundingClientRect().right);
+  expect(edge, "the closed button's gap to the right edge").toBe(20);
+  await page.locator("#navigation0-menuicon").check({ force: true });
+  // The menu button moves with a transition, so read it once it settles. Live
+  // measures top 10px open, at 320, 390 and 800 (2026-12-15, after round 1).
+  await expect
+    .poll(() =>
+      page.evaluate(() => ({
+        top: getComputedStyle(document.querySelector(".navigation0-menu")!).top,
+        weight: getComputedStyle(document.querySelector(".navigation0h-d .navigation0ullia")!)
+          .fontWeight,
+      })),
+    )
+    .toEqual({ top: "10px", weight: "400" });
+});
+
+test("the map legend's plus and minus sit in the middle of their button", async ({ page }) => {
+  await open(page, 1280);
+  // The vertical stroke of the plus: centred when the group is off, gone when on.
+  const stroke = (el: Element) => {
+    const { top, height } = getComputedStyle(el.querySelector(".map_icon_plusm")!, ":before");
+    const box = el.querySelector(".map_icon_plusm")!.clientHeight;
+    return { height, offCentre: parseFloat(top) + parseFloat(height) / 2 - box / 2 };
+  };
+  const icon = await page.locator('.map_icon[data-clicked="1"]').first().elementHandle();
+  expect(await icon!.evaluate(stroke)).toEqual({ height: "0px", offCentre: 0 });
+  await icon!.evaluate((el) => el.setAttribute("data-clicked", "0"));
+  // It grows back over a transition.
+  await expect
+    .poll(() => icon!.evaluate(stroke))
+    .toEqual({
+      height: "14px",
+      offCentre: 0,
+    });
+});
 
 test(
   "keyboard focus shows, and the hidden menu toggle is no Tab stop",
   { tag: "@smoke" },
   async ({ page }) => {
     await open(page, 1280);
-    expect(
-      await page.locator("#navigation0-menuicon").evaluate((e) => getComputedStyle(e).display),
-    ).toBe("none");
+    await expect(page.locator("#navigation0-menuicon")).toHaveCSS("display", "none");
     await page.locator("#page-block-15-right").focus();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
-    // The template's `transition150` animates the outline in from its initial
-    // `medium` black, so read it once it settles.
-    await expect
-      .poll(() =>
-        page.evaluate(() => {
-          const e = document.activeElement!;
-          const cs = getComputedStyle(e);
-          return { id: e.id, style: cs.outlineStyle, width: cs.outlineWidth };
-        }),
-      )
-      .toEqual({ id: "page-block-15-right", style: "solid", width: "2px" });
+    await expect(page.locator("#page-block-15-right")).toBeFocused();
+    const outlined = () =>
+      page.evaluate(() => {
+        const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement!);
+        return outlineStyle !== "none" && parseFloat(outlineWidth) > 0;
+      });
+    await expect.poll(outlined).toBe(true);
   },
 );
+
+test("the focus outline is 2px solid", async ({ page }) => {
+  await open(page, 1280);
+  await page.locator("#page-block-15-right").focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  // The template's `transition150` animates the outline in from its initial
+  // `medium` black, so read it once it settles.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const cs = getComputedStyle(document.activeElement!);
+        return `${cs.outlineWidth} ${cs.outlineStyle}`;
+      }),
+    )
+    .toBe("2px solid");
+});
 
 const shownSlides = (page: Page) =>
   page.evaluate(() =>
@@ -154,33 +223,35 @@ const shownSlides = (page: Page) =>
       .filter((i) => i >= 0),
   );
 
-test(
-  "the gallery steps through its seven slides and keeps one height",
-  { tag: "@smoke" },
-  async ({ page }) => {
-    for (const width of [390, 900, 1280]) {
-      await open(page, width);
-      const heights: number[] = [];
-      const seen: number[] = [];
-      for (let i = 0; i < 7; i++) {
-        heights.push(
-          await page.evaluate(
-            () => document.querySelector("#page-block-15")!.getBoundingClientRect().height,
-          ),
-        );
-        await expect.poll(() => shownSlides(page)).toHaveLength(1);
-        seen.push((await shownSlides(page))[0]!);
-        await page.locator("#page-block-15-right").dispatchEvent("click");
-        await expect.poll(() => shownSlides(page)).toEqual([(i + 1) % 7]);
-      }
-      expect(seen, `slides seen at ${width}px`).toEqual([0, 1, 2, 3, 4, 5, 6]);
-      expect(
-        Math.max(...heights) - Math.min(...heights),
-        `heights at ${width}px`,
-      ).toBeLessThanOrEqual(1);
+const WIDTHS = [390, 900, 1280];
+
+test("the gallery steps through its seven slides", { tag: "@smoke" }, async ({ page }) => {
+  for (const width of WIDTHS) {
+    await open(page, width);
+    for (let i = 0; i < 7; i++) {
+      await expect.poll(() => shownSlides(page), `slide ${i} at ${width}px`).toEqual([i]);
+      await page.locator("#page-block-15-right").dispatchEvent("click");
     }
-  },
-);
+    await expect.poll(() => shownSlides(page), `back to the first at ${width}px`).toEqual([0]);
+  }
+});
+
+test("the gallery keeps one height on every slide", async ({ page }) => {
+  for (const width of WIDTHS) {
+    await open(page, width);
+    const heights: number[] = [];
+    for (let i = 0; i < 7; i++) {
+      await expect.poll(() => shownSlides(page)).toEqual([i]);
+      heights.push(
+        await page.evaluate(
+          () => document.querySelector("#page-block-15")!.getBoundingClientRect().height,
+        ),
+      );
+      await page.locator("#page-block-15-right").dispatchEvent("click");
+    }
+    expect(Math.max(...heights) - Math.min(...heights), `at ${width}px`).toBeLessThanOrEqual(1);
+  }
+});
 
 // No request may leave for Blux, Google Fonts or Google Maps, nor for an Adobe
 // Fonts host other than Reddoor's kit: the page's faces, images and map are

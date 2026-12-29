@@ -34,9 +34,20 @@ const { chromium } = (() => {
 const base = (process.argv[2] ?? "http://localhost:4173").replace(/\/$/, "");
 const dir = join(import.meta.dirname, "..", "src", "lib", "frozen-page", "frozen");
 
-/** Each tier's `max-width` (null for the widest) and its sample viewports,
- *  [width, height]. Widest first, as image-size.ts `TIERS` orders them. */
+/** Each tier's `max-width` (null for the markup's own width) and its sample
+ *  viewports, [width, height]. Widest first, as image-size.ts `TIERS` orders
+ *  them; `min` is its `WIDE_MIN`, the tier above the markup's. */
 export const SAMPLES = [
+  {
+    min: 1441,
+    max: null,
+    viewports: [
+      [2560, 1600],
+      [1920, 1200],
+      [1728, 1117],
+      [1441, 900],
+    ],
+  },
   {
     max: null,
     viewports: [
@@ -79,13 +90,13 @@ function breakpoints(uid) {
   const out = new Set();
   for (const [, px] of css.matchAll(/\((?:max|min)-width:\s*(\d+(?:\.\d+)?)px\)/g)) {
     const b = Math.floor(Number(px));
-    if (b > 0) for (const w of [b - 1, b, b + 1]) if (w >= 320 && w <= 1440) out.add(w);
+    if (b > 0) for (const w of [b - 1, b, b + 1]) if (w >= 320 && w <= 2560) out.add(w);
   }
   // And every 20px: a layout can change where no CSS says so (the masonry
   // grid on /properties drops a column when the grid, not the viewport,
   // crosses 900), and a box can grow towards either end of a band (a cover
   // column that narrows grows taller). Round 2 found both.
-  for (let w = 320; w <= 1440; w += 20) out.add(w);
+  for (let w = 320; w <= 2560; w += 20) out.add(w);
   return [...out];
 }
 
@@ -107,10 +118,10 @@ function frontier(samples) {
 }
 
 /** The tier a viewport width falls in, by `SAMPLES` order. */
-const tierOf = (w) => (w > 900 ? 0 : w > 480 ? 1 : 2);
+const tierOf = (w) => (w > 1440 ? 0 : w > 900 ? 1 : w > 480 ? 2 : 3);
 
 /** A height for a breakpoint sample: tall, since a `vh` box grows with it. */
-const heightFor = (w) => Math.min(1366, Math.max(800, Math.round(w * 1.4)));
+const heightFor = (w) => Math.min(w > 1440 ? 1600 : 1366, Math.max(800, Math.round(w * 1.4)));
 
 /** Runs in the page: every stamped element's box, hidden panels included:
  *  a slider's slides and `/burbank`'s logo panels under the map are sibling
@@ -160,7 +171,7 @@ try {
     const path = uid === "home" ? "/" : `/${uid}`;
     const tiers = [];
     const extra = breakpoints(uid);
-    for (const [i, { max, viewports: fixed }] of SAMPLES.entries()) {
+    for (const [i, { min, max, viewports: fixed }] of SAMPLES.entries()) {
       const viewports = [...fixed];
       for (const w of extra) {
         if (tierOf(w) === i && !viewports.some(([v]) => v === w)) viewports.push([w, heightFor(w)]);
@@ -183,8 +194,8 @@ try {
         }
       }
       for (const key of Object.keys(boxes)) boxes[key] = frontier(boxes[key]);
-      if (!Object.keys(boxes).length) throw new Error(`${uid}: no [data-rd-img] at ${max}`);
-      tiers.push({ max, viewports: viewports.map(([w]) => w), boxes });
+      if (!Object.keys(boxes).length) throw new Error(`${uid}: no [data-rd-img] at ${min ?? max}`);
+      tiers.push({ ...(min ? { min } : {}), max, viewports: viewports.map(([w]) => w), boxes });
     }
     const file = join(dir, `${uid}.image-boxes.json`);
     const json = JSON.parse(readFileSync(file, "utf8"));

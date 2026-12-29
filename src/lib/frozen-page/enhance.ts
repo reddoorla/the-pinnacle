@@ -37,8 +37,11 @@ function isCfPlaceholder(text: string): boolean {
   return CF_PLACEHOLDERS.has(text.trim());
 }
 
-/** The first address in a slot's text, for a link's href. */
-const FIRST_ADDRESS = /[^\s@<>"&;,]+@[^\s@<>"&;,]+\.[^\s@<>"&;,]+/;
+/**
+ * The first address in a slot's text, for a link's href, without what an editor
+ * types around it: a `mailto:`, brackets, quotes, or the full stop of a sentence.
+ */
+const FIRST_ADDRESS = /[\p{L}\p{N}_][^\s@<>"&;,:()[\]]*@(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]+/u;
 
 /**
  * The original site sat behind Cloudflare, whose email obfuscation rewrote
@@ -157,12 +160,17 @@ export function addPrivacyLink(html: string): string {
  * binds every link whose text holds "Contact Us" to scroll to `footer0`
  * (measured 2026-12-15 at 1280: Burbank lands on page-block-16, Contact Us at
  * the foot of the page). The freeze baked both links to `#page-block-16`.
- * Matched by text, as live's script matches. LEDGER "[patch] nav anchors".
+ * Contact Us is the nav's last band link, and is found by that place: its words
+ * are a slot an editor may change. LEDGER "[patch] nav anchors".
  */
 export function contactToFooter(html: string): string {
-  return html.replace(
-    /(<a\b[^>]*\bhref=")#page-block-\d+("[^>]*>\s*Contact Us\s*<\/a>)/g,
-    "$1#footer0$2",
+  const last = [
+    ...html.matchAll(/<a\b[^>]*\bclass="navigation0ullia\b[^>]*\bhref="#page-block-\d+"/g),
+  ].at(-1);
+  if (!last) return html;
+  const end = last.index + last[0].length;
+  return (
+    html.slice(0, last.index) + last[0].replace(/#page-block-\d+"$/, '#footer0"') + html.slice(end)
   );
 }
 

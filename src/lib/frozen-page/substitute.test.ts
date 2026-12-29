@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { TIERS, type ImageBoxFile, type Sample } from "./image-size";
+import { TIERS, WIDE_MIN, type ImageBoxFile, type Sample } from "./image-size";
 import {
   imageSizeCss,
   substitute,
@@ -247,6 +247,26 @@ describe("image widths (image-size.ts)", () => {
       `@media (max-width:900px){[data-rd-img="s0.i0"]{background-image:url('${hero}&w=1800')!important}}` +
         `@media (max-width:480px){[data-rd-img="s0.i0"]{background-image:url('${hero}&w=960')!important}}`,
     );
+  });
+
+  it("serves a screen wider than 1440 a bigger file from the same stylesheet, except the swapped logo", () => {
+    const wide: ImageBoxFile = {
+      ...boxes,
+      tiers: [
+        {
+          min: WIDE_MIN,
+          max: null,
+          viewports: [2560],
+          boxes: { "s0.i0": [[2000, 1125, "cover"]], "s0.i2": [[2000, 400, "contain"]] },
+        },
+        ...boxes.tiers!,
+      ],
+    };
+    expect(imageSizeCss(tpl, values, wide)).toBe(
+      `@media (min-width:1441px){[data-rd-img="s0.i0"]{background-image:url('${hero}&w=4000')!important}}` +
+        imageSizeCss(tpl, values, boxes),
+    );
+    expect(substitute(tpl, values, wide)).toBe(substitute(tpl, values, boxes));
   });
 
   it("stamps every slot it sizes, measured or not, so the measuring script can find it", () => {

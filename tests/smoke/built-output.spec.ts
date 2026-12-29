@@ -100,6 +100,16 @@ for (const [label, pattern] of FORBIDDEN) {
 // matched: an unescaped `href="/cdn-cgi/`, or the placeholder as element text.
 const CF_MARKUP = [/href="\/cdn-cgi\//i, />\s*\[email(?:&nbsp;|&#160;|\s|\u00a0)protected\]/i];
 
+// The two page scans below read whatever html was built, and a build without the
+// home page still holds other html. This says the page they are about is there.
+test("the built pages include the frozen home page", { tag: "@smoke" }, () => {
+  const home = join(BUILD, "index.html");
+  expect(existsSync(home), "build/index.html").toBe(true);
+  const html = readFileSync(home, "utf8");
+  expect(html).toContain('class="frozen-root');
+  expect(html).toMatch(/<title>[^<]+<\/title>/i);
+});
+
 test("no built page carries a Cloudflare email-protection link", { tag: "@smoke" }, () => {
   const pages = walk(BUILD).filter((f) => f.endsWith(".html"));
   for (const pattern of CF_MARKUP) {

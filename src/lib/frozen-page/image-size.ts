@@ -20,6 +20,9 @@
 // - the URL in the markup asks for twice the widest painted width above 900px,
 //   and a stylesheet overrides it under each narrower tier, at twice that
 //   tier's widest painted width;
+// - above 1440px the boxes keep growing, so a stylesheet rule asks for more
+//   there, up to the 2560px screens it was measured on (#11). The markup's own
+//   width stays what a 1440px screen needs;
 // - no request exceeds the image's own width: an image CDN upscales past the
 //   original rather than refusing.
 //
@@ -31,7 +34,10 @@
 export type Sample = [w: number, h: number, size: string];
 
 export interface ImageTier {
-  /** The tier's `max-width` in CSS px, or null for the widest (the markup). */
+  /** The tier's `min-width` in CSS px: only the wide tier has one. */
+  min?: number;
+  /** The tier's `max-width` in CSS px, or null for the markup's own width and
+   *  the wide tier above it. */
   max: number | null;
   /** The viewports it was sampled at. */
   viewports: number[];
@@ -72,9 +78,13 @@ export const DPR = 2;
 
 /** Viewport tiers, as `max-width` in CSS px, widest first: the stylesheet
  *  writes them in this order, so a narrower tier wins where both match. The
- *  measured files carry the same tiers after the widest (a test holds them
- *  together). */
+ *  measured files carry the same tiers, after the wide tier and the markup's
+ *  own (a test holds them together). */
 export const TIERS: readonly number[] = [900, 480];
+
+/** Where the wide tier starts, as `min-width` in CSS px: past the widest
+ *  viewport the markup's own width is sized for. */
+export const WIDE_MIN = 1441;
 
 /** A `contain` picture asked for at least this share of its own width is
  *  served whole. Resizing it to nearly its painted size and then letting the
@@ -146,6 +156,8 @@ export function painted([w, h, size]: Sample, aspect: number | undefined): numbe
 export interface SlotWidths {
   /** The width the markup's URL asks for. */
   base: number;
+  /** The width from WIDE_MIN up, where that needs more than `base`. */
+  wide?: number;
   /** `[max-width, width]` for each tier whose width differs from the rule
    *  that would otherwise apply there. */
   tiers: [number, number][];
@@ -174,7 +186,8 @@ export function slotWidths(
     return contain && w >= cap * LINE_ART_WHOLE ? cap : w;
   };
 
-  const [widest, ...rest] = measured;
+  const wideTier = measured.find((t) => t.min === WIDE_MIN);
+  const [widest, ...rest] = measured.filter((t) => t !== wideTier);
   // A slot hidden above 900px is never fetched there, so its markup URL is
   // sized for the widest tier that does paint it.
   const top = need(widest) || Math.max(0, ...rest.map(need));
@@ -194,5 +207,6 @@ export function slotWidths(
     if (w !== wider) tiers.push([max, w]);
     wider = w;
   }
-  return { base, tiers };
+  const wide = ask(need(wideTier));
+  return { base, ...(wide > base ? { wide } : {}), tiers };
 }

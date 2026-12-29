@@ -4,4 +4,9 @@
   let { data } = $props();
 </script>
 
-<FrozenPage template={data.template} styleCss={data.styleCss} slots={data.slots} />
+<FrozenPage
+  template={data.template}
+  styleCss={data.styleCss}
+  imageBoxes={data.imageBoxes}
+  slots={data.slots}
+/>

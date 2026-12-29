@@ -7,10 +7,24 @@ import { rewindFilmOnFirstPlay } from "./film-start";
 
 let cleanup: (() => void) | undefined;
 
+/** jsdom never loads or plays a film: say how far it has loaded, and whether it is paused. */
+function set(film: HTMLVideoElement, state: { readyState?: number; paused?: boolean }) {
+  for (const [key, value] of Object.entries(state))
+    Object.defineProperty(film, key, { value, configurable: true });
+}
+
 function mountFilm(): HTMLVideoElement {
   document.body.innerHTML =
     '<video src="https://x.cdn.prismic.io/a/film.mp4#t=1" playsinline="playsinline" controls="controls"></video>';
-  return document.querySelector("video") as HTMLVideoElement;
+  const film = document.querySelector("video") as HTMLVideoElement;
+  set(film, { readyState: 2, paused: true });
+  return film;
+}
+
+/** Press play: the film stops being paused, then says so. */
+function play(film: HTMLVideoElement) {
+  set(film, { paused: false });
+  film.dispatchEvent(new Event("play"));
 }
 
 afterEach(() => {
@@ -24,7 +38,7 @@ describe("rewindFilmOnFirstPlay", () => {
     const film = mountFilm();
     cleanup = rewindFilmOnFirstPlay(document);
     film.currentTime = 1;
-    film.dispatchEvent(new Event("play"));
+    play(film);
     expect(film.currentTime).toBe(0);
   });
 
@@ -32,7 +46,7 @@ describe("rewindFilmOnFirstPlay", () => {
     const film = mountFilm();
     cleanup = rewindFilmOnFirstPlay(document);
     film.currentTime = 40;
-    film.dispatchEvent(new Event("play"));
+    play(film);
     expect(film.currentTime).toBe(40);
   });
 
@@ -40,22 +54,77 @@ describe("rewindFilmOnFirstPlay", () => {
     document.body.innerHTML =
       '<video src="https://x/a.mp4#t=1"></video><video src="https://x/b.mp4#t=1"></video>';
     const [a, b] = Array.from(document.querySelectorAll("video")) as HTMLVideoElement[];
+    for (const film of [a!, b!]) set(film, { readyState: 2, paused: true });
     cleanup = rewindFilmOnFirstPlay(document);
     a!.currentTime = 1;
     b!.currentTime = 1;
-    a!.dispatchEvent(new Event("play"));
-    b!.dispatchEvent(new Event("play"));
+    play(a!);
+    play(b!);
     expect(a!.currentTime).toBe(0);
     expect(b!.currentTime).toBe(0);
+  });
+
+  it.each([0, 1])(
+    "a play pressed at readyState %i rewinds once the first frame is in, as Safari jumps to the still only then",
+    (readyState) => {
+      const film = mountFilm();
+      cleanup = rewindFilmOnFirstPlay(document);
+      set(film, { readyState });
+      play(film);
+      film.dispatchEvent(new Event("loadedmetadata"));
+      film.currentTime = 1;
+      film.dispatchEvent(new Event("loadeddata"));
+      expect(film.currentTime).toBe(0);
+      // Once: a source loaded again later is left where it opens.
+      film.currentTime = 1;
+      film.dispatchEvent(new Event("loadeddata"));
+      expect(film.currentTime).toBe(1);
+    },
+  );
+
+  it("a film paused again before it loads keeps its still, and rewinds on the next play", () => {
+    const film = mountFilm();
+    cleanup = rewindFilmOnFirstPlay(document);
+    set(film, { readyState: 0 });
+    play(film);
+    set(film, { readyState: 2, paused: true });
+    film.currentTime = 1;
+    film.dispatchEvent(new Event("loadeddata"));
+    expect(film.currentTime).toBe(1);
+    play(film);
+    expect(film.currentTime).toBe(0);
+  });
+
+  it("the cleanup also drops a rewind still waiting for the film to load", () => {
+    const film = mountFilm();
+    const stop = rewindFilmOnFirstPlay(document);
+    set(film, { readyState: 0 });
+    play(film);
+    stop();
+    film.currentTime = 1;
+    film.dispatchEvent(new Event("loadeddata"));
+    expect(film.currentTime).toBe(1);
+  });
+
+  it.each([
+    ["with its first frame in", 2],
+    ["before its first frame", 0],
+  ])("a film already playing when the page's scripts arrive rewinds, %s", (_, readyState) => {
+    const film = mountFilm();
+    set(film, { readyState, paused: false });
+    film.currentTime = 1;
+    cleanup = rewindFilmOnFirstPlay(document);
+    film.dispatchEvent(new Event("loadeddata"));
+    expect(film.currentTime).toBe(0);
   });
 
   it("does nothing on a later play: a seek the visitor made is kept", () => {
     const film = mountFilm();
     cleanup = rewindFilmOnFirstPlay(document);
     film.currentTime = 1;
-    film.dispatchEvent(new Event("play"));
+    play(film);
     film.currentTime = 5;
-    film.dispatchEvent(new Event("play"));
+    play(film);
     expect(film.currentTime).toBe(5);
   });
 
@@ -79,7 +148,7 @@ describe("rewindFilmOnFirstPlay", () => {
     const stop = rewindFilmOnFirstPlay(document);
     stop();
     film.currentTime = 1;
-    film.dispatchEvent(new Event("play"));
+    play(film);
     expect(film.currentTime).toBe(1);
   });
 });
