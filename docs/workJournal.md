@@ -974,3 +974,18 @@ Clears #6, #7, #11, #12, #14, #16, #17 and #18, all filed by earlier reviews.
 **The captured live page held a Google Maps key.** It was The Pointe's old one, restricted since 10-20. The file now has a placeholder; the history still holds the key, and closing the alert is the operator's.
 
 Usage: recorded in the home base entry for this session (`journal/`, 2026-12-26), because one session did four repos.
+
+## 2026-12-30: `@reddoorla/maintenance` 0.126.0 to 0.127.0 (`fix/tools-0.127-and-slider-height`)
+
+0.127.0 puts a time limit on the Prismic read behind a contact form's reply
+wording, so a hung read can no longer lose a message. No form here calls
+`src/lib/server/reply-copy.ts` today, so nothing was at risk; it now passes the
+read's `params` on, as the starters do, so the first form that does is safe, and
+its new test holds that. The built pages are the same as before the bump
+(1 of 1, ignoring hashes).
+
+## 2027-01-01: The wide files go only to screens that can show them (`fix/wide-pictures-1x`)
+
+Above 1440px the page asks for bigger photographs (#11). The rule looked at the window's width alone, so an ordinary 1x monitor downloaded them too and could not show the difference: each picture's own width in the markup is twice what a 1440px screen paints, which covers a 1x screen to 2560 (10 of 10 pictures here). The rule now also asks for more than one device pixel per CSS pixel, except on windows past 2560, which were never measured and keep the bigger file. A 2x screen gets the same files as before. Found in the review of the same change on The Burbank Portfolio.
+
+**vitest 4 to 5 (2027-01-01).** The same 95 files and 886 tests run and pass on 4.1.12 and 5.1.2, with no config or test change (reddoorla/reddoor-maintenance#1949).
