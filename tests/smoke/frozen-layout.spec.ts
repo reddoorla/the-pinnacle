@@ -33,46 +33,6 @@ test("the starter's base styles stay off the frozen page", async ({ page }) => {
   expect(got).toEqual({ gutter: "auto", lineHeight: "normal", underline: "underline" });
 });
 
-test(
-  "the narrow-column headlines stay inside their column from 801 to 1076px, every 25px",
-  { tag: "@smoke" },
-  async ({ page }) => {
-    await open(page, 1100);
-    // The headlines are set in Adobe's font; the fallback serif is wider, so measure once it is in.
-    // `document.fonts.check` would say yes to a font the page never heard of, so ask for the face.
-    await expect
-      .poll(
-        () =>
-          page.evaluate(() =>
-            [...document.fonts].some(
-              (face) => /freight-text-pro/.test(face.family) && face.status === "loaded",
-            ),
-          ),
-        { message: "FreightText Pro never arrived from Adobe Fonts (kit noj4tji)" },
-      )
-      .toBe(true);
-    for (let w = 801; w <= 1100; w += 25) {
-      await page.setViewportSize({ width: w, height: 900 });
-      // Polled: in the frame of a resize a line can sit past its column before
-      // it rewraps, and a visitor sees the settled page.
-      const furthest = () =>
-        page.evaluate(() =>
-          Math.max(
-            ...["#page-block-19-item-0 .text0", "#page-block-5-item-0 .text0"].map((sel) => {
-              const el = document.querySelector(sel)!;
-              const r = document.createRange();
-              r.selectNodeContents(el);
-              return r.getBoundingClientRect().right - el.getBoundingClientRect().right;
-            }),
-          ),
-        );
-      await expect
-        .poll(furthest, { message: `overflow at ${w}px`, timeout: 2000 })
-        .toBeLessThanOrEqual(0);
-    }
-  },
-);
-
 test("below live's mobile width the page starts under the 40px menu bar, as live's does", async ({
   page,
 }) => {
@@ -373,12 +333,17 @@ for (const [when, atLoad] of [
       // bug. Dropping the glide on purpose does turn it red, at the last step.
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.route("**/held-until-started.png", async (route) => {
-        // Landed, and the page's own script running: it is what pins the bar.
-        await page.waitForFunction(
-          () =>
-            document.querySelector<HTMLElement>('nav[data-type^="sticky"]')?.style.position ===
-            "fixed",
-        );
+        if (atLoad)
+          // Landed, and the page's own script running: it is what pins the bar.
+          await page.waitForFunction(
+            () =>
+              document.querySelector<HTMLElement>('nav[data-type^="sticky"]')?.style.position ===
+              "fixed",
+          );
+        // Chromium holds the section only until the load event. Adobe's slow
+        // stylesheet used to keep that event back; refused, it came first and
+        // the page rested 300px off.
+        else await page.waitForFunction(() => document.documentElement.dataset.grew);
         await route.abort();
       });
       await page.addInitScript((atLoad) => {
@@ -392,10 +357,10 @@ for (const [when, atLoad] of [
           above.style.paddingBottom = `${parseFloat(getComputedStyle(above).paddingBottom) + 300}px`;
           document.documentElement.dataset.grew = String(above.offsetHeight - before);
         };
-        if (!atLoad) return void requestAnimationFrame(grow);
-        window.addEventListener("load", grow);
         // A picture on its way holds the load event back.
         new Image().src = "/held-until-started.png";
+        if (atLoad) window.addEventListener("load", grow);
+        else requestAnimationFrame(grow);
       }, atLoad);
       await page.goto(`${FROZEN_PATH}#burbank`);
       await expect

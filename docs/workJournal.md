@@ -989,3 +989,12 @@ its new test holds that. The built pages are the same as before the bump
 Above 1440px the page asks for bigger photographs (#11). The rule looked at the window's width alone, so an ordinary 1x monitor downloaded them too and could not show the difference: each picture's own width in the markup is twice what a 1440px screen paints, which covers a 1x screen to 2560 (10 of 10 pictures here). The rule now also asks for more than one device pixel per CSS pixel, except on windows past 2560, which were never measured and keep the bigger file. A 2x screen gets the same files as before. Found in the review of the same change on The Burbank Portfolio.
 
 **vitest 4 to 5 (2027-01-01).** The same 95 files and 886 tests run and pass on 4.1.12 and 5.1.2, with no config or test change (reddoorla/reddoor-maintenance#1949).
+
+## 2027-01-01: The merge gate no longer needs Adobe Fonts to answer (`fix/font-tests-to-nightly`)
+
+Two gate tests went red whenever Adobe Fonts did not answer, and neither red was a fault on the page.
+
+- **The narrow-column headlines** are measured in Adobe's own font, so the test cannot run without it. It also raced the rewrap after each resize (1.48px over at 876px in 15 of 40 runs under load, never on the production build). It is now in the nightly list.
+- **A link opened straight to a section** failed 17 times in 18 with Adobe refused and never with it. The test adds 300px above the section and expects Chromium to hold the section in place, which Chromium does only until the load event. Adobe's slow stylesheet had been keeping that event back; refused, it came first. The test now holds the event back itself: 36 of 36 pass, with Adobe and without, and turning the glide on from the start still fails it 12 of 12.
+
+Real section links were never off: 0px at four sections, at 1280 and 390, with Adobe answering, refused and three seconds late (Chromium only).
