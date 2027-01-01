@@ -983,3 +983,7 @@ wording, so a hung read can no longer lose a message. No form here calls
 read's `params` on, as the starters do, so the first form that does is safe, and
 its new test holds that. The built pages are the same as before the bump
 (1 of 1, ignoring hashes).
+
+## 2027-01-01: The wide files go only to screens that can show them (`fix/wide-pictures-1x`)
+
+Above 1440px the page asks for bigger photographs (#11). The rule looked at the window's width alone, so an ordinary 1x monitor downloaded them too and could not show the difference: each picture's own width in the markup is twice what a 1440px screen paints, which covers a 1x screen to 2560 (10 of 10 pictures here). The rule now also asks for more than one device pixel per CSS pixel. A 2x screen gets the same files as before. Found in the review of the same change on The Burbank Portfolio.

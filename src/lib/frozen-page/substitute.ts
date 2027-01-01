@@ -172,8 +172,9 @@ function markSized(template: string, sized: Map<string, SlotWidths | null>): str
 
 /**
  * The stylesheet that serves each background at a narrower width under each
- * viewport tier, and a wider one above 1440px (image-size.ts). `!important` because it must beat the
- * element's inline `background-image`; tiers are written widest first, so the
+ * viewport tier, and a wider one above 1440px on a high-density screen
+ * (image-size.ts). `!important` because it must beat the element's inline
+ * `background-image`; tiers are written widest first, so the
  * narrowest matching one wins. Empty when no slot needs a tier.
  */
 export function imageSizeCss(
@@ -192,7 +193,9 @@ export function imageSizeCss(
     for (const [max, w] of widths?.tiers ?? []) rules.get(max)!.push(rule(w));
   }
   return [
-    ...(wide.length ? [`@media (min-width:${WIDE_MIN}px){${wide.join("")}}`] : []),
+    ...(wide.length
+      ? [`@media (min-width:${WIDE_MIN}px) and (min-resolution:1.01dppx){${wide.join("")}}`]
+      : []),
     ...TIERS.filter((t) => rules.get(t)!.length).map(
       (t) => `@media (max-width:${t}px){${rules.get(t)!.join("")}}`,
     ),
