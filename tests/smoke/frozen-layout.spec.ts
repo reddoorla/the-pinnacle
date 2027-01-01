@@ -53,15 +53,22 @@ test(
       .toBe(true);
     for (let w = 801; w <= 1100; w += 25) {
       await page.setViewportSize({ width: w, height: 900 });
-      const over = await page.evaluate(() =>
-        ["#page-block-19-item-0 .text0", "#page-block-5-item-0 .text0"].map((sel) => {
-          const el = document.querySelector(sel)!;
-          const r = document.createRange();
-          r.selectNodeContents(el);
-          return r.getBoundingClientRect().right - el.getBoundingClientRect().right;
-        }),
-      );
-      for (const o of over) expect(o, `overflow at ${w}px`).toBeLessThanOrEqual(0);
+      // Polled: in the frame of a resize a line can sit past its column before
+      // it rewraps, and a visitor sees the settled page.
+      const furthest = () =>
+        page.evaluate(() =>
+          Math.max(
+            ...["#page-block-19-item-0 .text0", "#page-block-5-item-0 .text0"].map((sel) => {
+              const el = document.querySelector(sel)!;
+              const r = document.createRange();
+              r.selectNodeContents(el);
+              return r.getBoundingClientRect().right - el.getBoundingClientRect().right;
+            }),
+          ),
+        );
+      await expect
+        .poll(furthest, { message: `overflow at ${w}px`, timeout: 2000 })
+        .toBeLessThanOrEqual(0);
     }
   },
 );

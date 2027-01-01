@@ -9,7 +9,7 @@ import {
   SIZED_ATTR,
   slotWidths,
   TIERS,
-  WIDE_MIN,
+  WIDE_QUERY,
   withWidth,
   type ImageBoxFile,
   type SlotWidths,
@@ -193,9 +193,7 @@ export function imageSizeCss(
     for (const [max, w] of widths?.tiers ?? []) rules.get(max)!.push(rule(w));
   }
   return [
-    ...(wide.length
-      ? [`@media (min-width:${WIDE_MIN}px) and (min-resolution:1.01dppx){${wide.join("")}}`]
-      : []),
+    ...(wide.length ? [`@media ${WIDE_QUERY}{${wide.join("")}}`] : []),
     ...TIERS.filter((t) => rules.get(t)!.length).map(
       (t) => `@media (max-width:${t}px){${rules.get(t)!.join("")}}`,
     ),

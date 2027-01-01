@@ -263,7 +263,7 @@ describe("image widths (image-size.ts)", () => {
       ],
     };
     expect(imageSizeCss(tpl, values, wide)).toBe(
-      `@media (min-width:1441px) and (min-resolution:1.01dppx){[data-rd-img="s0.i0"]{background-image:url('${hero}&w=4000')!important}}` +
+      `@media (min-width:1441px) and (min-resolution:1.01dppx),(min-width:2561px){[data-rd-img="s0.i0"]{background-image:url('${hero}&w=4000')!important}}` +
         imageSizeCss(tpl, values, boxes),
     );
     expect(substitute(tpl, values, wide)).toBe(substitute(tpl, values, boxes));

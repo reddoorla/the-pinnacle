@@ -23,7 +23,8 @@
 // - above 1440px the boxes keep growing, so a stylesheet rule asks for more
 //   there, up to the 2560px screens it was measured on (#11), and only on a
 //   screen with more than one device pixel per CSS pixel: at 1x the markup's
-//   width, twice what a 1440px screen paints, already covers 2560;
+//   width, twice what a 1440px screen paints, already covers 2560. Wider than
+//   that, every screen gets it;
 // - no request exceeds the image's own width: an image CDN upscales past the
 //   original rather than refusing.
 //
@@ -86,6 +87,9 @@ export const TIERS: readonly number[] = [900, 480];
 /** Where the wide tier starts, as `min-width` in CSS px: past the widest
  *  viewport the markup's own width is sized for. */
 export const WIDE_MIN = 1441;
+
+/** Where the wide file is asked for: see the note at the top. */
+export const WIDE_QUERY = `(min-width:${WIDE_MIN}px) and (min-resolution:1.01dppx),(min-width:2561px)`;
 
 /** A `contain` picture asked for at least this share of its own width is
  *  served whole. Resizing it to nearly its painted size and then letting the
